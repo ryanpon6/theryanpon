@@ -10,13 +10,6 @@ const PROBLEMS = [
   ["Another contractor's job that failed.", "Done right, warrantied, owned.", "Called in to fix it"],
 ] as const;
 
-const TILT = [
-  "rotate(-7deg) translateY(16px)",
-  "rotate(5deg) translateY(-12px)",
-  "rotate(-3deg) translateY(26px)",
-  "rotate(8deg) translateY(6px)",
-];
-
 const SKILLS: [string, string, number][] = [
   ["Entrepreneur", "Seventeen years running every job in my own company", 1],
   ["Website design", "Hand-built sites that bring in calls", 0],
@@ -275,16 +268,9 @@ export function FixPage() {
                     className={`pcard${on ? " fixed" : ""}`}
                     aria-pressed={on}
                     aria-label={`${on ? `Fixed: ${problem[1]}` : `Broken: ${problem[0]}`} Tap to flip.`}
-                    style={{ transform: on ? undefined : TILT[index] }}
                     onClick={() => flip(index)}
                   >
-                    <span className="flipper">
-                      <span className="face front">
-                        <Crack />
-                        <span className="tag">Broken</span>
-                        <span className="big jit">{problem[0]}</span>
-                        <span className="small">Tap to fix</span>
-                      </span>
+                    {on ? (
                       <span className="face back">
                         <span className="tag">
                           <Check />
@@ -293,7 +279,14 @@ export function FixPage() {
                         <span className="big">{problem[1]}</span>
                         <span className="small">{problem[2]}</span>
                       </span>
-                    </span>
+                    ) : (
+                      <span className="face front">
+                        <Crack />
+                        <span className="tag">Broken</span>
+                        <span className="big jit">{problem[0]}</span>
+                        <span className="small">Tap to fix</span>
+                      </span>
+                    )}
                   </button>
                 );
               })}
