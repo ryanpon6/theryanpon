@@ -35,9 +35,8 @@ function Terrain() {
 
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-ink)_72%)]" />
       {Canvas ? (
-        <div className="absolute inset-x-0 bottom-0 h-[52%]">
+        <div className="absolute inset-x-0 bottom-0 h-[58%]">
           <Canvas />
         </div>
       ) : null}
@@ -69,7 +68,7 @@ function Nav() {
         solid || open ? "bg-ink/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <div className="mx-auto flex h-16 w-full items-center justify-between px-5">
         <a href="#top" className="text-sm font-medium tracking-[0.22em]">
           RYAN PON
         </a>
@@ -491,7 +490,7 @@ function Frames({ onOpen }: { onOpen: (frame: Frame) => void }) {
 
   return (
     <section id="frames" className="border-t border-line py-20">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex w-full flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-xs tracking-[0.22em] text-mist">03 — Frames</p>
           <h2 className="mt-3 max-w-xl font-serif text-4xl leading-none sm:text-6xl">
@@ -502,7 +501,7 @@ function Frames({ onOpen }: { onOpen: (frame: Frame) => void }) {
           Every frame here was shot by Ryan. Drag sideways. Winter travel is the other education — Tromsø, Reine, Lisbon, the street after dark.
         </p>
       </div>
-      <div className="mx-auto mt-8 flex max-w-6xl gap-2 overflow-x-auto px-5">
+      <div className="mx-auto mt-8 flex w-full gap-2 overflow-x-auto px-5">
         {kinds.map((item) => (
           <button
             key={item}
@@ -637,7 +636,7 @@ function Contact() {
 
   return (
     <section id="contact" className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2">
+      <div className="mx-auto grid w-full gap-12 px-5 py-20 md:grid-cols-2">
         <div>
           <p className="text-xs tracking-[0.22em] text-mist">05 — Contact</p>
           <h2 className="mt-3 font-serif text-5xl leading-none sm:text-7xl">
@@ -738,11 +737,17 @@ export function StudioPage() {
       <SectionRail />
       <Nav />
       <main>
-        <section id="top" ref={heroRef} className="relative h-[168vh]">
-          <div className="sticky top-0 flex h-svh flex-col overflow-hidden px-5 pb-8 pt-24">
+        <section id="top" ref={heroRef} className="relative min-h-svh">
+          <div className="relative flex min-h-svh flex-col overflow-hidden px-6 pb-8 pt-24 md:px-12 xl:px-16">
+            <img
+              src="/media/reine.jpg"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/15" />
             <Terrain />
             <div
-              className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col"
+              className="relative z-10 flex w-full flex-1 flex-col"
               style={{ transform: `translate3d(0, ${progress * -32}px, 0)` }}
             >
               <p className="rise text-xs tracking-[0.28em] text-mist">EDMONTON · STUDIO</p>
@@ -801,7 +806,7 @@ export function StudioPage() {
 
         <Marquee />
 
-        <section id="person" className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-12 md:items-end">
+        <section id="person" className="mx-auto grid w-full gap-10 px-5 py-20 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="text-xs tracking-[0.22em] text-mist">01 — The person</p>
             <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
@@ -839,7 +844,7 @@ export function StudioPage() {
         </section>
 
         <section className="border-y border-line">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
+          <div className="mx-auto grid w-full grid-cols-2 md:grid-cols-4">
             {[
               ["2009", "Company founded"],
               ["2015", "NAIT diploma · COR"],
@@ -854,7 +859,7 @@ export function StudioPage() {
           </div>
         </section>
 
-        <section id="work" className="mx-auto max-w-6xl px-5 py-8">
+        <section id="work" className="mx-auto w-full px-5 py-8">
           <p className="pt-12 text-xs tracking-[0.22em] text-mist">02 — Selected work</p>
           <h2 className="mt-3 max-w-3xl font-serif text-4xl leading-none sm:text-6xl">
             Three builds. One eye.
@@ -949,7 +954,7 @@ export function StudioPage() {
 
         <Frames onOpen={setActive} />
 
-        <section id="practice" className="mx-auto max-w-6xl px-5 py-20">
+        <section id="practice" className="mx-auto w-full px-5 py-20">
           <p className="text-xs tracking-[0.22em] text-mist">04 — Practice</p>
           <h2 className="mt-3 font-serif text-4xl leading-none sm:text-6xl">One practice, five temperatures.</h2>
           <div className="mt-10 border-t border-line">
@@ -997,7 +1002,7 @@ export function StudioPage() {
         <Contact />
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex w-full flex-col gap-4 px-5 py-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
           <div>
             <img src="/media/signature.png" alt="" className="h-16 w-auto sm:h-20" />
             <p className="mt-2 font-serif text-2xl text-bone italic">You do you.</p>

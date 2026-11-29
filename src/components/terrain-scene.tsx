@@ -26,13 +26,13 @@ const frag = /* glsl */ `
   varying vec2 vUv;
   void main() {
     float h = vElev * 0.9 + 0.45;
-    vec3 ink = vec3(0.07, 0.065, 0.06);
-    vec3 bone = vec3(0.78, 0.72, 0.62);
-    vec3 ember = vec3(1.0, 0.34, 0.12);
-    float ridge = smoothstep(0.02, 0.7, h);
-    vec3 col = mix(ink, bone, ridge * 0.9);
-    float crest = smoothstep(0.42, 0.92, h);
-    col = mix(col, ember, crest * 0.95);
+    vec3 ink = vec3(0.05, 0.045, 0.04);
+    vec3 bone = vec3(0.93, 0.88, 0.78);
+    vec3 ember = vec3(1.0, 0.42, 0.16);
+    float ridge = smoothstep(0.0, 0.55, h);
+    vec3 col = mix(ink, bone, ridge);
+    float crest = smoothstep(0.35, 0.85, h);
+    col = mix(col, ember, crest * 0.85);
     float fade = smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.78, vUv.y);
     fade *= smoothstep(0.0, 0.06, vUv.x) * smoothstep(1.0, 0.94, vUv.x);
     gl_FragColor = vec4(col, fade);
@@ -89,7 +89,7 @@ function Ridges() {
       </mesh>
       <mesh ref={wire} position={[0, 0, 0.02]}>
         <planeGeometry args={[13, 13, 32, 20]} />
-        <meshBasicMaterial color="#f3efe6" wireframe transparent opacity={0.14} />
+        <meshBasicMaterial color="#f3efe6" wireframe transparent opacity={0.42} />
       </mesh>
     </group>
   );
