@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlanPage } from "@/components/plan-page";
+import { FixPage } from "@/components/fix-page";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  return <PlanPage />;
+  return <FixPage />;
 }

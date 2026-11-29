@@ -1,0 +1,505 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import "@/fix.css";
+
+const WORDS = ["websites.", "quotes.", "drainage.", "marketing.", "sales.", "apps.", "busywork."];
+
+const PROBLEMS = [
+  ["A quote that takes three hours.", "Quotes that take minutes.", "Templates and automation"],
+  ["A website that never brings in a call.", "A site that explains the work.", "Hand-built, not a template"],
+  ["A builder phoning to ask where his lot is at.", "A portal he checks himself.", "Live job tracking"],
+  ["Another contractor's job that failed.", "Done right, warrantied, owned.", "Called in to fix it"],
+] as const;
+
+const TILT = [
+  "rotate(-7deg) translateY(16px)",
+  "rotate(5deg) translateY(-12px)",
+  "rotate(-3deg) translateY(26px)",
+  "rotate(8deg) translateY(6px)",
+];
+
+const SKILLS: [string, string, number][] = [
+  ["Entrepreneur", "Seventeen years running every job in my own company", 1],
+  ["Website design", "Hand-built sites that bring in calls", 0],
+  ["App building", "A dictation app that beat the paid one", 0],
+  ["AI and automation", "Portals and tools that cut the busywork", 0],
+  ["Marketing", "Getting found, and making the work clear", 0],
+  ["Sales", "Leads, estimates and closing the job", 1],
+  ["Carpentry", "Furniture and builds, done properly", 0],
+  ["Photography", "Landscapes, people and light", 0],
+  ["Travel", "Seeing how the rest of the world does it", 1],
+];
+
+const PHOTOS: [string, string, string][] = [
+  ["reine.jpg", "Red fishing cabins below snow-capped mountains in Reine, Lofoten Islands, Norway. Travel photography by Ryan Pon of Edmonton.", "s7"],
+  ["aurora.jpg", "Northern lights over the mountains of Northern Norway. Aurora photography by Ryan Pon.", "s5"],
+  ["tromso.jpg", "Tromsø, Norway at last light in winter. Travel photograph by Ryan Pon.", "s4"],
+  ["lisbon.jpg", "Evening light in the Alfama district of Lisbon, Portugal. Street and travel photography.", "s8"],
+  ["reindeer.jpg", "Reindeer in Northern Norway. Wildlife photography by Ryan Pon.", "s6"],
+  ["nyhavn.jpg", "Colourful canal houses and boats along Nyhavn in Copenhagen, Denmark.", "s6"],
+  ["ig3.jpeg", "An island in the haze in the Canadian Rockies. Alberta landscape photography.", "s8"],
+  ["couple.jpg", "A couple on a bench in Alicante, Spain. Portrait photography by Ryan Pon.", "s4"],
+  ["cabin.jpg", "Red house on the water in Reine, Lofoten, Norway.", "s5"],
+  ["castillo.jpg", "Castillo de la Mola on a hilltop in Spain. Travel photograph.", "s7"],
+  ["ig1.jpeg", "Portrait in soft natural light by Edmonton photographer Ryan Pon.", "s4"],
+  ["ig2.jpeg", "City street after dark. Street photography by Ryan Pon.", "s4"],
+  ["tormach.jpg", "Tormach CNC mill in Ryan Pon's workshop in Edmonton.", "s4"],
+];
+
+const LOOP = ["Build", "Test", "Reflect", "Improve"];
+
+function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      node.classList.add("in");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}
+
+function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref} className={`reveal ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+function Crack() {
+  return (
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M78 0 L62 22 L70 31 L48 52 L57 60 L34 82 L40 100"
+        fill="none"
+        stroke="#191714"
+        strokeWidth="1.2"
+        vectorEffect="non-scaling-stroke"
+        strokeDasharray="5 4"
+      />
+    </svg>
+  );
+}
+
+function Check() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12l5 5L20 7" />
+    </svg>
+  );
+}
+
+export function FixPage() {
+  const year = new Date().getFullYear();
+  const [word, setWord] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [fixed, setFixed] = useState([false, false, false, false]);
+  const [skill, setSkill] = useState(3);
+  const [step, setStep] = useState(0);
+  const [x, setX] = useState(50);
+  const [photo, setPhoto] = useState<number | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const words = window.setInterval(() => setWord((index) => (index + 1) % WORDS.length), 2000);
+    const ring = window.setInterval(() => setStep((index) => (index + 1) % 4), 1800);
+    return () => {
+      window.clearInterval(words);
+      window.clearInterval(ring);
+    };
+  }, []);
+
+  const fixedCount = fixed.filter(Boolean).length;
+
+  function flip(index: number) {
+    setFixed((current) => current.map((on, i) => (i === index ? !on : on)));
+  }
+
+  function flipAll() {
+    const all = fixed.every(Boolean);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setFixed(fixed.map(() => !all));
+      return;
+    }
+    PROBLEMS.forEach((_, index) => {
+      window.setTimeout(() => {
+        setFixed((current) => current.map((on, i) => (i === index ? !all : on)));
+      }, index * 140);
+    });
+  }
+
+  return (
+    <div className="fix">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Ryan Pon",
+            jobTitle: "Entrepreneur, web designer and problem solver",
+            email: "mailto:hello@theryanpon.com",
+            telephone: "+1-780-709-0358",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Edmonton",
+              addressRegion: "AB",
+              addressCountry: "CA",
+            },
+            worksFor: {
+              "@type": "Organization",
+              name: "Landscape Specialists Ltd.",
+              url: "https://www.landscapespecialists.ca/",
+            },
+            sameAs: ["https://www.landscapespecialists.ca/", "https://blabara.com/"],
+            knowsAbout: [
+              "Website design",
+              "App building",
+              "AI automation",
+              "Marketing",
+              "Sales",
+              "Carpentry",
+              "Photography",
+              "Rough grading",
+              "Landscaping",
+            ],
+          }),
+        }}
+      />
+
+      <header className={`top${scrolled ? " scrolled" : ""}`}>
+        <div className="wrap">
+          <a className="logo" href="#start">
+            ryan pon
+          </a>
+          <ul className="nav">
+            <li className="hide-m">
+              <a href="#broken">Fixes</a>
+            </li>
+            <li className="hide-m">
+              <a href="#story">Story</a>
+            </li>
+            <li className="hide-m">
+              <a href="#skills">Skills</a>
+            </li>
+            <li className="hide-m">
+              <a href="#photos">Photos</a>
+            </li>
+            <li>
+              <a className="pill" href="#contact">
+                Hire me
+              </a>
+            </li>
+          </ul>
+        </div>
+      </header>
+
+      <main id="start">
+        <section className="hero" aria-label="Introduction">
+          <div className="wrap">
+            <div className="hero-text">
+              <p className="kick">Edmonton · Entrepreneur since 2009</p>
+              <h1>
+                I fix{" "}
+                <span className="rot" aria-live="off">
+                  <span key={word}>{WORDS[word]}</span>
+                </span>
+              </h1>
+              <p className="sub">
+                The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.
+              </p>
+              <div className="ctas">
+                <a className="pill" href="#contact">
+                  What's broken? <span aria-hidden="true">→</span>
+                </a>
+                <a className="ghost" href="#broken">
+                  See how I work
+                </a>
+              </div>
+            </div>
+            <figure className="hero-img">
+              <img
+                src="/media/ryan.jpg"
+                alt="Ryan Pon, Edmonton entrepreneur, web designer and owner of Landscape Specialists Ltd., standing with arms crossed"
+                width={1200}
+                height={1500}
+              />
+            </figure>
+          </div>
+        </section>
+
+        <section id="broken" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <Reveal className="broken-head">
+              <h2>Something is always broken.</h2>
+              <div className="meter">
+                <span className="bar" aria-hidden="true">
+                  <i style={{ width: `${fixedCount * 25}%` }} />
+                </span>
+                <span aria-live="polite">{fixedCount} of 4 fixed</span>
+                <button type="button" className="fixall" onClick={flipAll}>
+                  {fixedCount === 4 ? "Break them again" : "Fix them all"}
+                </button>
+              </div>
+            </Reveal>
+            <div className="cards">
+              {PROBLEMS.map((problem, index) => {
+                const on = fixed[index];
+                return (
+                  <button
+                    key={problem[0]}
+                    type="button"
+                    className={`pcard${on ? " fixed" : ""}`}
+                    aria-pressed={on}
+                    aria-label={`${on ? `Fixed: ${problem[1]}` : `Broken: ${problem[0]}`} Tap to flip.`}
+                    style={{ transform: on ? undefined : TILT[index] }}
+                    onClick={() => flip(index)}
+                  >
+                    <span className="flipper">
+                      <span className="face front">
+                        <Crack />
+                        <span className="tag">Broken</span>
+                        <span className="big jit">{problem[0]}</span>
+                        <span className="small">Tap to fix</span>
+                      </span>
+                      <span className="face back">
+                        <span className="tag">
+                          <Check />
+                          Fixed
+                        </span>
+                        <span className="big">{problem[1]}</span>
+                        <span className="small">{problem[2]}</span>
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="story" id="story" style={{ paddingTop: "clamp(40px,6vw,72px)" }}>
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">My story</p>
+              <h2>Do it right the first time.</h2>
+              <p className="quote">"I can't sell something I haven't done myself."</p>
+            </Reveal>
+            <Reveal className="prose">
+              <p className="lead">
+                A quote that takes three hours. A website that never brings in a call. A builder phoning to ask where his lot is at. For seventeen years those were my problems, and nobody was coming to fix them.
+              </p>
+              <p>
+                So I learned how to fix them myself. Since 2009,{" "}
+                <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+                  Landscape Specialists Ltd.
+                </a>{" "}
+                has taught me how to write accurate estimates, send invoices, hire, market, sell, and do the physical work that gets a job done on time. I can't sell something I haven't done myself, so everything I quote has real work behind it.
+              </p>
+              <p>
+                We often get called in to fix other contractors' work, when they should have called us from the start. I learn a lot from other people's mistakes. I make my own too, but I stand behind my work. If my name is on it, I warranty it and I own it.
+              </p>
+              <p>
+                Same goes off site. When our template website wasn't bringing in work, I built a better one. When builders kept calling for updates, I built them a portal. When my brother was about to keep paying for a dictation app he wasn't happy with, I built him one instead.{" "}
+                <a href="https://blabara.com/" target="_blank" rel="noreferrer">
+                  Blabara
+                </a>{" "}
+                works better than the one he was paying for.
+              </p>
+              <p className="last">I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="track">
+            {[...SKILLS, ...SKILLS].map((item, index) => (
+              <span key={`${item[0]}-${index}`}>{item[0]} ·</span>
+            ))}
+          </div>
+        </div>
+
+        <section id="skills">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">What I can do</p>
+              <h2>Everything I've had to fix myself.</h2>
+            </Reveal>
+            <Reveal className="bento">
+              {SKILLS.map((item, index) => (
+                <button
+                  key={item[0]}
+                  type="button"
+                  className={`tile${item[2] ? " w2" : ""}${skill === index ? " on" : ""}`}
+                  aria-pressed={skill === index}
+                  onClick={() => setSkill(index)}
+                >
+                  <span className="n">{String(index + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="t">{item[0]}</span>
+                  </span>
+                  <span className="d">{item[1]}</span>
+                </button>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="work" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">Landscape Specialists Ltd.</p>
+              <h2>Same company. Fixed website.</h2>
+              <div className="ba" style={{ ["--x" as string]: `${x}%` }}>
+                <img src="/media/ls-before/home-fold.jpg" alt="The old Landscape Specialists Ltd. homepage built on a Squarespace template" />
+                <img className="after" src="/media/ls-after-hero.jpg" alt="The new hand-built Landscape Specialists Ltd. homepage designed by Ryan Pon" />
+                <span className="lab l">Before</span>
+                <span className="lab r">After</span>
+                <span className="handle" aria-hidden="true" />
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={x}
+                  aria-label="Drag to compare the old and new Landscape Specialists website"
+                  onChange={(event) => setX(Number(event.target.value))}
+                />
+              </div>
+              <div className="ba-foot">
+                <span>Drag to compare. Template on the left, hand-built on the right.</span>
+                <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+                  Visit landscapespecialists.ca ↗
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="loop" id="loop">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">How I work</p>
+              <h2>Summers I build. Winters I rethink.</h2>
+              <p className="body">
+                On site I fix and build. In the off season I step back and look at what worked, what didn't and what could be simpler. Then I test the new answer the next summer.
+              </p>
+            </Reveal>
+            <Reveal>
+              <div className="ring" aria-label="Build, test, reflect, improve, repeated every year">
+                {LOOP.map((label, index) => (
+                  <b
+                    key={label}
+                    className={step === index ? "on" : ""}
+                    style={{
+                      left: index === 0 || index === 2 ? "50%" : index === 1 ? "100%" : "0%",
+                      top: index === 0 ? "0%" : index === 2 ? "100%" : "50%",
+                    }}
+                  >
+                    {label}
+                  </b>
+                ))}
+                <span className="c">Every year, a little better</span>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="photos">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">Photographs</p>
+              <h2>Where I go to think.</h2>
+            </Reveal>
+            <Reveal className="photos">
+              {PHOTOS.map((item, index) => (
+                <button
+                  key={item[0]}
+                  type="button"
+                  className={`ph ${item[2]}`}
+                  aria-label={`View larger: ${item[1]}`}
+                  onClick={() => setPhoto(index)}
+                >
+                  <img src={`/media/${item[0]}`} alt={item[1]} />
+                </button>
+              ))}
+            </Reveal>
+          </div>
+          {photo !== null ? (
+            <dialog className="lb" open aria-label="Photo viewer" onClick={() => setPhoto(null)} onKeyDown={(event) => {
+              if (event.key === "ArrowRight") setPhoto((photo + 1) % PHOTOS.length);
+              if (event.key === "ArrowLeft") setPhoto((photo - 1 + PHOTOS.length) % PHOTOS.length);
+            }}>
+              <div className="lb-in" onClick={(event) => event.stopPropagation()}>
+                <img src={`/media/${PHOTOS[photo][0]}`} alt={PHOTOS[photo][1]} />
+                <div className="lb-bar">
+                  <button type="button" aria-label="Previous photo" onClick={() => setPhoto((photo - 1 + PHOTOS.length) % PHOTOS.length)}>
+                    ←
+                  </button>
+                  <button type="button" onClick={() => setPhoto(null)}>
+                    Close
+                  </button>
+                  <button type="button" aria-label="Next photo" onClick={() => setPhoto((photo + 1) % PHOTOS.length)}>
+                    →
+                  </button>
+                </div>
+              </div>
+            </dialog>
+          ) : null}
+        </section>
+
+        <section className="cta" id="contact">
+          <div className="wrap">
+            <Reveal className="box">
+              <h2>What's broken in your business?</h2>
+              <div className="links">
+                <a className="pill" href="mailto:hello@theryanpon.com?subject=Something%20needs%20fixing">
+                  hello@theryanpon.com <span aria-hidden="true">→</span>
+                </a>
+                <a className="tel" href="tel:+17807090358">
+                  (780) 709-0358
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="wrap">
+          <span>© {year} Ryan Pon · Edmonton, Alberta</span>
+          <nav aria-label="Elsewhere">
+            <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+              Landscape Specialists Ltd.
+            </a>
+            <a href="https://blabara.com/" target="_blank" rel="noreferrer">
+              Blabara
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  );
+}

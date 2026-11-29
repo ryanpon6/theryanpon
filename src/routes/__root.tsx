@@ -8,13 +8,20 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ryan Pon — Built in the dirt. Shown in the light." },
+      { title: "Ryan Pon | Edmonton Entrepreneur, Web Designer and Problem Solver" },
       {
         name: "description",
         content:
-          "Ryan Pon. Seventeen years running a grading and landscaping company in Edmonton. Off seasons spent travelling, photographing, and building websites, apps and tools for small businesses.",
+          "Ryan Pon has run Landscape Specialists Ltd. in Edmonton since 2009. He fixes what slows a business down: websites, quoting, marketing, sales, apps and AI automation.",
       },
-      { name: "theme-color", content: "#0F1722" },
+      { name: "theme-color", content: "#F2EEE6" },
+      { property: "og:title", content: "Ryan Pon | I fix what slows a business down" },
+      {
+        property: "og:description",
+        content:
+          "Seventeen years running every job in my own company. Now I fix other people's. Websites, quoting, marketing, apps and AI automation.",
+      },
+      { property: "og:image", content: "https://theryanpon.grok.me/og.jpg" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png" },
@@ -32,7 +39,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap",
       },
     ],
   }),
