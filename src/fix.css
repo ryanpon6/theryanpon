@@ -65,17 +65,18 @@ section{padding:clamp(72px,10vw,128px) 0}
 .bar i{display:block;height:100%;width:0;background:var(--rust);transition:width .6s}
 .fixall{padding:12px 20px;min-height:44px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}
 .fixall:hover{background:var(--rust)}
-#broken{position:relative;z-index:0;isolation:isolate;overflow:hidden}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:36px 0 12px}
-.story{position:relative;z-index:1;background:var(--bg);isolation:isolate}
-.pcard{display:block;width:100%;height:300px;padding:0;text-align:left;perspective:1200px;transition:transform .8s cubic-bezier(.3,1.6,.45,1)}
-.pcard .flipper{display:block;position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.3,.45,1);transform-style:preserve-3d}
+#broken{position:relative;z-index:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:28px 0 8px}
+.story{position:relative;z-index:1;background:var(--bg)}
+.pcard{display:block;width:100%;height:300px;padding:0;text-align:left;transition:transform .45s ease}
+.pcard .flipper{display:block;position:relative;width:100%;height:100%}
 .pcard.fixed{transform:none!important}
-.pcard.fixed .flipper{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.front{background:#fff;border:2px dashed var(--ink)}
+.face{position:absolute;inset:0;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:opacity .35s ease}
+.front{background:#fff;border:2px dashed var(--ink);z-index:1}
 .front svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.back{transform:rotateY(180deg);background:var(--rust);color:#fff;border:2px solid var(--rust)}
+.back{background:var(--rust);color:#fff;border:2px solid var(--rust);opacity:0}
+.pcard.fixed .front{opacity:0}
+.pcard.fixed .back{opacity:1}
 .face .tag{position:relative;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
 .front .tag{color:#B3261E}
 .face .big{position:relative;font-family:var(--head);font-weight:700;font-size:clamp(18px,1.6vw,22px);line-height:1.22;letter-spacing:-.02em}
