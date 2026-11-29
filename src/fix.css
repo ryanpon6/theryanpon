@@ -149,8 +149,17 @@ dialog.lb::backdrop{background:rgba(20,18,16,.94)}
 .cta .links a.tel:hover{color:#F0A57D}
 footer{padding:28px 0 48px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:14px;color:var(--ink3)}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 footer a{color:var(--ink2);text-decoration:none}
+h2 .mark{color:var(--rust)}
+.blab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
+.blab p{margin:8px 0 24px;color:var(--ink2);max-width:36em}
+.blab-shot{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.blab-shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s}
+.blab-shot:hover img{transform:scale(1.02)}
+@media (max-width:860px){.blab{grid-template-columns:1fr}}
+footer .social{align-items:center}
+footer .social a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px}
 footer a:hover{color:var(--rust-dk)}
 
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.1,1),transform .8s cubic-bezier(.2,.7,.1,1)}

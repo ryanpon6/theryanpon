@@ -306,7 +306,9 @@ export function FixPage() {
           <div className="wrap">
             <Reveal>
               <p className="kick">My story</p>
-              <h2>Do it right the first time.</h2>
+              <h2>
+                Do it right the <span className="mark">first time.</span>
+              </h2>
               <p className="quote">"I can't sell something I haven't done myself."</p>
             </Reveal>
             <Reveal className="prose">
@@ -376,7 +378,7 @@ export function FixPage() {
               <h2>Same company. Fixed website.</h2>
               <div className="ba" style={{ ["--x" as string]: `${x}%` }}>
                 <img src="/media/ls-before/home-fold.jpg" alt="The old Landscape Specialists Ltd. homepage built on a Squarespace template" />
-                <img className="after" src="/media/ls-after-hero.jpg" alt="The new hand-built Landscape Specialists Ltd. homepage designed by Ryan Pon" />
+                <img className="after" src="/media/ls-after-live.jpg" alt="The live Landscape Specialists homepage, excavator and houses on an Edmonton site" />
                 <span className="lab l">Before</span>
                 <span className="lab r">After</span>
                 <span className="handle" aria-hidden="true" />
@@ -399,11 +401,35 @@ export function FixPage() {
           </div>
         </section>
 
+        <section id="blabara" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <Reveal className="blab">
+              <div>
+                <p className="kick">Blabara</p>
+                <h2>
+                  Stop typing. <span className="mark">Just talk.</span>
+                </h2>
+                <p>
+                  My brother was about to keep paying for a dictation app. I built him one instead, then the site to go with it. It works better than the one he was paying for.
+                </p>
+                <a className="pill" href="https://blabara.com/" target="_blank" rel="noreferrer">
+                  Visit blabara.com <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <a className="blab-shot" href="https://blabara.com/" target="_blank" rel="noreferrer">
+                <img src="/media/blabara-site.jpg" alt="The Blabara website, Stop typing. Just talk." />
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
         <section className="loop" id="loop">
           <div className="wrap">
             <Reveal>
               <p className="kick">How I work</p>
-              <h2>Summers I build. Winters I rethink.</h2>
+              <h2>
+                <span className="mark">Summers</span> I build. <span className="mark">Winters</span> I rethink.
+              </h2>
               <p className="body">
                 On site I fix and build. In the off season I step back and look at what worked, what didn't and what could be simpler. Then I test the new answer the next summer.
               </p>
@@ -491,12 +517,29 @@ export function FixPage() {
       <footer>
         <div className="wrap">
           <span>© {year} Ryan Pon · Edmonton, Alberta</span>
-          <nav aria-label="Elsewhere">
-            <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
-              Landscape Specialists Ltd.
+          <nav className="social" aria-label="Elsewhere">
+            <a href="https://www.instagram.com/ryan_keaton_pon/" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/ryan.pon.1" target="_blank" rel="noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+                <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/theryanpon" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+                <path d="M6.5 9H3.7v11h2.8V9zM5.1 3.3A1.7 1.7 0 1 0 5.1 6.7 1.7 1.7 0 0 0 5.1 3.3zM20.3 13.4c0-3.1-1.6-4.6-3.8-4.6-1.8 0-2.6 1-3.1 1.7V9H10.6c0 1.3 0 11 0 11h2.8v-6.1c0-.3 0-.7.1-1 .3-.7.9-1.4 2-1.4 1.4 0 2 1.1 2 2.6V20h2.8v-6.6z" />
+              </svg>
             </a>
             <a href="https://blabara.com/" target="_blank" rel="noreferrer">
               Blabara
+            </a>
+            <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+              Landscape Specialists
             </a>
           </nav>
         </div>
