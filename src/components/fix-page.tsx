@@ -302,7 +302,7 @@ export function FixPage() {
           </div>
         </section>
 
-        <section className="story" id="story" style={{ paddingTop: "clamp(40px,6vw,72px)" }}>
+        <section className="story" id="story">
           <div className="wrap">
             <Reveal>
               <p className="kick">My story</p>

@@ -55,9 +55,10 @@ section{padding:clamp(72px,10vw,128px) 0}
 .bar i{display:block;height:100%;width:0;background:var(--rust);transition:width .6s}
 .fixall{padding:12px 20px;min-height:44px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}
 .fixall:hover{background:var(--rust)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;perspective:1400px;padding:36px 0 72px}
-.story{position:relative;z-index:1;background:var(--bg)}
-.pcard{display:block;width:100%;height:300px;padding:0;text-align:left;transition:transform .8s cubic-bezier(.3,1.6,.45,1)}
+#broken{position:relative;z-index:0;isolation:isolate;overflow:hidden}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:36px 0 12px}
+.story{position:relative;z-index:1;background:var(--bg);isolation:isolate}
+.pcard{display:block;width:100%;height:300px;padding:0;text-align:left;perspective:1200px;transition:transform .8s cubic-bezier(.3,1.6,.45,1)}
 .pcard .flipper{display:block;position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.3,.45,1);transform-style:preserve-3d}
 .pcard.fixed{transform:none!important}
 .pcard.fixed .flipper{transform:rotateY(180deg)}
