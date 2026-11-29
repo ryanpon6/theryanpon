@@ -377,7 +377,7 @@ export function FixPage() {
               <p className="kick">Landscape Specialists Ltd.</p>
               <h2>Same company. Fixed website.</h2>
               <div className="ba" style={{ ["--x" as string]: `${x}%` }}>
-                <img src="/media/ls-before/home-fold.jpg" alt="The old Landscape Specialists Ltd. homepage built on a Squarespace template" />
+                <img src="/media/ls-before-sharp.jpg" alt="The old Landscape Specialists Ltd. homepage built on a Squarespace template" />
                 <img className="after" src="/media/ls-after-live.jpg" alt="The live Landscape Specialists homepage, excavator and houses on an Edmonton site" />
                 <span className="lab l">Before</span>
                 <span className="lab r">After</span>
@@ -459,6 +459,9 @@ export function FixPage() {
             <Reveal>
               <p className="kick">Photographs</p>
               <h2>Where I go to think.</h2>
+              <p className="photo-note">
+                I love cameras, and I love the edit as much as the shot. These are mine. I finish them in Lightroom: the light, the colour, and what to leave out. A lot were made on winter trips. The rest are the shop, the street, and people.
+              </p>
             </Reveal>
             <Reveal className="photos">
               {PHOTOS.map((item, index) => (
