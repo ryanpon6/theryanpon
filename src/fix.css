@@ -38,9 +38,19 @@ section{padding:clamp(72px,10vw,128px) 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);align-items:stretch}
 .hero-text{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8px}
 .hero h1{font-size:clamp(40px,6.4vw,92px);line-height:1}
-.rot{display:block;height:1.08em;overflow:hidden;white-space:nowrap;color:var(--rust)}
-.rot span{display:inline-block;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+.rot{display:block;height:1.15em;overflow:hidden;color:var(--rust)}
+.rot-track{display:block;animation:rot-words 16s cubic-bezier(.2,.8,.2,1) infinite}
+.rot-track span{display:block;height:1.15em;line-height:1.15em}
+@keyframes rot-words{
+  0%,11%{transform:translateY(0)}
+  14%,25%{transform:translateY(-1.15em)}
+  28%,39%{transform:translateY(-2.3em)}
+  42%,53%{transform:translateY(-3.45em)}
+  56%,67%{transform:translateY(-4.6em)}
+  70%,81%{transform:translateY(-5.75em)}
+  84%,95%{transform:translateY(-6.9em)}
+  98%,100%{transform:translateY(-8.05em)}
+}
 .hero p.sub{margin-top:28px;max-width:34em;font-size:clamp(17px,1.4vw,21px);line-height:1.55;color:var(--ink2)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero-img{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg2);min-height:560px}
@@ -169,7 +179,7 @@ footer a:hover{color:var(--rust-dk)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .jit,.rot span{animation:none}
+  .jit{animation:none}
   .pcard,.pcard .flipper,.tile,.ph img{transition:none}
 }
 .photo-note{max-width:42em;margin-top:18px;color:var(--ink2);font-size:clamp(17px,1.2vw,19px);line-height:1.6}

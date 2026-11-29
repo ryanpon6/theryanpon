@@ -106,7 +106,6 @@ function Check() {
 
 export function FixPage() {
   const year = new Date().getFullYear();
-  const [word, setWord] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [fixed, setFixed] = useState([false, false, false, false]);
   const [skill, setSkill] = useState(3);
@@ -122,13 +121,8 @@ export function FixPage() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const words = window.setInterval(() => setWord((index) => (index + 1) % WORDS.length), 2000);
     const ring = window.setInterval(() => setStep((index) => (index + 1) % 4), 1800);
-    return () => {
-      window.clearInterval(words);
-      window.clearInterval(ring);
-    };
+    return () => window.clearInterval(ring);
   }, []);
 
   const fixedCount = fixed.filter(Boolean).length;
@@ -224,8 +218,13 @@ export function FixPage() {
               <p className="kick">Edmonton · Entrepreneur since 2009</p>
               <h1>
                 I fix{" "}
-                <span className="rot" aria-live="off">
-                  <span key={word}>{WORDS[word]}</span>
+                <span className="rot">
+                  <span className="rot-track">
+                    {WORDS.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                    <span>{WORDS[0]}</span>
+                  </span>
                 </span>
               </h1>
               <p className="sub">
