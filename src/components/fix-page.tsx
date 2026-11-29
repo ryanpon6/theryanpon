@@ -265,7 +265,7 @@ export function FixPage() {
                   <button
                     key={problem[0]}
                     type="button"
-                    className={`pcard${on ? " fixed" : ""}`}
+                    className={`pcard${on ? " is-on" : ""}`}
                     aria-pressed={on}
                     aria-label={`${on ? `Fixed: ${problem[1]}` : `Broken: ${problem[0]}`} Tap to flip.`}
                     onClick={() => flip(index)}
