@@ -247,6 +247,7 @@ export function FixPage() {
                 width={1200}
                 height={1500}
               />
+              <img className="hero-sign" src="/media/signature.png" alt="Ryan Pon signature" />
             </figure>
           </div>
         </section>
