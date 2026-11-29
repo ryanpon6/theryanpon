@@ -8,22 +8,23 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ryan Pon | Edmonton Entrepreneur, Web Designer and Problem Solver" },
+      {
+        title: "Ryan Pon | Edmonton AI Automation, Web Design & Business Fixer",
+      },
       {
         name: "description",
         content:
-          "Ryan Pon has run Landscape Specialists Ltd. in Edmonton since 2009. He fixes what slows a business down: websites, quoting, marketing, sales, apps and AI automation.",
+          "Ryan Pon is an Edmonton entrepreneur who fixes what slows a business down: AI automation, websites, quoting systems, client portals, apps and marketing.",
+      },
+      { name: "author", content: "Ryan Pon" },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { name: "theme-color", content: "#F2EEE6" },
-      { property: "og:title", content: "Ryan Pon | I fix what slows a business down" },
-      {
-        property: "og:description",
-        content:
-          "Seventeen years running every job in my own company. Now I fix other people's. Websites, quoting, marketing, apps and AI automation.",
-      },
-      { property: "og:image", content: "https://theryanpon.grok.me/og.jpg" },
     ],
     links: [
+      { rel: "canonical", href: "https://www.theryanpon.com/" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
@@ -44,7 +45,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: () => (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-CA" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
