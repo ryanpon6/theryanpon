@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import "@/fix.css";
 
-const WORDS = ["websites.", "quotes.", "drainage.", "marketing.", "sales.", "apps.", "busywork."];
+const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
 
 const PROBLEMS = [
   ["A quote that takes three hours.", "Quotes that take minutes.", "Templates and automation"],
