@@ -574,7 +574,7 @@ export function FixPage() {
                   Visit nextaibreakout.com <span aria-hidden="true">→</span>
                 </a>
               </div>
-              <a className="blab-shot" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
+              <a className="blab-shot bots" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
                 <img src="/media/nextai-site.jpg" alt="The NextAiBreakout website, Grok Bot tips from real work." />
               </a>
             </Reveal>
