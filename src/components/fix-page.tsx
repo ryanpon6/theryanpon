@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { PhotoField } from "@/components/photo-field";
+import { CameraPlay, PhotoField } from "@/components/photo-field";
 import "@/fix.css";
 
 const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
@@ -610,6 +610,7 @@ export function FixPage() {
   const [step, setStep] = useState(0);
   const [x, setX] = useState(50);
   const [photo, setPhoto] = useState<number | null>(null);
+  const [photoFrom, setPhotoFrom] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const [lot, setLot] = useState(0);
   const [lookup, setLookup] = useState("");
   const [done, setDone] = useState<Record<string, boolean>>({
@@ -954,34 +955,24 @@ export function FixPage() {
                 I love cameras, and I love the edit as much as the shot. These are mine. I finish them in Lightroom: the light, the colour, and what to leave out. A lot were made on winter trips. The rest are the shop, the street, and people.
               </p>
             </Reveal>
-            <PhotoField photos={PHOTOS} onOpen={setPhoto} />
+            <PhotoField
+              photos={PHOTOS}
+              onOpen={(index, from) => {
+                setPhoto(index);
+                setPhotoFrom(from);
+              }}
+            />
           </div>
-          {photo !== null ? (
-            <dialog className="lb" open aria-label="Photo viewer" onClick={() => setPhoto(null)} onKeyDown={(event) => {
-              if (event.key === "ArrowRight") setPhoto((photo + 1) % PHOTOS.length);
-              if (event.key === "ArrowLeft") setPhoto((photo - 1 + PHOTOS.length) % PHOTOS.length);
-            }}>
-              <div className="lb-in" onClick={(event) => event.stopPropagation()}>
-                <img
-                  src={`/img/${PHOTOS[photo][0]}.webp`}
-                  alt={PHOTOS[photo][1]}
-                  width={PHOTOS[photo][3]}
-                  height={PHOTOS[photo][4]}
-                  decoding="async"
-                />
-                <div className="lb-bar">
-                  <button type="button" aria-label="Previous photo" onClick={() => setPhoto((photo - 1 + PHOTOS.length) % PHOTOS.length)}>
-                    ←
-                  </button>
-                  <button type="button" onClick={() => setPhoto(null)}>
-                    Close
-                  </button>
-                  <button type="button" aria-label="Next photo" onClick={() => setPhoto((photo + 1) % PHOTOS.length)}>
-                    →
-                  </button>
-                </div>
-              </div>
-            </dialog>
+          {photo !== null && photoFrom ? (
+            <CameraPlay
+              src={`/img/${PHOTOS[photo][0]}.webp`}
+              alt={PHOTOS[photo][1]}
+              from={photoFrom}
+              onClose={() => {
+                setPhoto(null);
+                setPhotoFrom(null);
+              }}
+            />
           ) : null}
         </section>
 

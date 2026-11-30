@@ -62,9 +62,16 @@ function ease(t: number) {
   return t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 }
 
-export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpen: (index: number) => void }) {
+export function PhotoField({
+  photos,
+  onOpen,
+}: {
+  photos: readonly Photo[];
+  onOpen: (index: number, from: { top: number; left: number; width: number; height: number }) => void;
+}) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const centerRef = useRef<HTMLImageElement>(null);
   const indexRef = useRef(0);
   const shiftRef = useRef(0);
   const dirRef = useRef(1);
@@ -127,7 +134,7 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
       try {
         const img = await loadImage(src);
         if (dead) return [];
-        const bits = sample(img, cardW * dpr, cardH * dpr, Math.max(5, Math.round(5 * dpr)));
+        const bits = sample(img, cardW * dpr, cardH * dpr, Math.max(3, Math.round(2.6 * dpr)));
         clouds.current.set(key, bits);
         return bits;
       } finally {
@@ -139,7 +146,7 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
       if (dead) return;
       const { w, h, cardW, cardH, dpr } = layout.current;
       draw.clearRect(0, 0, surface.width, surface.height);
-      const step = Math.max(4, Math.round(4.5 * dpr));
+      const step = Math.max(1.5, Math.round(1.6 * dpr));
       for (const slot of [-1, 0, 1]) {
         const pos = slot - shiftRef.current * dirRef.current;
         if (Math.abs(pos) > 1.65) continue;
@@ -215,6 +222,14 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
 
   const count = photos.length;
 
+  function openCurrent() {
+    const rect = centerRef.current?.getBoundingClientRect();
+    const from = rect
+      ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height }
+      : { top: window.innerHeight * 0.2, left: window.innerWidth * 0.3, width: window.innerWidth * 0.4, height: window.innerHeight * 0.4 };
+    onOpen(indexRef.current, from);
+  }
+
   return (
     <div className="field">
       <div
@@ -226,7 +241,7 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") go(index + 1);
           if (event.key === "ArrowLeft") go(index - 1);
-          if (event.key === "Enter") onOpen(index);
+          if (event.key === "Enter") openCurrent();
         }}
         onPointerDown={(event) => {
           drag.current = { x: event.clientX, moved: false };
@@ -251,7 +266,7 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
           const half = box.cardW / 2;
           if (x < mid - half) go(index - 1);
           else if (x > mid + half) go(index + 1);
-          else onOpen(index);
+          else openCurrent();
         }}
       >
         <canvas ref={canvasRef} aria-hidden="true" />
@@ -265,6 +280,7 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
           return (
             <img
               key={photo[0] + slot}
+              ref={slot === 0 ? centerRef : undefined}
               className="field-shot"
               src={`/img/${photo[0]}-800.webp`}
               alt=""
@@ -290,6 +306,60 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
         </button>
       </div>
       <p className="field-hint">{index + 1} of {count} · Drag sideways. Tap the sharp photo to open it.</p>
+    </div>
+  );
+}
+
+export function CameraPlay({
+  src,
+  alt,
+  from,
+  onClose,
+}: {
+  src: string;
+  alt: string;
+  from: { top: number; left: number; width: number; height: number };
+  onClose: () => void;
+}) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState(from);
+
+  useEffect(() => {
+    let frame = 0;
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        const slot = slotRef.current?.getBoundingClientRect();
+        if (!slot) return;
+        setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
+      });
+    });
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="cam" role="dialog" aria-modal="true" aria-label={alt}>
+      <button type="button" className="cam-close" onClick={onClose}>
+        Close
+      </button>
+      <div className="cam-stage">
+        <img className="cam-plate" src="/media/r6-back.jpg" alt="" />
+        <div className="cam-slot" ref={slotRef} />
+        <p className="cam-meta">EOS R6 Mark III</p>
+      </div>
+      <img
+        className="cam-fly"
+        src={src}
+        alt=""
+        style={{ top: box.top, left: box.left, width: box.width, height: box.height }}
+        onClick={(event) => event.stopPropagation()}
+      />
     </div>
   );
 }
