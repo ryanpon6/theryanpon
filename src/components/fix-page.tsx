@@ -299,7 +299,7 @@ function Crack() {
       <path
         d="M78 0 L62 22 L70 31 L48 52 L57 60 L34 82 L40 100"
         fill="none"
-        stroke="#191714"
+        stroke="#0F445C"
         strokeWidth="1.2"
         vectorEffect="non-scaling-stroke"
         strokeDasharray="5 4"

@@ -21,7 +21,7 @@ export const Route = createRootRoute({
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { name: "theme-color", content: "#F2EEE6" },
+      { name: "theme-color", content: "#0F445C" },
       // og:* and twitter:card/title/image/description are injected by the platform
       // (scripts/grok-pwa-shared.mjs, fed by src/lib/og/site.json). These two are not.
       { name: "twitter:site", content: "@ryanpon" },
