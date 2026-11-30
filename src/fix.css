@@ -196,9 +196,6 @@ h2 .mark{color:var(--rust)}
 .blab-shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s}
 .blab-shot:hover img{transform:scale(1.02)}
 @media (max-width:860px){.blab{grid-template-columns:1fr}}
-.proof{list-style:none;display:flex;flex-direction:column;gap:12px}
-.proof li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;font-size:clamp(16px,1.2vw,18px);line-height:1.45}
-.proof b{font-family:var(--head);font-weight:700;letter-spacing:-.02em}
 footer .social{align-items:center}
 footer .social a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px}
 footer a:hover{color:var(--rust-dk)}

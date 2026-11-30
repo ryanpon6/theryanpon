@@ -574,17 +574,9 @@ export function FixPage() {
                   Visit nextaibreakout.com <span aria-hidden="true">→</span>
                 </a>
               </div>
-              <ul className="proof">
-                <li>
-                  <b>One lead bot.</b> A quality checker behind it. Nothing goes out until I approve it.
-                </li>
-                <li>
-                  <b>The same five steps</b> on every request, so the result is repeatable.
-                </li>
-                <li>
-                  <b>Real builds.</b> Daily admin for the company, and an Android app a bot team shipped in a day.
-                </li>
-              </ul>
+              <a className="blab-shot" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
+                <img src="/media/nextai-site.jpg" alt="The NextAiBreakout website, Grok Bot tips from real work." />
+              </a>
             </Reveal>
           </div>
         </section>
