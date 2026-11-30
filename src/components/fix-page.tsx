@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import "@/fix.css";
 
 const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
@@ -342,33 +342,269 @@ function PortalDemo({
   );
 }
 
-function Crack() {
-  return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path
-        d="M78 0 L62 22 L70 31 L48 52 L57 60 L34 82 L40 100"
-        fill="none"
-        stroke="#0F445C"
-        strokeWidth="1.2"
-        vectorEffect="non-scaling-stroke"
-        strokeDasharray="5 4"
-      />
-    </svg>
-  );
+function clamp(n: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, n));
 }
 
-function Check() {
+function rowProgress(p: number, index: number) {
+  return clamp((p - index * 0.25) / 0.25, 0, 1);
+}
+
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function SlideToFix() {
+  const [p, setP] = useState(0);
+  const [strokes, setStrokes] = useState<{ d: string; len: number }[]>(() => PROBLEMS.map(() => ({ d: "", len: 1 })));
+  const [pop, setPop] = useState(false);
+  const textRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const tween = useRef(0);
+  const pRef = useRef(0);
+  const prevFixed = useRef(0);
+  pRef.current = p;
+
+  const fixedCount = PROBLEMS.filter((_, index) => rowProgress(p, index) >= 0.999).length;
+  const done = fixedCount === 4;
+
+  useEffect(() => {
+    const measure = () => {
+      setStrokes(
+        PROBLEMS.map((_, index) => {
+          const el = textRefs.current[index];
+          const host = el?.parentElement;
+          if (!el || !host) return { d: "", len: 1 };
+          const box = host.getBoundingClientRect();
+          const d = [...el.getClientRects()]
+            .map((rect) => {
+              const x0 = rect.left - box.left + 1;
+              const x1 = rect.right - box.left - 1;
+              const y = rect.top - box.top + rect.height * 0.62;
+              const mid = (x0 + x1) / 2;
+              return `M ${x0.toFixed(1)} ${(y + 2.4).toFixed(1)} Q ${mid.toFixed(1)} ${(y - 3.4).toFixed(1)} ${x1.toFixed(1)} ${(y + 1.1).toFixed(1)}`;
+            })
+            .join(" ");
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", d);
+          svg.appendChild(path);
+          svg.style.position = "absolute";
+          svg.style.visibility = "hidden";
+          document.body.appendChild(svg);
+          const len = path.getTotalLength() || 1;
+          svg.remove();
+          return { d, len };
+        }),
+      );
+    };
+    let dead = false;
+    const run = () => {
+      if (!dead) measure();
+    };
+    run();
+    document.fonts?.ready.then(run);
+    window.addEventListener("resize", run);
+    return () => {
+      dead = true;
+      window.removeEventListener("resize", run);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (fixedCount > prevFixed.current && "vibrate" in navigator && typeof navigator.vibrate === "function") navigator.vibrate(8);
+    if (fixedCount > prevFixed.current) {
+      setPop(true);
+      const id = window.setTimeout(() => setPop(false), 360);
+      prevFixed.current = fixedCount;
+      return () => window.clearTimeout(id);
+    }
+    prevFixed.current = fixedCount;
+  }, [fixedCount]);
+
+  function cancelTween() {
+    if (tween.current) cancelAnimationFrame(tween.current);
+    tween.current = 0;
+  }
+
+  function animateTo(target: number, duration: number) {
+    cancelTween();
+    if (reducedMotion()) {
+      setP(target);
+      return;
+    }
+    const from = pRef.current;
+    const start = performance.now();
+    const frame = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = duration > 400 ? (t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2) : 1 - (1 - t) ** 3;
+      const next = from + (target - from) * eased;
+      pRef.current = next;
+      setP(next);
+      if (t < 1) tween.current = requestAnimationFrame(frame);
+      else tween.current = 0;
+    };
+    tween.current = requestAnimationFrame(frame);
+  }
+
+  function pFromPointer(event: PointerEvent<HTMLDivElement>) {
+    const rect = trackRef.current?.getBoundingClientRect();
+    if (!rect) return pRef.current;
+    const travel = rect.width - 64;
+    return clamp((event.clientX - rect.left - 4 - 28) / travel, 0, 1);
+  }
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    cancelTween();
+    dragging.current = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const next = pFromPointer(event);
+    pRef.current = next;
+    setP(next);
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (!dragging.current) return;
+    const next = pFromPointer(event);
+    pRef.current = next;
+    setP(next);
+  }
+
+  function onPointerUp() {
+    if (!dragging.current) return;
+    dragging.current = false;
+    const target = Math.round(pRef.current * 4) / 4;
+    animateTo(target, 260);
+  }
+
+  function onKey(event: KeyboardEvent<HTMLButtonElement>) {
+    const step = event.key === "ArrowRight" || event.key === "ArrowUp" ? 0.25 : event.key === "ArrowLeft" || event.key === "ArrowDown" ? -0.25 : 0;
+    if (step) {
+      event.preventDefault();
+      animateTo(clamp(Math.round(pRef.current * 4) / 4 + step, 0, 1), 260);
+      return;
+    }
+    if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      animateTo(event.key === "Home" ? 0 : 1, 260);
+    }
+  }
+
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12l5 5L20 7" />
-    </svg>
+    <>
+      <Reveal className="broken-head">
+        <h2>Something is always broken.</h2>
+        <div className="bk-meter">
+          <span className="bar" aria-hidden="true">
+            <i style={{ width: `${fixedCount * 25}%` }} />
+          </span>
+          <span aria-live="polite">
+            <b className={pop ? "bk-pop" : ""}>{fixedCount}</b> of 4 fixed
+          </span>
+          <button type="button" className="fixall" onClick={() => animateTo(done ? 0 : 1, 1600)}>
+            {done ? "Break them again" : "Fix them all"}
+          </button>
+        </div>
+      </Reveal>
+      <div className={`bk-panel${done ? " is-done" : ""}`}>
+        {PROBLEMS.map((problem, index) => {
+          const q = rowProgress(p, index);
+          const rowDone = q >= 0.999;
+          const fade = q <= 0.55 ? 1 : q >= 0.75 ? 0 : 1 - (q - 0.55) / 0.2;
+          const lift = q <= 0.55 ? 0 : q >= 0.75 ? -10 : -10 * ((q - 0.55) / 0.2);
+          const wipe = q <= 0.7 ? 100 : q >= 1 ? 0 : 100 * (1 - (q - 0.7) / 0.3);
+          const stroke = strokes[index];
+          return (
+            <div className="bk-row" key={problem[0]}>
+              <span className={`bk-kicker${rowDone ? " is-fixed bk-pop" : ""}`} aria-hidden="true">
+                {rowDone ? (
+                  <>
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    Fixed · {problem[2]}
+                  </>
+                ) : (
+                  "Broken"
+                )}
+              </span>
+              <div className="bk-slot">
+                <p
+                  className="bk-broken"
+                  ref={(node) => {
+                    textRefs.current[index] = node;
+                  }}
+                  style={{ opacity: fade, transform: `translateY(${lift}px)` }}
+                  aria-hidden={rowDone}
+                >
+                  {problem[0]}
+                </p>
+                <p className="bk-fixed" style={{ clipPath: `inset(0 ${wipe}% 0 0)` }} aria-hidden={!rowDone}>
+                  {problem[1]}
+                  <span className="vh"> {problem[2]}</span>
+                </p>
+                <svg className="bk-strike" aria-hidden="true">
+                  <path
+                    d={stroke.d}
+                    pathLength={stroke.len}
+                    strokeDasharray={stroke.len}
+                    strokeDashoffset={stroke.len * (1 - q)}
+                  />
+                </svg>
+              </div>
+            </div>
+          );
+        })}
+        <div
+          className={`bk-slide${done ? " is-done" : ""}`}
+          ref={trackRef}
+          style={{ ["--p" as string]: p }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
+          <span className="bk-fill" aria-hidden="true" />
+          <span className="bk-slide-label">{done ? "All four. Fixed." : "Slide to fix everything"}</span>
+          <button
+            type="button"
+            className="bk-knob"
+            role="slider"
+            tabIndex={0}
+            aria-label="Slide to fix"
+            aria-valuemin={0}
+            aria-valuemax={4}
+            aria-valuenow={fixedCount}
+            aria-valuetext={`${fixedCount} of 4 fixed`}
+            onKeyDown={onKey}
+          >
+            {done ? (
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <path d="M5 12l5 5L20 7" fill="none" stroke="#FF8449" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <path
+                  d="M14.7 6.3a4.5 4.5 0 0 0-6.2 6.2L3 18l3 3 5.5-5.5a4.5 4.5 0 0 0 6.2-6.2l-2.8 2.8-2.2-2.2 2.8-2.8z"
+                  fill="none"
+                  stroke="#0F445C"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
+          </button>
+        </div>
+      </div>
+    </>
   );
 }
 
 export function FixPage() {
   const year = new Date().getFullYear();
   const [scrolled, setScrolled] = useState(false);
-  const [fixed, setFixed] = useState([false, false, false, false]);
   const [skill, setSkill] = useState(3);
   const [step, setStep] = useState(0);
   const [x, setX] = useState(50);
@@ -398,26 +634,6 @@ export function FixPage() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
-
-  const fixedCount = fixed.filter(Boolean).length;
-
-  function flip(index: number) {
-    setFixed((current) => current.map((on, i) => (i === index ? !on : on)));
-  }
-
-  function flipAll() {
-    const all = fixed.every(Boolean);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setFixed(fixed.map(() => !all));
-      return;
-    }
-    PROBLEMS.forEach((_, index) => {
-      window.setTimeout(() => {
-        setFixed((current) => current.map((on, i) => (i === index ? !all : on)));
-      }, index * 140);
-    });
-  }
 
   return (
     <div className="fix">
@@ -497,51 +713,7 @@ export function FixPage() {
 
         <section id="broken" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <Reveal className="broken-head">
-              <h2>Something is always broken.</h2>
-              <div className="meter">
-                <span className="bar" aria-hidden="true">
-                  <i style={{ width: `${fixedCount * 25}%` }} />
-                </span>
-                <span aria-live="polite">{fixedCount} of 4 fixed</span>
-                <button type="button" className="fixall" onClick={flipAll}>
-                  {fixedCount === 4 ? "Break them again" : "Fix them all"}
-                </button>
-              </div>
-            </Reveal>
-            <div className="cards">
-              {PROBLEMS.map((problem, index) => {
-                const on = fixed[index];
-                return (
-                  <button
-                    key={problem[0]}
-                    type="button"
-                    className={`pcard${on ? " is-on" : ""}`}
-                    aria-pressed={on}
-                    aria-label={`${on ? `Fixed: ${problem[1]}` : `Broken: ${problem[0]}`} Tap to flip.`}
-                    onClick={() => flip(index)}
-                  >
-                    {on ? (
-                      <span className="face back">
-                        <span className="tag">
-                          <Check />
-                          Fixed
-                        </span>
-                        <span className="big">{problem[1]}</span>
-                        <span className="small">{problem[2]}</span>
-                      </span>
-                    ) : (
-                      <span className="face front">
-                        <Crack />
-                        <span className="tag">Broken</span>
-                        <span className="big jit">{problem[0]}</span>
-                        <span className="small">Tap to fix</span>
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+            <SlideToFix />
           </div>
         </section>
 
