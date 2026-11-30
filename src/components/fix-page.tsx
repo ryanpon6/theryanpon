@@ -216,14 +216,18 @@ function PortalDemo({
   hold: (string | null)[];
   setHold: (value: (string | null)[]) => void;
 }) {
+  const [tone, setTone] = useState<"tangerine" | "mint">("tangerine");
   const matches = LOTS.map((item, index) => ({ item, index })).filter(({ item }) =>
     item.address.toLowerCase().includes(lookup.trim().toLowerCase()),
   );
   const current = LOTS[lot];
   const checked = current.steps.map((_, index) => Boolean(done[`${lot}-${index}`]));
+  const doneCount = checked.filter(Boolean).length;
   const nextIndex = checked.findIndex((on) => !on);
-  const next = nextIndex === -1 ? "This house is clear" : current.steps[nextIndex];
+  const next = nextIndex === -1 ? "Clear to close" : current.steps[nextIndex];
   const reason = hold[lot];
+  const ring = 2 * Math.PI * 34;
+  const ringOffset = ring * (1 - doneCount / current.steps.length);
 
   function toggle(index: number) {
     const key = `${lot}-${index}`;
@@ -235,21 +239,38 @@ function PortalDemo({
   }
 
   return (
-    <div className="portal">
-      <label className="lookup">
-        <span>Look up an address</span>
-        <input
-          value={lookup}
-          placeholder="Try 1428 or Keswick"
-          onChange={(event) => {
-            const value = event.target.value;
-            setLookup(value);
-            const hit = LOTS.findIndex((item) => item.address.toLowerCase().includes(value.trim().toLowerCase()));
-            if (value.trim() && hit >= 0) setLot(hit);
-          }}
-        />
-      </label>
-      <div className="addr-row">
+    <div className={`dash tone-${tone}`}>
+      <div className="dash-top">
+        <p className="dash-brand">
+          Lotbook <span>Overview</span>
+        </p>
+        <label className="dash-search">
+          <span className="vh">Look up an address</span>
+          <input
+            value={lookup}
+            placeholder="Look up an address"
+            onChange={(event) => {
+              const value = event.target.value;
+              setLookup(value);
+              const hit = LOTS.findIndex((item) => item.address.toLowerCase().includes(value.trim().toLowerCase()));
+              if (value.trim() && hit >= 0) setLot(hit);
+            }}
+          />
+        </label>
+        <div className="tones" role="group" aria-label="Panel color">
+          <button type="button" className={tone === "tangerine" ? "on" : ""} onClick={() => setTone("tangerine")}>
+            Tangerine
+          </button>
+          <button type="button" className={tone === "mint" ? "on" : ""} onClick={() => setTone("mint")}>
+            Mint
+          </button>
+        </div>
+        <span className="live">
+          <i /> Live
+        </span>
+      </div>
+
+      <div className="dash-picks">
         {matches.map(({ item, index }) => (
           <button key={item.address} type="button" className={index === lot ? "on" : ""} onClick={() => setLot(index)}>
             {item.address}
@@ -257,10 +278,51 @@ function PortalDemo({
         ))}
         {matches.length === 0 && <p>No house at that address.</p>}
       </div>
-      <div className="portal-grid">
-        <div className="board">
-          <p className="who">Site supervisor</p>
+
+      <div className="dash-grid">
+        <div className="dash-side">
+          <article>
+            <span>Houses open</span>
+            <b>2</b>
+            <small>Updating now</small>
+          </article>
+          <article>
+            <span>This lot</span>
+            <svg viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="34" />
+              <circle cx="42" cy="42" r="34" style={{ strokeDasharray: ring, strokeDashoffset: ringOffset }} />
+            </svg>
+            <b>
+              {doneCount}
+              <small>/{current.steps.length}</small>
+            </b>
+          </article>
+          <article>
+            <span>Held up by</span>
+            <div className="reasons">
+              {DELAYS.map((reasonName) => (
+                <button key={reasonName} type="button" className={reason === reasonName ? "on" : ""} onClick={() => setReason(reasonName)}>
+                  {reasonName}
+                </button>
+              ))}
+            </div>
+          </article>
+        </div>
+
+        <article className="hero-card">
+          <span>Project manager</span>
           <h3>{current.address}</h3>
+          <p className={reason ? "late" : ""}>{reason ? `Delayed · ${reason}` : "On schedule"}</p>
+          <p className="next">
+            Next <b>{next}</b>
+          </p>
+          <div className="meter" aria-hidden="true">
+            <i style={{ width: `${(doneCount / current.steps.length) * 100}%` }} />
+          </div>
+        </article>
+
+        <article className="checks">
+          <span>Site supervisor</span>
           <ul>
             {current.steps.map((label, index) => (
               <li key={label}>
@@ -268,26 +330,11 @@ function PortalDemo({
                   <i aria-hidden="true">{checked[index] ? "✓" : ""}</i>
                   {label}
                 </button>
+                <em style={{ width: checked[index] ? "100%" : "14%" }} />
               </li>
             ))}
           </ul>
-        </div>
-        <div className="board pm">
-          <p className="who">Project manager</p>
-          <h3>{current.address}</h3>
-          <p className={`status${reason ? " late" : ""}`}>{reason ? `Delayed · ${reason}` : "On track"}</p>
-          <p className="next">
-            Next <b>{next}</b>
-          </p>
-          <div className="reasons">
-            {DELAYS.map((reasonName) => (
-              <button key={reasonName} type="button" className={reason === reasonName ? "on" : ""} onClick={() => setReason(reasonName)}>
-                {reasonName}
-              </button>
-            ))}
-          </div>
-          <p className="hint">Tap a reason if this house is held up. Tap it again to clear it.</p>
-        </div>
+        </article>
       </div>
     </div>
   );
