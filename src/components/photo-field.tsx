@@ -342,8 +342,10 @@ const SLOT = { l: 0.1955, t: 0.434, w: 0.5117, h: 0.4477 };
 function closeUp() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const width = Math.min(vw * 0.96, 1100);
-  const height = Math.min(vh * 0.78, width / 1.15);
+  let width = Math.min(vw * 0.96, 1100);
+  let height = Math.min(vh * 0.78, width / 1.15);
+  width *= 0.9;
+  height *= 0.9;
   return { top: (vh - height) / 2, left: (vw - width) / 2, width, height };
 }
 
@@ -406,7 +408,7 @@ export function CameraPlay({
       <button type="button" className="cam-close" onClick={onClose} aria-label="Close">
         ×
       </button>
-      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
+      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top - 3, left: box.left - 3, width: box.width + 6, height: box.height + 6 }} />
       <div
         className="cam-stage"
         style={{ left: shot.left - SLOT.l * stageW, top: shot.top - SLOT.t * stageH, width: stageW, height: stageH }}
