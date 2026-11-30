@@ -288,14 +288,16 @@ function PortalDemo({
           </article>
           <article>
             <span>This lot</span>
-            <svg viewBox="0 0 84 84" aria-hidden="true">
-              <circle cx="42" cy="42" r="34" />
-              <circle cx="42" cy="42" r="34" style={{ strokeDasharray: ring, strokeDashoffset: ringOffset }} />
-            </svg>
-            <b>
-              {doneCount}
-              <small>/{current.steps.length}</small>
-            </b>
+            <div className="ring-wrap">
+              <svg viewBox="0 0 84 84" aria-hidden="true">
+                <circle cx="42" cy="42" r="34" />
+                <circle cx="42" cy="42" r="34" style={{ strokeDasharray: ring, strokeDashoffset: ringOffset }} />
+              </svg>
+              <b>
+                {doneCount}
+                <small>/{current.steps.length}</small>
+              </b>
+            </div>
           </article>
           <article>
             <span>Held up by</span>

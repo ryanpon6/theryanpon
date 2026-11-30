@@ -117,11 +117,11 @@ section{padding:clamp(72px,10vw,128px) 0}
 .dash-side span,.checks > span,.hero-card > span{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8aa0ac}
 .dash-side b{font-family:var(--head);font-size:32px;letter-spacing:-.04em;line-height:1}
 .dash-side small{color:#8aa0ac;font-size:13px}
-.dash-side svg{width:84px;height:84px;align-self:center}
+.dash-side svg{width:84px;height:84px;display:block}
 .dash-side circle{fill:none;stroke:#2c3b43;stroke-width:8}
 .dash-side circle:last-child{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:42px 42px;transition:stroke-dashoffset .6s,stroke .45s}
-.dash-side article:nth-child(2){position:relative;align-items:center}
-.dash-side article:nth-child(2) b{position:absolute;font-size:20px}
+.ring-wrap{position:relative;width:84px;height:84px;margin:4px auto 0}
+.ring-wrap b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;line-height:1}
 .reasons{display:flex;flex-wrap:wrap;gap:6px}
 .reasons button{border:1px solid #314048;color:#d5e2e8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600}
 .reasons button.on{background:var(--accent);border-color:var(--accent);color:#0F445C}
