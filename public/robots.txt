@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /__grok/
 
-Sitemap: https://www.theryanpon.com/sitemap.xml
+Sitemap: https://theryanpon.com/sitemap.xml

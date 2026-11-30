@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
@@ -142,6 +142,27 @@ function authPopupPlugin(): Plugin {
   };
 }
 
+/**
+ * Old Squarespace URLs -> new anchors. vercel.json is the single source; the
+ * same list is fed to Nitro routeRules so the redirects land in the Build
+ * Output (.vercel/output/config.json) even when the deploy uses prebuilt output.
+ */
+function vercelJsonRedirectRules(): Record<string, { redirect: { to: string; status: number } }> {
+  try {
+    const config = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8")) as {
+      redirects?: { source: string; destination: string; statusCode?: number; permanent?: boolean }[];
+    };
+    return Object.fromEntries(
+      (config.redirects ?? []).map((r) => [
+        r.source,
+        { redirect: { to: r.destination, status: r.statusCode ?? (r.permanent ? 308 : 307) } },
+      ]),
+    );
+  } catch {
+    return {};
+  }
+}
+
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
@@ -175,6 +196,7 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            routeRules: vercelJsonRedirectRules(),
           }),
         ]
       : []),
