@@ -278,7 +278,7 @@ export function FixPage() {
               name: "Landscape Specialists Ltd.",
               url: "https://www.landscapespecialists.ca/",
             },
-            sameAs: ["https://www.landscapespecialists.ca/", "https://blabara.com/"],
+            sameAs: ["https://www.landscapespecialists.ca/", "https://blabara.com/", "https://nextaibreakout.com/"],
             knowsAbout: [
               "Website design",
               "App building",
@@ -559,6 +559,36 @@ export function FixPage() {
           </div>
         </section>
 
+        <section id="nextai" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <Reveal className="blab">
+              <div>
+                <p className="kick">NextAiBreakout</p>
+                <h2>
+                  I test it on <span className="mark">real work.</span>
+                </h2>
+                <p>
+                  I don't just talk about AI. I run it on the jobs I already have. Email drafts, safety forms, crew attendance, scheduling. NextAiBreakout is where I write down what actually held up, including a team of Grok bots and an Android app built in a day. If it didn't survive a real job, it doesn't get posted.
+                </p>
+                <a className="pill" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
+                  Visit nextaibreakout.com <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <ul className="proof">
+                <li>
+                  <b>One lead bot.</b> A quality checker behind it. Nothing goes out until I approve it.
+                </li>
+                <li>
+                  <b>The same five steps</b> on every request, so the result is repeatable.
+                </li>
+                <li>
+                  <b>Real builds.</b> Daily admin for the company, and an Android app a bot team shipped in a day.
+                </li>
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
         <section className="loop" id="loop">
           <div className="wrap">
             <Reveal>
@@ -676,6 +706,9 @@ export function FixPage() {
             </a>
             <a href="https://blabara.com/" target="_blank" rel="noreferrer">
               Blabara
+            </a>
+            <a href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
+              NextAiBreakout
             </a>
             <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
               Landscape Specialists
