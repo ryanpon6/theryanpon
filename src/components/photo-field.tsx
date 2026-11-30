@@ -337,6 +337,16 @@ export function PhotoField({
   );
 }
 
+const SLOT = { l: 0.1955, t: 0.434, w: 0.5117, h: 0.4477 };
+
+function closeUp() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const width = Math.min(vw * 0.96, 1100);
+  const height = Math.min(vh * 0.78, width / 1.15);
+  return { top: (vh - height) / 2, left: (vw - width) / 2, width, height };
+}
+
 export function CameraPlay({
   src,
   alt,
@@ -351,9 +361,13 @@ export function CameraPlay({
   onStep: (dir: -1 | 1) => void;
 }) {
   const slotRef = useRef<HTMLDivElement>(null);
+  const frame = useRef(from);
   const [box, setBox] = useState(from);
+  const [on, setOn] = useState(false);
   const [nudge, setNudge] = useState<"" | "l" | "r">("");
   const drag = useRef<{ x: number; y: number } | null>(null);
+
+  if (typeof window !== "undefined" && frame.current === from) frame.current = closeUp();
 
   function step(dir: -1 | 1) {
     setNudge(dir < 0 ? "l" : "r");
@@ -362,16 +376,12 @@ export function CameraPlay({
   }
 
   useEffect(() => {
-    let frame = 0;
-    const place = () => {
-      const slot = slotRef.current?.getBoundingClientRect();
-      if (!slot || slot.width < 40) return;
-      setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
-    };
-    frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(place);
+    frame.current = closeUp();
+    let raf = 0;
+    raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => setOn(true));
     });
-    window.addEventListener("resize", place);
+    const id = window.setTimeout(() => setBox(frame.current), 30);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key === "ArrowRight") step(1);
@@ -379,23 +389,29 @@ export function CameraPlay({
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", place);
+      cancelAnimationFrame(raf);
+      window.clearTimeout(id);
       window.removeEventListener("keydown", onKey);
     };
   }, [onClose]);
 
+  const shot = on ? frame.current : box;
+  const stageW = shot.width / SLOT.w;
+  const stageH = shot.height / SLOT.h;
+
   return (
-    <div className="cam" role="dialog" aria-modal="true" aria-label={alt}>
+    <div className={`cam${on ? " on" : ""}`} role="dialog" aria-modal="true" aria-label={alt}>
+      <img className="cam-blur" src={src} alt="" />
+      <div className="cam-veil" />
       <button type="button" className="cam-close" onClick={onClose} aria-label="Close">
         ×
       </button>
-      <div className="cam-stage">
-        <img className="cam-plate" src="/media/r6-back.webp" alt="" onLoad={() => {
-          const slot = slotRef.current?.getBoundingClientRect();
-          if (!slot || slot.width < 40) return;
-          setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
-        }} />
+      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
+      <div
+        className="cam-stage"
+        style={{ left: shot.left - SLOT.l * stageW, top: shot.top - SLOT.t * stageH, width: stageW, height: stageH }}
+      >
+        <img className="cam-plate" src="/media/r6-back.webp" alt="" />
         <div
           className="cam-slot"
           ref={slotRef}
@@ -408,26 +424,18 @@ export function CameraPlay({
             drag.current = null;
             if (!start) return;
             const dx = event.clientX - start.x;
-            if (Math.abs(dx) > 36) {
-              step(dx < 0 ? 1 : -1);
-              return;
-            }
-            const slot = event.currentTarget.getBoundingClientRect();
-            const x = event.clientX - slot.left;
-            if (x < slot.width * 0.22) step(-1);
-            else if (x > slot.width * 0.78) step(1);
+            if (Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
           }}
         />
-        <div className="cam-dial" aria-hidden="false">
+        <div className="cam-dial">
           <button type="button" aria-label="Previous photograph" onClick={() => step(-1)} />
           <button type="button" aria-label="Next photograph" onClick={() => step(1)} />
         </div>
       </div>
-      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
-      <button type="button" className="cam-side" aria-label="Previous photograph" style={{ top: box.top + box.height / 2, left: box.left + 12 }} onClick={() => step(-1)}>
+      <button type="button" className="cam-edge prev" aria-label="Previous photograph" onClick={() => step(-1)}>
         ‹
       </button>
-      <button type="button" className="cam-side" aria-label="Next photograph" style={{ top: box.top + box.height / 2, left: box.left + box.width - 58 }} onClick={() => step(1)}>
+      <button type="button" className="cam-edge next" aria-label="Next photograph" onClick={() => step(1)}>
         ›
       </button>
     </div>
