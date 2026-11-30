@@ -195,6 +195,7 @@ h2 .mark{color:var(--rust)}
 .blab-shot{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
 .blab-shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s}
 .blab-shot:hover img{transform:scale(1.02)}
+.blab-shot.bots img{aspect-ratio:auto;height:auto;object-fit:contain;object-position:top center}
 @media (max-width:860px){.blab{grid-template-columns:1fr}}
 footer .social{align-items:center}
 footer .social a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px}
