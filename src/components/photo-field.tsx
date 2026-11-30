@@ -360,12 +360,13 @@ export function CameraPlay({
 
   return (
     <div className="cam" role="dialog" aria-modal="true" aria-label={alt}>
+      <img className="cam-blur" src={src} alt="" />
       <div className="cam-veil" />
       <button type="button" className="cam-close" onClick={onClose} aria-label="Close">
         ×
       </button>
       <div className="cam-stage">
-        <img className="cam-plate" src="/media/r6-back-2.png" alt="" onLoad={() => {
+        <img className="cam-plate" src="/media/r6-back-3.png" alt="" onLoad={() => {
           const slot = slotRef.current?.getBoundingClientRect();
           if (!slot || slot.width < 40) return;
           setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
@@ -397,7 +398,7 @@ export function CameraPlay({
           <button type="button" aria-label="Next photograph" onClick={() => step(1)} />
         </div>
       </div>
-      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
+      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top - 10, left: box.left - 10, width: box.width + 20, height: box.height + 20 }} />
       <button type="button" className="cam-side" aria-label="Previous photograph" style={{ top: box.top + box.height / 2, left: box.left + 12 }} onClick={() => step(-1)}>
         ‹
       </button>
