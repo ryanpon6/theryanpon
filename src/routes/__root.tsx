@@ -22,9 +22,13 @@ export const Route = createRootRoute({
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { name: "theme-color", content: "#F2EEE6" },
+      // og:* and twitter:card/title/image/description are injected by the platform
+      // (scripts/grok-pwa-shared.mjs, fed by src/lib/og/site.json). These two are not.
+      { name: "twitter:site", content: "@ryanpon" },
+      { name: "twitter:creator", content: "@ryanpon" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.theryanpon.com/" },
+      { rel: "canonical", href: "https://theryanpon.com/" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
@@ -41,6 +45,14 @@ export const Route = createRootRoute({
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap",
+      },
+    ],
+    // Google Analytics 4 (theryanpon.com). gtag.js only, loaded once.
+    scripts: [
+      { src: "https://www.googletagmanager.com/gtag/js?id=G-40TJ0E2G08", async: true },
+      {
+        children:
+          "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40TJ0E2G08');",
       },
     ],
   }),
