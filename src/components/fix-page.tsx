@@ -952,7 +952,10 @@ export function FixPage() {
               <p className="kick">Photographs</p>
               <h2>Where I go to think.</h2>
               <p className="photo-note">
-                I love cameras, and I love the edit as much as the shot. These are mine. I finish them in Lightroom: the light, the colour, and what to leave out. A lot were made on winter trips. The rest are the shop, the street, and people.
+                I love cameras, and I love the edit as much as the shot. These are mine, finished in Lightroom during travel time over the years.
+              </p>
+              <p className="photo-note">
+                They're not for sale. I just love what a photo does: the mood it puts you in, the way it takes you back to a moment. I use AI for a lot of things, but this is one place I want to keep real. You have to be there in person, and nothing replaces that.
               </p>
             </Reveal>
             <PhotoField
