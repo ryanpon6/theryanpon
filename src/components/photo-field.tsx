@@ -77,15 +77,18 @@ export function PhotoField({
   const dirRef = useRef(1);
   const busy = useRef(false);
   const clouds = useRef(new Map<string, Bit[]>());
-  const layout = useRef({ w: 0, h: 0, cardW: 0, cardH: 0, dpr: 1 });
+  const layout = useRef({ w: 0, h: 0, cardW: 0, cardH: 0, gap: 0, dpr: 1 });
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
   const [index, setIndex] = useState(0);
   const [shift, setShift] = useState(0);
   const [dir, setDir] = useState(1);
   const [reduce, setReduce] = useState(false);
-  const [box, setBox] = useState({ cardW: 280, cardH: 360 });
+  const [box, setBox] = useState({ cardW: 280, cardH: 360, gap: 48 });
+  const wake = useRef<(() => void) | null>(null);
 
   useEffect(() => {
+    const plate = new Image();
+    plate.src = "/media/r6-back.webp";
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => setReduce(media.matches);
     apply();
@@ -109,17 +112,19 @@ export function PhotoField({
     function measure() {
       const rect = stageEl.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cardW = Math.min(rect.width * (rect.width < 700 ? 0.62 : 0.4), 420);
-      const cardH = rect.height * 0.82;
+      const narrow = rect.width < 700;
+      const cardW = Math.min(rect.width * (narrow ? 0.5 : 0.36), 400);
+      const cardH = rect.height * (narrow ? 0.86 : 0.82);
+      const gap = cardW * (narrow ? 0.12 : 0.18);
       const width = Math.max(1, Math.floor(rect.width * dpr));
       const height = Math.max(1, Math.floor(rect.height * dpr));
       const prev = layout.current;
       if (prev.w === rect.width && prev.h === rect.height && prev.dpr === dpr) return;
       surface.width = width;
       surface.height = height;
-      layout.current = { w: rect.width, h: rect.height, cardW, cardH, dpr };
+      layout.current = { w: rect.width, h: rect.height, cardW, cardH, gap, dpr };
       clouds.current.clear();
-      setBox({ cardW, cardH });
+      setBox({ cardW, cardH, gap });
     }
 
     const loading = new Set<string>();
@@ -142,9 +147,16 @@ export function PhotoField({
       }
     }
 
+    let running = false;
     function loop(now: number) {
       if (dead) return;
-      const { w, h, cardW, cardH, dpr } = layout.current;
+      running = true;
+      const { w, h, cardW, cardH, gap, dpr } = layout.current;
+      if (Math.abs(shiftRef.current) < 0.012) {
+        draw.clearRect(0, 0, surface.width, surface.height);
+        running = false;
+        return;
+      }
       draw.clearRect(0, 0, surface.width, surface.height);
       const step = Math.max(1.5, Math.round(1.6 * dpr));
       for (const slot of [-1, 0, 1]) {
@@ -157,14 +169,13 @@ export function PhotoField({
           continue;
         }
         const assemble = Math.max(0, 1 - Math.abs(pos));
-        const sharp = assemble <= 0.58 ? 0 : (assemble - 0.58) / 0.42;
         const spread = 1 - assemble;
         if (spread < 0.04) continue;
-        const originX = (w / 2 + pos * (cardW + cardW * 0.22) - cardW / 2) * dpr;
+        const originX = (w / 2 + pos * (cardW + gap) - cardW / 2) * dpr;
         const originY = ((h - cardH) / 2) * dpr;
-        draw.globalAlpha = 0.42 + assemble * 0.58;
+        draw.globalAlpha = 0.55 + assemble * 0.45;
         for (const bit of bits) {
-          const feather = Math.sin(now / 360 + bit.phase) * (10 + spread * 22) * dpr;
+          const feather = Math.sin(now / 360 + bit.phase) * (8 + spread * 18) * dpr;
           const x = originX + bit.x + bit.jx * spread;
           const y = originY + bit.y + bit.jy * spread * 0.85 + feather * spread;
           draw.fillStyle = `rgb(${bit.r},${bit.g},${bit.b})`;
@@ -174,11 +185,14 @@ export function PhotoField({
       draw.globalAlpha = 1;
       frame = requestAnimationFrame(loop);
     }
+    wake.current = () => {
+      if (dead || running) return;
+      frame = requestAnimationFrame(loop);
+    };
 
     const observer = new ResizeObserver(measure);
     observer.observe(stageEl);
     measure();
-    frame = requestAnimationFrame(loop);
     return () => {
       dead = true;
       observer.disconnect();
@@ -201,6 +215,8 @@ export function PhotoField({
     dirRef.current = signed;
     setDir(signed);
     busy.current = true;
+    shiftRef.current = 0.02;
+    wake.current?.();
     const start = performance.now();
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / 900);
@@ -274,9 +290,19 @@ export function PhotoField({
           const photo = photos[(index + slot + count) % count];
           const pos = slot - shift * dir;
           const assemble = Math.max(0, 1 - Math.abs(pos));
-          const opacity = reduce ? (slot === 0 ? 1 : 0.35) : assemble <= 0.58 ? 0 : (assemble - 0.58) / 0.42;
+          const moving = Math.abs(shift) > 0.02;
+          const scale = Math.abs(pos) < 0.12 ? 1 : 0.9;
+          const width = box.cardW * scale;
+          const height = box.cardH * scale;
+          const opacity = reduce
+            ? Math.abs(pos) < 0.2 ? 1 : 0.72
+            : !moving
+              ? 1
+              : assemble < 0.4
+                ? 0
+                : (assemble - 0.4) / 0.6;
           if (!reduce && Math.abs(pos) > 1.35) return null;
-          const left = `calc(50% + ${pos} * (${box.cardW}px + ${box.cardW * 0.22}px) - ${box.cardW / 2}px)`;
+          const left = `calc(50% + ${pos} * (${box.cardW}px + ${box.gap}px) - ${width / 2}px)`;
           return (
             <img
               key={photo[0] + slot}
@@ -286,11 +312,12 @@ export function PhotoField({
               alt=""
               draggable={false}
               style={{
-                width: box.cardW,
-                height: box.cardH,
+                width,
+                height,
                 left,
-                top: `calc(50% - ${box.cardH / 2}px)`,
+                top: `calc(50% - ${height / 2}px)`,
                 opacity,
+                zIndex: Math.abs(pos) < 0.2 ? 2 : 1,
               }}
             />
           );
@@ -360,13 +387,11 @@ export function CameraPlay({
 
   return (
     <div className="cam" role="dialog" aria-modal="true" aria-label={alt}>
-      <img className="cam-blur" src={src} alt="" />
-      <div className="cam-veil" />
       <button type="button" className="cam-close" onClick={onClose} aria-label="Close">
         ×
       </button>
       <div className="cam-stage">
-        <img className="cam-plate" src="/media/r6-back-5.png" alt="" onLoad={() => {
+        <img className="cam-plate" src="/media/r6-back.webp" alt="" onLoad={() => {
           const slot = slotRef.current?.getBoundingClientRect();
           if (!slot || slot.width < 40) return;
           setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
@@ -398,7 +423,7 @@ export function CameraPlay({
           <button type="button" aria-label="Next photograph" onClick={() => step(1)} />
         </div>
       </div>
-      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top - 10, left: box.left - 10, width: box.width + 20, height: box.height + 20 }} />
+      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
       <button type="button" className="cam-side" aria-label="Previous photograph" style={{ top: box.top + box.height / 2, left: box.left + 12 }} onClick={() => step(-1)}>
         ‹
       </button>
