@@ -112,9 +112,9 @@ const SCHEMA = {
       worksFor: [
         {
           "@type": "Organization",
-          "@id": "https://www.landscapespecialists.ca/#organization",
+          "@id": "https://landscapespecialists.ca/#organization",
           name: "Landscape Specialists Ltd.",
-          url: "https://www.landscapespecialists.ca/",
+          url: "https://landscapespecialists.ca/",
         },
         {
           "@type": "Organization",
@@ -733,7 +733,7 @@ export function FixPage() {
               </p>
               <p>
                 So I learned how to fix them myself. Since 2009,{" "}
-                <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+                <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
                   Landscape Specialists Ltd.
                 </a>{" "}
                 has taught me how to write accurate estimates, send invoices, hire, market, sell, and do the physical work that gets a job done on time. I can't sell something I haven't done myself, so everything I quote has real work behind it.
@@ -848,7 +848,7 @@ export function FixPage() {
               </div>
               <div className="ba-foot">
                 <span>Drag to compare. Template on the left, hand-built on the right.</span>
-                <a className="pill" href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+                <a className="pill" href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
                   Visit landscapespecialists.ca <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -1029,7 +1029,7 @@ export function FixPage() {
             <a href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
               NextAiBreakout
             </a>
-            <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+            <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
               Landscape Specialists
             </a>
           </nav>
