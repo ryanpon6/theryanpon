@@ -10,6 +10,19 @@ const PROBLEMS = [
   ["Another contractor's job that failed.", "Done right, warrantied, owned.", "Called in to fix it"],
 ] as const;
 
+const LOTS = [
+  {
+    address: "1428 18 Avenue NW",
+    steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"],
+  },
+  {
+    address: "76 Keswick Drive",
+    steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"],
+  },
+] as const;
+
+const DELAYS = ["Trade", "Supplier", "Weather", "Permit"] as const;
+
 const SKILLS: [string, string, number][] = [
   ["Entrepreneur", "Seventeen years running every job in my own company", 1],
   ["Website design", "Hand-built sites that bring in calls", 0],
@@ -22,130 +35,21 @@ const SKILLS: [string, string, number][] = [
   ["Travel", "Seeing how the rest of the world does it", 1],
 ];
 
-// [file stem in /img, alt text, grid span class, full width, full height]
-const PHOTOS: [string, string, string, number, number][] = [
-  ["reine-lofoten-norway-fishing-cabins", "Red fishing cabins below snow-capped mountains in Reine, Lofoten Islands, Norway. Travel photograph by Ryan Pon.", "s7", 1800, 1012],
-  ["northern-lights-norway", "Green northern lights over the mountains of Northern Norway.", "s5", 1800, 1012],
-  ["tromso-norway-winter-last-light", "Tromsø, Norway at last light on a winter evening.", "s4", 1800, 1012],
-  ["alfama-lisbon-portugal-evening", "Evening light over the rooftops of the Alfama district in Lisbon, Portugal.", "s8", 1800, 1012],
-  ["reindeer-northern-norway", "A reindeer in the snow in Northern Norway. Wildlife photograph by Ryan Pon.", "s6", 1500, 1000],
-  ["nyhavn-copenhagen-denmark", "Colourful canal houses and wooden boats along Nyhavn in Copenhagen, Denmark.", "s6", 1800, 1200],
-  ["island-haze-canadian-rockies", "A small island in the haze on a mountain lake in the Canadian Rockies.", "s8", 1000, 1000],
-  ["couple-bench-alicante-spain", "A couple sitting on a bench in Alicante, Spain. Street portrait.", "s4", 1500, 1000],
-  ["red-house-reine-lofoten-norway", "A red house on the water in Reine, Lofoten, Norway.", "s5", 1500, 1000],
-  ["castillo-de-la-mola-spain", "Castillo de la Mola on a hilltop in Spain.", "s7", 1800, 1440],
-  ["portrait-natural-light-edmonton", "Portrait in soft natural light, photographed by Ryan Pon in Edmonton.", "s4", 1000, 1000],
-  ["city-street-after-dark", "A city street after dark, lit by shop windows. Street photograph.", "s4", 1000, 800],
-  ["tormach-cnc-mill-edmonton-workshop", "Tormach CNC mill in Ryan Pon's Edmonton workshop, used to machine custom parts.", "s4", 1500, 1000],
+const PHOTOS: [string, string, string][] = [
+  ["reine.jpg", "Red fishing cabins below snow-capped mountains in Reine, Lofoten Islands, Norway. Travel photography by Ryan Pon of Edmonton.", "s7"],
+  ["aurora.jpg", "Northern lights over the mountains of Northern Norway. Aurora photography by Ryan Pon.", "s5"],
+  ["tromso.jpg", "Tromsø, Norway at last light in winter. Travel photograph by Ryan Pon.", "s4"],
+  ["lisbon.jpg", "Evening light in the Alfama district of Lisbon, Portugal. Street and travel photography.", "s8"],
+  ["reindeer.jpg", "Reindeer in Northern Norway. Wildlife photography by Ryan Pon.", "s6"],
+  ["nyhavn.jpg", "Colourful canal houses and boats along Nyhavn in Copenhagen, Denmark.", "s6"],
+  ["ig3.jpeg", "An island in the haze in the Canadian Rockies. Alberta landscape photography.", "s8"],
+  ["couple.jpg", "A couple on a bench in Alicante, Spain. Portrait photography by Ryan Pon.", "s4"],
+  ["cabin.jpg", "Red house on the water in Reine, Lofoten, Norway.", "s5"],
+  ["castillo.jpg", "Castillo de la Mola on a hilltop in Spain. Travel photograph.", "s7"],
+  ["ig1.jpeg", "Portrait in soft natural light by Edmonton photographer Ryan Pon.", "s4"],
+  ["ig2.jpeg", "City street after dark. Street photography by Ryan Pon.", "s4"],
+  ["tormach.jpg", "Tormach CNC mill in Ryan Pon's workshop in Edmonton.", "s4"],
 ];
-
-const SITE = "https://www.theryanpon.com/";
-
-const SCHEMA = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE}#website`,
-      url: SITE,
-      name: "Ryan Pon",
-      inLanguage: "en-CA",
-      publisher: { "@id": `${SITE}#ryan` },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${SITE}#profile`,
-      url: SITE,
-      name: "Ryan Pon | Edmonton AI Automation, Web Design & Business Fixer",
-      isPartOf: { "@id": `${SITE}#website` },
-      about: { "@id": `${SITE}#ryan` },
-      mainEntity: { "@id": `${SITE}#ryan` },
-      primaryImageOfPage: { "@id": `${SITE}#portrait` },
-      dateModified: "2026-11-29",
-      inLanguage: "en-CA",
-    },
-    {
-      "@type": "ImageObject",
-      "@id": `${SITE}#portrait`,
-      url: `${SITE}img/ryan-pon-edmonton-entrepreneur.webp`,
-      contentUrl: `${SITE}img/ryan-pon-edmonton-entrepreneur.webp`,
-      width: 1200,
-      height: 1200,
-      caption: "Ryan Pon, Edmonton entrepreneur and problem solver",
-    },
-    {
-      "@type": "Person",
-      "@id": `${SITE}#ryan`,
-      name: "Ryan Pon",
-      url: SITE,
-      image: { "@id": `${SITE}#portrait` },
-      jobTitle: "Entrepreneur, AI automation and web consultant",
-      description:
-        "Edmonton entrepreneur who has run Landscape Specialists Ltd. since 2009. Fixes the slow, repetitive parts of a business with AI automation, websites, quoting systems, client portals, apps and marketing.",
-      email: "mailto:hello@theryanpon.com",
-      telephone: "+1-780-709-0358",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Edmonton",
-        addressRegion: "AB",
-        addressCountry: "CA",
-      },
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Northern Alberta Institute of Technology (NAIT)",
-        url: "https://www.nait.ca/",
-      },
-      worksFor: [
-        {
-          "@type": "Organization",
-          "@id": "https://www.landscapespecialists.ca/#organization",
-          name: "Landscape Specialists Ltd.",
-          url: "https://www.landscapespecialists.ca/",
-        },
-        {
-          "@type": "Organization",
-          "@id": "https://blabara.com/#organization",
-          name: "Blabara",
-          url: "https://blabara.com/",
-          founder: { "@id": `${SITE}#ryan` },
-        },
-      ],
-      sameAs: [
-        "https://www.linkedin.com/in/theryanpon",
-        "https://www.instagram.com/ryan_keaton_pon/",
-        "https://www.facebook.com/ryan.pon.1",
-        "https://x.com/ryanpon",
-      ],
-      knowsAbout: [
-        "AI automation",
-        "Business process automation",
-        "Artificial intelligence",
-        "Website design",
-        "Web development",
-        "Search engine optimization",
-        "App development",
-        "Marketing",
-        "Sales",
-        "Estimating and quoting",
-        "Rough grading",
-        "Landscaping",
-        "Carpentry",
-        "Photography",
-      ],
-      makesOffer: [
-        "AI automation for repetitive business tasks",
-        "Website design and development",
-        "Quoting and estimating systems",
-        "Client and builder portals",
-        "Marketing and SEO reviews",
-        "App development",
-      ].map((name) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name, areaServed: "Edmonton, Alberta and remote" },
-      })),
-    },
-  ],
-};
 
 const LOOP = ["Build", "Test", "Reflect", "Improve"];
 
@@ -183,6 +87,102 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
+function PortalDemo({
+  lot,
+  setLot,
+  lookup,
+  setLookup,
+  done,
+  setDone,
+  hold,
+  setHold,
+}: {
+  lot: number;
+  setLot: (index: number) => void;
+  lookup: string;
+  setLookup: (value: string) => void;
+  done: Record<string, boolean>;
+  setDone: (value: Record<string, boolean>) => void;
+  hold: (string | null)[];
+  setHold: (value: (string | null)[]) => void;
+}) {
+  const matches = LOTS.map((item, index) => ({ item, index })).filter(({ item }) =>
+    item.address.toLowerCase().includes(lookup.trim().toLowerCase()),
+  );
+  const current = LOTS[lot];
+  const checked = current.steps.map((_, index) => Boolean(done[`${lot}-${index}`]));
+  const nextIndex = checked.findIndex((on) => !on);
+  const next = nextIndex === -1 ? "This house is clear" : current.steps[nextIndex];
+  const reason = hold[lot];
+
+  function toggle(index: number) {
+    const key = `${lot}-${index}`;
+    setDone({ ...done, [key]: !done[key] });
+  }
+
+  function setReason(reasonName: string) {
+    setHold(hold.map((value, index) => (index === lot ? (value === reasonName ? null : reasonName) : value)));
+  }
+
+  return (
+    <div className="portal">
+      <label className="lookup">
+        <span>Look up an address</span>
+        <input
+          value={lookup}
+          placeholder="Try 1428 or Keswick"
+          onChange={(event) => {
+            const value = event.target.value;
+            setLookup(value);
+            const hit = LOTS.findIndex((item) => item.address.toLowerCase().includes(value.trim().toLowerCase()));
+            if (value.trim() && hit >= 0) setLot(hit);
+          }}
+        />
+      </label>
+      <div className="addr-row">
+        {matches.map(({ item, index }) => (
+          <button key={item.address} type="button" className={index === lot ? "on" : ""} onClick={() => setLot(index)}>
+            {item.address}
+          </button>
+        ))}
+        {matches.length === 0 && <p>No house at that address.</p>}
+      </div>
+      <div className="portal-grid">
+        <div className="board">
+          <p className="who">Site supervisor</p>
+          <h3>{current.address}</h3>
+          <ul>
+            {current.steps.map((label, index) => (
+              <li key={label}>
+                <button type="button" className={checked[index] ? "on" : ""} aria-pressed={checked[index]} onClick={() => toggle(index)}>
+                  <i aria-hidden="true">{checked[index] ? "✓" : ""}</i>
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="board pm">
+          <p className="who">Project manager</p>
+          <h3>{current.address}</h3>
+          <p className={`status${reason ? " late" : ""}`}>{reason ? `Delayed · ${reason}` : "On track"}</p>
+          <p className="next">
+            Next <b>{next}</b>
+          </p>
+          <div className="reasons">
+            {DELAYS.map((reasonName) => (
+              <button key={reasonName} type="button" className={reason === reasonName ? "on" : ""} onClick={() => setReason(reasonName)}>
+                {reasonName}
+              </button>
+            ))}
+          </div>
+          <p className="hint">Tap a reason if this house is held up. Tap it again to clear it.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Crack() {
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -214,10 +214,14 @@ export function FixPage() {
   const [step, setStep] = useState(0);
   const [x, setX] = useState(50);
   const [photo, setPhoto] = useState<number | null>(null);
-  // Full word track renders after mount, so crawlers read one clean H1 instead of the repeated word list.
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const [lot, setLot] = useState(0);
+  const [lookup, setLookup] = useState("");
+  const [done, setDone] = useState<Record<string, boolean>>({
+    "0-0": true,
+    "0-1": true,
+    "0-2": true,
+  });
+  const [hold, setHold] = useState<(string | null)[]>([null, "Supplier"]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -253,7 +257,42 @@ export function FixPage() {
 
   return (
     <div className="fix">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Ryan Pon",
+            jobTitle: "Entrepreneur, web designer and problem solver",
+            email: "mailto:hello@theryanpon.com",
+            telephone: "+1-780-709-0358",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Edmonton",
+              addressRegion: "AB",
+              addressCountry: "CA",
+            },
+            worksFor: {
+              "@type": "Organization",
+              name: "Landscape Specialists Ltd.",
+              url: "https://www.landscapespecialists.ca/",
+            },
+            sameAs: ["https://www.landscapespecialists.ca/", "https://blabara.com/", "https://nextaibreakout.com/"],
+            knowsAbout: [
+              "Website design",
+              "App building",
+              "AI automation",
+              "Marketing",
+              "Sales",
+              "Carpentry",
+              "Photography",
+              "Rough grading",
+              "Landscaping",
+            ],
+          }),
+        }}
+      />
 
       <header className={`top${scrolled ? " scrolled" : ""}`}>
         <div className="wrap">
@@ -266,6 +305,9 @@ export function FixPage() {
             </li>
             <li className="hide-m">
               <a href="#story">Story</a>
+            </li>
+            <li className="hide-m">
+              <a href="#portal">Portal</a>
             </li>
             <li className="hide-m">
               <a href="#skills">Skills</a>
@@ -286,15 +328,15 @@ export function FixPage() {
         <section className="hero" aria-label="Introduction">
           <div className="wrap">
             <div className="hero-text">
+              <p className="kick">Edmonton · Entrepreneur since 2009</p>
               <h1>
-                <span className="kick h1-kick">Ryan Pon · Edmonton · Entrepreneur since 2009</span>
                 I fix{" "}
-                <span className="vh">websites, quotes, projects, marketing, sales, apps and busywork.</span>
-                <span className="rot" aria-hidden="true">
-                  <span className={`rot-track${mounted ? "" : " still"}`}>
-                    {(mounted ? [...WORDS, WORDS[0]] : [WORDS[0]]).map((item, index) => (
-                      <span key={`${item}-${index}`}>{item}</span>
+                <span className="rot">
+                  <span className="rot-track">
+                    {WORDS.map((item) => (
+                      <span key={item}>{item}</span>
                     ))}
+                    <span>{WORDS[0]}</span>
                   </span>
                 </span>
               </h1>
@@ -312,14 +354,12 @@ export function FixPage() {
             </div>
             <figure className="hero-img">
               <img
-                src="/img/ryan-pon-edmonton-entrepreneur.webp"
-                alt="Ryan Pon, Edmonton entrepreneur and owner of Landscape Specialists Ltd., standing with arms crossed"
+                src="/media/ryan.jpg"
+                alt="Ryan Pon, Edmonton entrepreneur, web designer and owner of Landscape Specialists Ltd., standing with arms crossed"
                 width={1200}
-                height={1200}
-                fetchPriority="high"
-                decoding="async"
+                height={1500}
               />
-              <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} decoding="async" />
+              <img className="hero-sign" src="/media/signature.png" alt="Ryan Pon signature" />
             </figure>
           </div>
         </section>
@@ -417,6 +457,30 @@ export function FixPage() {
           </div>
         </div>
 
+        <section id="portal">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">For home builders</p>
+              <h2>
+                Look up the address. <span className="mark">See the house.</span>
+              </h2>
+              <p className="portal-lead">
+                A project manager should not have to phone the site to find out where a house is at. The supervisor checks the work off. Concrete poured on the driveway. That address updates live. Rough grade is next. If a trade, a supplier, the weather, or a permit holds the build up, the timeline marks that house delayed and says exactly why.
+              </p>
+            </Reveal>
+            <PortalDemo
+              lot={lot}
+              setLot={setLot}
+              lookup={lookup}
+              setLookup={setLookup}
+              done={done}
+              setDone={setDone}
+              hold={hold}
+              setHold={setHold}
+            />
+          </div>
+        </section>
+
         <section id="skills">
           <div className="wrap">
             <Reveal>
@@ -449,23 +513,8 @@ export function FixPage() {
               <p className="kick">Landscape Specialists Ltd.</p>
               <h2>Same company. Fixed website.</h2>
               <div className="ba" style={{ ["--x" as string]: `${x}%` }}>
-                <img
-                  src="/img/landscape-specialists-website-before-squarespace.webp"
-                  alt="Before: the old Landscape Specialists Ltd. homepage on a Squarespace template"
-                  width={1600}
-                  height={1111}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  className="after"
-                  src="/img/landscape-specialists-website-after-redesign.webp"
-                  alt="After: the hand-built Landscape Specialists Ltd. homepage designed by Ryan Pon, an excavator grading a new Edmonton subdivision"
-                  width={1600}
-                  height={794}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img src="/media/ls-before-sharp.jpg" alt="The old Landscape Specialists Ltd. homepage built on a Squarespace template" />
+                <img className="after" src="/media/ls-after-live.jpg" alt="The live Landscape Specialists homepage, excavator and houses on an Edmonton site" />
                 <span className="lab l">Before</span>
                 <span className="lab r">After</span>
                 <span className="handle" aria-hidden="true" />
@@ -504,15 +553,38 @@ export function FixPage() {
                 </a>
               </div>
               <a className="blab-shot" href="https://blabara.com/" target="_blank" rel="noreferrer">
-                <img
-                  src="/img/blabara-ai-voice-typing-website.webp"
-                  alt="Blabara AI voice typing app website built by Ryan Pon, headline Stop typing. Just talk."
-                  width={1440}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img src="/media/blabara-site.jpg" alt="The Blabara website, Stop typing. Just talk." />
               </a>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="nextai" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <Reveal className="blab">
+              <div>
+                <p className="kick">NextAiBreakout</p>
+                <h2>
+                  I test it on <span className="mark">real work.</span>
+                </h2>
+                <p>
+                  I don't just talk about AI. I run it on the jobs I already have. Email drafts, safety forms, crew attendance, scheduling. NextAiBreakout is where I write down what actually held up, including a team of Grok bots and an Android app built in a day. If it didn't survive a real job, it doesn't get posted.
+                </p>
+                <a className="pill" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
+                  Visit nextaibreakout.com <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <ul className="proof">
+                <li>
+                  <b>One lead bot.</b> A quality checker behind it. Nothing goes out until I approve it.
+                </li>
+                <li>
+                  <b>The same five steps</b> on every request, so the result is repeatable.
+                </li>
+                <li>
+                  <b>Real builds.</b> Daily admin for the company, and an Android app a bot team shipped in a day.
+                </li>
+              </ul>
             </Reveal>
           </div>
         </section>
@@ -566,16 +638,7 @@ export function FixPage() {
                   aria-label={`View larger: ${item[1]}`}
                   onClick={() => setPhoto(index)}
                 >
-                  <img
-                    src={`/img/${item[0]}-800.webp`}
-                    srcSet={`/img/${item[0]}-800.webp 800w, /img/${item[0]}.webp ${item[3]}w`}
-                    sizes="(max-width: 860px) 100vw, 50vw"
-                    alt={item[1]}
-                    width={800}
-                    height={Math.round((800 * item[4]) / item[3])}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img src={`/media/${item[0]}`} alt={item[1]} />
                 </button>
               ))}
             </Reveal>
@@ -586,13 +649,7 @@ export function FixPage() {
               if (event.key === "ArrowLeft") setPhoto((photo - 1 + PHOTOS.length) % PHOTOS.length);
             }}>
               <div className="lb-in" onClick={(event) => event.stopPropagation()}>
-                <img
-                  src={`/img/${PHOTOS[photo][0]}.webp`}
-                  alt={PHOTOS[photo][1]}
-                  width={PHOTOS[photo][3]}
-                  height={PHOTOS[photo][4]}
-                  decoding="async"
-                />
+                <img src={`/media/${PHOTOS[photo][0]}`} alt={PHOTOS[photo][1]} />
                 <div className="lb-bar">
                   <button type="button" aria-label="Previous photo" onClick={() => setPhoto((photo - 1 + PHOTOS.length) % PHOTOS.length)}>
                     ←
@@ -649,6 +706,9 @@ export function FixPage() {
             </a>
             <a href="https://blabara.com/" target="_blank" rel="noreferrer">
               Blabara
+            </a>
+            <a href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
+              NextAiBreakout
             </a>
             <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
               Landscape Specialists
