@@ -2,18 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Photo = readonly [string, string, string, number, number];
 
-type Bit = {
-  x: number;
-  y: number;
-  tx: number;
-  ty: number;
-  r: number;
-  g: number;
-  b: number;
-  tr: number;
-  tg: number;
-  tb: number;
-};
+type Bit = { x: number; y: number; r: number; g: number; b: number; jx: number; jy: number; phase: number };
 
 function coverDraw(img: HTMLImageElement, w: number, h: number, ctx: CanvasRenderingContext2D) {
   const ir = img.width / img.height;
@@ -32,35 +21,62 @@ function coverDraw(img: HTMLImageElement, w: number, h: number, ctx: CanvasRende
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
 }
 
-function sample(img: HTMLImageElement, w: number, h: number, gap: number) {
+function sample(img: HTMLImageElement, w: number, h: number, gap: number): Bit[] {
   const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = Math.max(1, Math.floor(w));
+  canvas.height = Math.max(1, Math.floor(h));
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return [];
-  coverDraw(img, w, h, ctx);
-  const data = ctx.getImageData(0, 0, w, h).data;
-  const points: { x: number; y: number; r: number; g: number; b: number }[] = [];
-  for (let y = gap / 2; y < h; y += gap) {
-    for (let x = gap / 2; x < w; x += gap) {
-      const i = (Math.floor(y) * w + Math.floor(x)) * 4;
-      if (data[i + 3] < 16) continue;
-      points.push({ x, y, r: data[i], g: data[i + 1], b: data[i + 2] });
+  coverDraw(img, canvas.width, canvas.height, ctx);
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const bits: Bit[] = [];
+  for (let y = gap / 2; y < canvas.height; y += gap) {
+    for (let x = gap / 2; x < canvas.width; x += gap) {
+      const i = (Math.floor(y) * canvas.width + Math.floor(x)) * 4;
+      if (data[i + 3] < 20) continue;
+      bits.push({
+        x,
+        y,
+        r: data[i],
+        g: data[i + 1],
+        b: data[i + 2],
+        jx: (Math.random() - 0.5) * canvas.width * 0.7,
+        jy: (Math.random() - 0.5) * canvas.height * 0.55,
+        phase: Math.random() * Math.PI * 2,
+      });
     }
   }
-  return points;
+  return bits;
+}
+
+function loadImage(src: string) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(src));
+    img.src = src;
+  });
+}
+
+function ease(t: number) {
+  return t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 }
 
 export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpen: (index: number) => void }) {
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const bits = useRef<Bit[]>([]);
-  const frame = useRef(0);
-  const gapRef = useRef(8);
+  const indexRef = useRef(0);
+  const shiftRef = useRef(0);
+  const dirRef = useRef(1);
+  const busy = useRef(false);
+  const clouds = useRef(new Map<string, Bit[]>());
+  const layout = useRef({ w: 0, h: 0, cardW: 0, cardH: 0, dpr: 1 });
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
   const [index, setIndex] = useState(0);
+  const [shift, setShift] = useState(0);
+  const [dir, setDir] = useState(1);
   const [reduce, setReduce] = useState(false);
-  const indexRef = useRef(0);
+  const [box, setBox] = useState({ cardW: 280, cardH: 360 });
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -72,123 +88,141 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
 
   useEffect(() => {
     if (reduce) return;
+    const stage = stageRef.current;
     const canvas = canvasRef.current;
-    const wrap = wrapRef.current;
-    if (!canvas || !wrap) return;
+    if (!stage || !canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const stageEl = stage;
     const surface = canvas;
-    const stage = wrap;
     const draw = ctx;
     let dead = false;
-    const cache = new Map<string, HTMLImageElement>();
+    let frame = 0;
 
-    function load(src: string) {
-      const found = cache.get(src);
-      if (found) return Promise.resolve(found);
-      return new Promise<HTMLImageElement>((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          cache.set(src, img);
-          resolve(img);
-        };
-        img.onerror = () => reject(new Error(src));
-        img.src = src;
-      });
-    }
-
-    function fit() {
-      const rect = stage.getBoundingClientRect();
+    function measure() {
+      const rect = stageEl.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      surface.width = Math.max(1, Math.floor(rect.width * dpr));
-      surface.height = Math.max(1, Math.floor(rect.height * dpr));
-      gapRef.current = Math.max(6, Math.round(7 * dpr));
-      return { w: surface.width, h: surface.height, gap: gapRef.current };
+      const cardW = Math.min(rect.width * (rect.width < 700 ? 0.62 : 0.4), 420);
+      const cardH = rect.height * 0.82;
+      const width = Math.max(1, Math.floor(rect.width * dpr));
+      const height = Math.max(1, Math.floor(rect.height * dpr));
+      const prev = layout.current;
+      if (prev.w === rect.width && prev.h === rect.height && prev.dpr === dpr) return;
+      surface.width = width;
+      surface.height = height;
+      layout.current = { w: rect.width, h: rect.height, cardW, cardH, dpr };
+      clouds.current.clear();
+      setBox({ cardW, cardH });
     }
 
-    function kick() {
-      if (frame.current) return;
-      const loop = () => {
-        const gap = gapRef.current;
-        const block = Math.max(2, gap - 2);
-        draw.clearRect(0, 0, surface.width, surface.height);
-        let moving = false;
-        for (const bit of bits.current) {
-          bit.x += (bit.tx - bit.x) * 0.16;
-          bit.y += (bit.ty - bit.y) * 0.16;
-          bit.r += (bit.tr - bit.r) * 0.2;
-          bit.g += (bit.tg - bit.g) * 0.2;
-          bit.b += (bit.tb - bit.b) * 0.2;
-          if (Math.abs(bit.tx - bit.x) > 0.7 || Math.abs(bit.ty - bit.y) > 0.7) moving = true;
-          draw.fillStyle = `rgb(${bit.r | 0},${bit.g | 0},${bit.b | 0})`;
-          draw.fillRect(bit.x - block / 2, bit.y - block / 2, block, block);
-        }
-        frame.current = moving ? requestAnimationFrame(loop) : 0;
-      };
-      frame.current = requestAnimationFrame(loop);
-    }
+    const loading = new Set<string>();
 
-    async function show(i: number, scatter: number) {
-      const photo = photos[i];
-      if (!photo) return;
+    async function cloudFor(src: string) {
+      const { cardW, cardH, dpr } = layout.current;
+      const key = `${src}:${Math.round(cardW)}x${Math.round(cardH)}`;
+      const cached = clouds.current.get(key);
+      if (cached) return cached;
+      if (loading.has(key)) return [];
+      loading.add(key);
       try {
-        const img = await load(`/img/${photo[0]}-800.webp`);
-        if (dead) return;
-        const { w, h, gap } = fit();
-        const points = sample(img, w, h, gap);
-        bits.current = points.map((point, n) => {
-          const prev = bits.current[n];
-          const born = !prev;
-          return {
-            x: born ? point.x + (Math.random() - 0.5) * 200 : prev.x + (Math.random() - 0.5) * scatter,
-            y: born ? point.y + (Math.random() - 0.5) * 160 : prev.y + (Math.random() - 0.5) * scatter * 0.75,
-            tx: point.x,
-            ty: point.y,
-            r: prev?.r ?? point.r,
-            g: prev?.g ?? point.g,
-            b: prev?.b ?? point.b,
-            tr: point.r,
-            tg: point.g,
-            tb: point.b,
-          };
-        });
-        kick();
-      } catch {
-        /* keep the last frame */
+        const img = await loadImage(src);
+        if (dead) return [];
+        const bits = sample(img, cardW * dpr, cardH * dpr, Math.max(5, Math.round(5 * dpr)));
+        clouds.current.set(key, bits);
+        return bits;
+      } finally {
+        loading.delete(key);
       }
     }
 
-    const api = { show };
-    (stage as HTMLDivElement & { __show?: typeof show }).__show = api.show;
-    const observer = new ResizeObserver(() => show(indexRef.current, 0));
-    observer.observe(stage);
-    show(indexRef.current, 220);
+    function loop(now: number) {
+      if (dead) return;
+      const { w, h, cardW, cardH, dpr } = layout.current;
+      draw.clearRect(0, 0, surface.width, surface.height);
+      const step = Math.max(4, Math.round(4.5 * dpr));
+      for (const slot of [-1, 0, 1]) {
+        const pos = slot - shiftRef.current * dirRef.current;
+        if (Math.abs(pos) > 1.65) continue;
+        const photo = photos[(indexRef.current + slot + photos.length) % photos.length];
+        const bits = clouds.current.get(`${`/img/${photo[0]}-800.webp`}:${Math.round(cardW)}x${Math.round(cardH)}`);
+        if (!bits) {
+          void cloudFor(`/img/${photo[0]}-800.webp`);
+          continue;
+        }
+        const assemble = Math.max(0, 1 - Math.abs(pos));
+        const sharp = assemble <= 0.58 ? 0 : (assemble - 0.58) / 0.42;
+        const spread = 1 - assemble;
+        if (spread < 0.04) continue;
+        const originX = (w / 2 + pos * (cardW + cardW * 0.22) - cardW / 2) * dpr;
+        const originY = ((h - cardH) / 2) * dpr;
+        draw.globalAlpha = 0.42 + assemble * 0.58;
+        for (const bit of bits) {
+          const feather = Math.sin(now / 360 + bit.phase) * (10 + spread * 22) * dpr;
+          const x = originX + bit.x + bit.jx * spread;
+          const y = originY + bit.y + bit.jy * spread * 0.85 + feather * spread;
+          draw.fillStyle = `rgb(${bit.r},${bit.g},${bit.b})`;
+          draw.fillRect(x, y, step, step);
+        }
+      }
+      draw.globalAlpha = 1;
+      frame = requestAnimationFrame(loop);
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(stageEl);
+    measure();
+    frame = requestAnimationFrame(loop);
     return () => {
       dead = true;
       observer.disconnect();
-      if (frame.current) cancelAnimationFrame(frame.current);
-      frame.current = 0;
+      cancelAnimationFrame(frame);
     };
   }, [photos, reduce]);
 
   function go(next: number) {
-    const i = (next + photos.length) % photos.length;
-    indexRef.current = i;
-    setIndex(i);
-    const wrap = wrapRef.current as (HTMLDivElement & { __show?: (i: number, scatter: number) => void }) | null;
-    wrap?.__show?.(i, 110);
+    const count = photos.length;
+    const target = (next + count) % count;
+    if (reduce) {
+      indexRef.current = target;
+      setIndex(target);
+      return;
+    }
+    if (busy.current || target === indexRef.current) return;
+    const forward = (target - indexRef.current + count) % count;
+    const backward = (indexRef.current - target + count) % count;
+    const signed = forward <= backward ? 1 : -1;
+    dirRef.current = signed;
+    setDir(signed);
+    busy.current = true;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 900);
+      const value = ease(t);
+      shiftRef.current = value;
+      setShift(value);
+      if (t < 1) {
+        requestAnimationFrame(step);
+        return;
+      }
+      indexRef.current = target;
+      shiftRef.current = 0;
+      busy.current = false;
+      setIndex(target);
+      setShift(0);
+    };
+    requestAnimationFrame(step);
   }
 
-  const photo = photos[index];
+  const count = photos.length;
 
   return (
     <div className="field">
       <div
         className="field-stage"
-        ref={wrapRef}
+        ref={stageRef}
         tabIndex={0}
         role="group"
-        aria-label={photo[1]}
+        aria-label={photos[index][1]}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") go(index + 1);
           if (event.key === "ArrowLeft") go(index - 1);
@@ -206,24 +240,56 @@ export function PhotoField({ photos, onOpen }: { photos: readonly Photo[]; onOpe
           drag.current = null;
           if (!start) return;
           const dx = event.clientX - start.x;
-          if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1));
-          else if (!start.moved) onOpen(index);
+          if (Math.abs(dx) > 48) {
+            go(index + (dx < 0 ? 1 : -1));
+            return;
+          }
+          if (start.moved) return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const mid = rect.width / 2;
+          const half = box.cardW / 2;
+          if (x < mid - half) go(index - 1);
+          else if (x > mid + half) go(index + 1);
+          else onOpen(index);
         }}
       >
-        {reduce ? <img src={`/img/${photo[0]}-800.webp`} alt="" /> : <canvas ref={canvasRef} aria-hidden="true" />}
+        <canvas ref={canvasRef} aria-hidden="true" />
+        {[-1, 0, 1].map((slot) => {
+          const photo = photos[(index + slot + count) % count];
+          const pos = slot - shift * dir;
+          const assemble = Math.max(0, 1 - Math.abs(pos));
+          const opacity = reduce ? (slot === 0 ? 1 : 0.35) : assemble <= 0.58 ? 0 : (assemble - 0.58) / 0.42;
+          if (!reduce && Math.abs(pos) > 1.35) return null;
+          const left = `calc(50% + ${pos} * (${box.cardW}px + ${box.cardW * 0.22}px) - ${box.cardW / 2}px)`;
+          return (
+            <img
+              key={photo[0] + slot}
+              className="field-shot"
+              src={`/img/${photo[0]}-800.webp`}
+              alt=""
+              draggable={false}
+              style={{
+                width: box.cardW,
+                height: box.cardH,
+                left,
+                top: `calc(50% - ${box.cardH / 2}px)`,
+                opacity,
+              }}
+            />
+          );
+        })}
       </div>
       <div className="field-bar">
         <button type="button" onClick={() => go(index - 1)} aria-label="Previous photograph">
           ←
         </button>
-        <p>{photo[1]}</p>
+        <p>{photos[index][1]}</p>
         <button type="button" onClick={() => go(index + 1)} aria-label="Next photograph">
           →
         </button>
       </div>
-      <p className="field-hint">
-        {index + 1} of {photos.length} · Drag sideways. Tap the picture to open it.
-      </p>
+      <p className="field-hint">{index + 1} of {count} · Drag sideways. Tap the sharp photo to open it.</p>
     </div>
   );
 }
