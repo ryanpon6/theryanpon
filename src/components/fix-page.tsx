@@ -10,6 +10,19 @@ const PROBLEMS = [
   ["Another contractor's job that failed.", "Done right, warrantied, owned.", "Called in to fix it"],
 ] as const;
 
+const LOTS = [
+  {
+    address: "1428 18 Avenue NW",
+    steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"],
+  },
+  {
+    address: "76 Keswick Drive",
+    steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"],
+  },
+] as const;
+
+const DELAYS = ["Trade", "Supplier", "Weather", "Permit"] as const;
+
 const SKILLS: [string, string, number][] = [
   ["Entrepreneur", "Seventeen years running every job in my own company", 1],
   ["Website design", "Hand-built sites that bring in calls", 0],
@@ -39,7 +52,7 @@ const PHOTOS: [string, string, string, number, number][] = [
   ["tormach-cnc-mill-edmonton-workshop", "Tormach CNC mill in Ryan Pon's Edmonton workshop, used to machine custom parts.", "s4", 1500, 1000],
 ];
 
-const SITE = "https://www.theryanpon.com/";
+const SITE = "https://theryanpon.com/";
 
 const SCHEMA = {
   "@context": "https://schema.org",
@@ -183,6 +196,102 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
+function PortalDemo({
+  lot,
+  setLot,
+  lookup,
+  setLookup,
+  done,
+  setDone,
+  hold,
+  setHold,
+}: {
+  lot: number;
+  setLot: (index: number) => void;
+  lookup: string;
+  setLookup: (value: string) => void;
+  done: Record<string, boolean>;
+  setDone: (value: Record<string, boolean>) => void;
+  hold: (string | null)[];
+  setHold: (value: (string | null)[]) => void;
+}) {
+  const matches = LOTS.map((item, index) => ({ item, index })).filter(({ item }) =>
+    item.address.toLowerCase().includes(lookup.trim().toLowerCase()),
+  );
+  const current = LOTS[lot];
+  const checked = current.steps.map((_, index) => Boolean(done[`${lot}-${index}`]));
+  const nextIndex = checked.findIndex((on) => !on);
+  const next = nextIndex === -1 ? "This house is clear" : current.steps[nextIndex];
+  const reason = hold[lot];
+
+  function toggle(index: number) {
+    const key = `${lot}-${index}`;
+    setDone({ ...done, [key]: !done[key] });
+  }
+
+  function setReason(reasonName: string) {
+    setHold(hold.map((value, index) => (index === lot ? (value === reasonName ? null : reasonName) : value)));
+  }
+
+  return (
+    <div className="portal">
+      <label className="lookup">
+        <span>Look up an address</span>
+        <input
+          value={lookup}
+          placeholder="Try 1428 or Keswick"
+          onChange={(event) => {
+            const value = event.target.value;
+            setLookup(value);
+            const hit = LOTS.findIndex((item) => item.address.toLowerCase().includes(value.trim().toLowerCase()));
+            if (value.trim() && hit >= 0) setLot(hit);
+          }}
+        />
+      </label>
+      <div className="addr-row">
+        {matches.map(({ item, index }) => (
+          <button key={item.address} type="button" className={index === lot ? "on" : ""} onClick={() => setLot(index)}>
+            {item.address}
+          </button>
+        ))}
+        {matches.length === 0 && <p>No house at that address.</p>}
+      </div>
+      <div className="portal-grid">
+        <div className="board">
+          <p className="who">Site supervisor</p>
+          <h3>{current.address}</h3>
+          <ul>
+            {current.steps.map((label, index) => (
+              <li key={label}>
+                <button type="button" className={checked[index] ? "on" : ""} aria-pressed={checked[index]} onClick={() => toggle(index)}>
+                  <i aria-hidden="true">{checked[index] ? "✓" : ""}</i>
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="board pm">
+          <p className="who">Project manager</p>
+          <h3>{current.address}</h3>
+          <p className={`status${reason ? " late" : ""}`}>{reason ? `Delayed · ${reason}` : "On track"}</p>
+          <p className="next">
+            Next <b>{next}</b>
+          </p>
+          <div className="reasons">
+            {DELAYS.map((reasonName) => (
+              <button key={reasonName} type="button" className={reason === reasonName ? "on" : ""} onClick={() => setReason(reasonName)}>
+                {reasonName}
+              </button>
+            ))}
+          </div>
+          <p className="hint">Tap a reason if this house is held up. Tap it again to clear it.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Crack() {
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -214,10 +323,14 @@ export function FixPage() {
   const [step, setStep] = useState(0);
   const [x, setX] = useState(50);
   const [photo, setPhoto] = useState<number | null>(null);
-  // Full word track renders after mount, so crawlers read one clean H1 instead of the repeated word list.
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const [lot, setLot] = useState(0);
+  const [lookup, setLookup] = useState("");
+  const [done, setDone] = useState<Record<string, boolean>>({
+    "0-0": true,
+    "0-1": true,
+    "0-2": true,
+  });
+  const [hold, setHold] = useState<(string | null)[]>([null, "Supplier"]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -230,6 +343,11 @@ export function FixPage() {
     const ring = window.setInterval(() => setStep((index) => (index + 1) % 4), 1800);
     return () => window.clearInterval(ring);
   }, []);
+
+  // Full word track renders after mount, so crawlers read one clean H1 instead of the repeated word list.
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   const fixedCount = fixed.filter(Boolean).length;
 
@@ -266,6 +384,9 @@ export function FixPage() {
             </li>
             <li className="hide-m">
               <a href="#story">Story</a>
+            </li>
+            <li className="hide-m">
+              <a href="#portal">Portal</a>
             </li>
             <li className="hide-m">
               <a href="#skills">Skills</a>
@@ -319,7 +440,7 @@ export function FixPage() {
                 fetchPriority="high"
                 decoding="async"
               />
-              <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} decoding="async" />
+              <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} loading="lazy" decoding="async" />
             </figure>
           </div>
         </section>
@@ -416,6 +537,30 @@ export function FixPage() {
             ))}
           </div>
         </div>
+
+        <section id="portal">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">For home builders</p>
+              <h2>
+                Look up the address. <span className="mark">See the house.</span>
+              </h2>
+              <p className="portal-lead">
+                A project manager should not have to phone the site to find out where a house is at. The supervisor checks the work off. Concrete poured on the driveway. That address updates live. Rough grade is next. If a trade, a supplier, the weather, or a permit holds the build up, the timeline marks that house delayed and says exactly why.
+              </p>
+            </Reveal>
+            <PortalDemo
+              lot={lot}
+              setLot={setLot}
+              lookup={lookup}
+              setLookup={setLookup}
+              done={done}
+              setDone={setDone}
+              hold={hold}
+              setHold={setHold}
+            />
+          </div>
+        </section>
 
         <section id="skills">
           <div className="wrap">
