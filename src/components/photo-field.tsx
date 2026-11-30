@@ -366,7 +366,7 @@ export function CameraPlay({
         ×
       </button>
       <div className="cam-stage">
-        <img className="cam-plate" src="/media/r6-back-4.png" alt="" onLoad={() => {
+        <img className="cam-plate" src="/media/r6-back-5.png" alt="" onLoad={() => {
           const slot = slotRef.current?.getBoundingClientRect();
           if (!slot || slot.width < 40) return;
           setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
