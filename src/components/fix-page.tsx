@@ -968,6 +968,7 @@ export function FixPage() {
               src={`/img/${PHOTOS[photo][0]}.webp`}
               alt={PHOTOS[photo][1]}
               from={photoFrom}
+              onStep={(dir) => setPhoto((current) => (current === null ? current : (current + dir + PHOTOS.length) % PHOTOS.length))}
               onClose={() => {
                 setPhoto(null);
                 setPhotoFrom(null);

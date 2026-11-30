@@ -315,14 +315,24 @@ export function CameraPlay({
   alt,
   from,
   onClose,
+  onStep,
 }: {
   src: string;
   alt: string;
   from: { top: number; left: number; width: number; height: number };
   onClose: () => void;
+  onStep: (dir: -1 | 1) => void;
 }) {
   const slotRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState(from);
+  const [nudge, setNudge] = useState<"" | "l" | "r">("");
+  const drag = useRef<{ x: number; y: number } | null>(null);
+
+  function step(dir: -1 | 1) {
+    setNudge(dir < 0 ? "l" : "r");
+    onStep(dir);
+    window.setTimeout(() => setNudge(""), 320);
+  }
 
   useEffect(() => {
     let frame = 0;
@@ -335,6 +345,8 @@ export function CameraPlay({
     });
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key === "ArrowRight") step(1);
+      if (event.key === "ArrowLeft") step(-1);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -349,17 +361,35 @@ export function CameraPlay({
         Close
       </button>
       <div className="cam-stage">
-        <img className="cam-plate" src="/media/r6-back.jpg" alt="" />
-        <div className="cam-slot" ref={slotRef} />
-        <p className="cam-meta">EOS R6 Mark III</p>
+        <img className="cam-plate" src="/media/r6-back.png" alt="" />
+        <div
+          className="cam-slot"
+          ref={slotRef}
+          onPointerDown={(event) => {
+            drag.current = { x: event.clientX, y: event.clientY };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerUp={(event) => {
+            const start = drag.current;
+            drag.current = null;
+            if (!start) return;
+            const dx = event.clientX - start.x;
+            if (Math.abs(dx) > 36) {
+              step(dx < 0 ? 1 : -1);
+              return;
+            }
+            const slot = event.currentTarget.getBoundingClientRect();
+            const x = event.clientX - slot.left;
+            if (x < slot.width * 0.22) step(-1);
+            else if (x > slot.width * 0.78) step(1);
+          }}
+        />
+        <div className="cam-dial" aria-hidden="false">
+          <button type="button" aria-label="Previous photograph" onClick={() => step(-1)} />
+          <button type="button" aria-label="Next photograph" onClick={() => step(1)} />
+        </div>
       </div>
-      <img
-        className="cam-fly"
-        src={src}
-        alt=""
-        style={{ top: box.top, left: box.left, width: box.width, height: box.height }}
-        onClick={(event) => event.stopPropagation()}
-      />
+      <img className={`cam-fly${nudge ? ` nudge-${nudge}` : ""}`} src={src} alt="" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
     </div>
   );
 }
