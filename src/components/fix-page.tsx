@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { PhotoField } from "@/components/photo-field";
 import "@/fix.css";
 
 const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
@@ -953,28 +954,7 @@ export function FixPage() {
                 I love cameras, and I love the edit as much as the shot. These are mine. I finish them in Lightroom: the light, the colour, and what to leave out. A lot were made on winter trips. The rest are the shop, the street, and people.
               </p>
             </Reveal>
-            <Reveal className="photos">
-              {PHOTOS.map((item, index) => (
-                <button
-                  key={item[0]}
-                  type="button"
-                  className={`ph ${item[2]}`}
-                  aria-label={`View larger: ${item[1]}`}
-                  onClick={() => setPhoto(index)}
-                >
-                  <img
-                    src={`/img/${item[0]}-800.webp`}
-                    srcSet={`/img/${item[0]}-800.webp 800w, /img/${item[0]}.webp ${item[3]}w`}
-                    sizes="(max-width: 860px) 100vw, 50vw"
-                    alt={item[1]}
-                    width={800}
-                    height={Math.round((800 * item[4]) / item[3])}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
-              ))}
-            </Reveal>
+            <PhotoField photos={PHOTOS} onOpen={setPhoto} />
           </div>
           {photo !== null ? (
             <dialog className="lb" open aria-label="Photo viewer" onClick={() => setPhoto(null)} onKeyDown={(event) => {
