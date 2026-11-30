@@ -199,8 +199,10 @@ section{padding:clamp(72px,10vw,128px) 0}
 .field-bar button{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:20px}
 .field-bar button:hover{background:var(--rust);color:var(--ink)}
 .field-hint{margin-top:10px;color:var(--ink3);font-size:13px}
-.cam{position:fixed;inset:0;z-index:80;background:transparent;display:grid;place-items:center;pointer-events:none}
-.cam-stage{position:relative;width:min(92vw,760px);aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 28px 34px rgba(15,24,32,.28))}
+.cam{position:fixed;inset:0;z-index:80;background:transparent;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.cam-veil{position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(246,243,238,.28)}
+.cam-stage{position:relative;z-index:1;width:min(200vw,230vh);aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 28px 34px rgba(15,24,32,.28))}
+@media (max-width:760px){.cam-stage{width:248vw}}
 .cam-plate{width:100%;height:100%;object-fit:contain;display:block;pointer-events:auto}
 .cam-slot{position:absolute;left:24.1%;top:43.05%;width:44.7%;height:29.6%;pointer-events:auto;cursor:ew-resize;touch-action:pan-y}
 .cam-dial{position:absolute;left:71.5%;top:54%;width:14%;height:14%;display:flex;border-radius:50%;overflow:hidden;pointer-events:auto}

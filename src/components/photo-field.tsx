@@ -360,6 +360,7 @@ export function CameraPlay({
 
   return (
     <div className="cam" role="dialog" aria-modal="true" aria-label={alt}>
+      <div className="cam-veil" />
       <button type="button" className="cam-close" onClick={onClose}>
         Close
       </button>
