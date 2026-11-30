@@ -675,8 +675,8 @@ export function FixPage() {
               </div>
               <div className="ba-foot">
                 <span>Drag to compare. Template on the left, hand-built on the right.</span>
-                <a href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
-                  Visit landscapespecialists.ca ↗
+                <a className="pill" href="https://www.landscapespecialists.ca/" target="_blank" rel="noreferrer">
+                  Visit landscapespecialists.ca <span aria-hidden="true">→</span>
                 </a>
               </div>
             </Reveal>
