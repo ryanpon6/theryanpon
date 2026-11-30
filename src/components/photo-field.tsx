@@ -336,13 +336,15 @@ export function CameraPlay({
 
   useEffect(() => {
     let frame = 0;
+    const place = () => {
+      const slot = slotRef.current?.getBoundingClientRect();
+      if (!slot || slot.width < 40) return;
+      setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
+    };
     frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => {
-        const slot = slotRef.current?.getBoundingClientRect();
-        if (!slot) return;
-        setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
-      });
+      frame = requestAnimationFrame(place);
     });
+    window.addEventListener("resize", place);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key === "ArrowRight") step(1);
@@ -351,6 +353,7 @@ export function CameraPlay({
     window.addEventListener("keydown", onKey);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("resize", place);
       window.removeEventListener("keydown", onKey);
     };
   }, [onClose]);
@@ -361,7 +364,11 @@ export function CameraPlay({
         Close
       </button>
       <div className="cam-stage">
-        <img className="cam-plate" src="/media/r6-back.png" alt="" />
+        <img className="cam-plate" src="/media/r6-back.png" alt="" onLoad={() => {
+          const slot = slotRef.current?.getBoundingClientRect();
+          if (!slot || slot.width < 40) return;
+          setBox({ top: slot.top, left: slot.left, width: slot.width, height: slot.height });
+        }} />
         <div
           className="cam-slot"
           ref={slotRef}
