@@ -495,7 +495,7 @@ function SlideToFix() {
   return (
     <>
       <Reveal className="broken-head">
-        <h2>Something is always broken.</h2>
+        <h2>Something is always <span className="mark">broken.</span></h2>
         <div className="bk-meter">
           <span className="bar" aria-hidden="true">
             <i style={{ width: `${fixedCount * 25}%` }} />
