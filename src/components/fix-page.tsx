@@ -13,12 +13,34 @@ const PROBLEMS = [
 
 const LOTS = [
   {
-    address: "1428 18 Avenue NW",
+    address: "76 Keswick Drive",
+    cost: "$412k",
+    margin: "18%",
     steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"],
   },
   {
-    address: "76 Keswick Drive",
+    address: "88 Keswick Drive",
+    cost: "$398k",
+    margin: "16%",
     steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"],
+  },
+  {
+    address: "14 Keswick Way",
+    cost: "$455k",
+    margin: "12%",
+    steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"],
+  },
+  {
+    address: "22 Keswick Close",
+    cost: "$470k",
+    margin: "19%",
+    steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"],
+  },
+  {
+    address: "141 Keswick Boulevard",
+    cost: "$510k",
+    margin: "21%",
+    steps: ["Excavation", "Foundation", "Framing", "Mechanical", "Occupancy"],
   },
 ] as const;
 
@@ -201,8 +223,6 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 function PortalDemo({
   lot,
   setLot,
-  lookup,
-  setLookup,
   done,
   setDone,
   hold,
@@ -210,17 +230,14 @@ function PortalDemo({
 }: {
   lot: number;
   setLot: (index: number) => void;
-  lookup: string;
-  setLookup: (value: string) => void;
   done: Record<string, boolean>;
   setDone: (value: Record<string, boolean>) => void;
   hold: (string | null)[];
   setHold: (value: (string | null)[]) => void;
 }) {
   const [tone, setTone] = useState<"tangerine" | "mint">("tangerine");
-  const matches = LOTS.map((item, index) => ({ item, index })).filter(({ item }) =>
-    item.address.toLowerCase().includes(lookup.trim().toLowerCase()),
-  );
+  const [onlyHeld, setOnlyHeld] = useState(false);
+  const visible = LOTS.map((item, index) => ({ item, index })).filter(({ index }) => !onlyHeld || hold[index]);
   const current = LOTS[lot];
   const checked = current.steps.map((_, index) => Boolean(done[`${lot}-${index}`]));
   const doneCount = checked.filter(Boolean).length;
@@ -239,25 +256,40 @@ function PortalDemo({
     setHold(hold.map((value, index) => (index === lot ? (value === reasonName ? null : reasonName) : value)));
   }
 
+  function toggleFilter() {
+    const nextOn = !onlyHeld;
+    setOnlyHeld(nextOn);
+    if (nextOn && !hold[lot]) {
+      const first = hold.findIndex(Boolean);
+      if (first >= 0) setLot(first);
+    }
+  }
+
   return (
     <div className={`dash tone-${tone}`}>
       <div className="dash-top">
-        <p className="dash-brand">
-          Lotbook <span>Overview</span>
-        </p>
-        <label className="dash-search">
-          <span className="vh">Look up an address</span>
-          <input
-            value={lookup}
-            placeholder="Look up an address"
-            onChange={(event) => {
-              const value = event.target.value;
-              setLookup(value);
-              const hit = LOTS.findIndex((item) => item.address.toLowerCase().includes(value.trim().toLowerCase()));
-              if (value.trim() && hit >= 0) setLot(hit);
-            }}
-          />
-        </label>
+        <p className="dash-brand">Keswick</p>
+        <div className="dash-tools">
+          <label>
+            <span className="vh">Address</span>
+            <select
+              value={visible.some(({ index }) => index === lot) ? lot : ""}
+              onChange={(event) => {
+                if (event.target.value !== "") setLot(Number(event.target.value));
+              }}
+            >
+              {visible.length === 0 && <option value="">No houses held up</option>}
+              {visible.map(({ item, index }) => (
+                <option key={item.address} value={index}>
+                  {item.address}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="button" className={onlyHeld ? "filter on" : "filter"} aria-pressed={onlyHeld} onClick={toggleFilter}>
+            Filter
+          </button>
+        </div>
         <div className="tones" role="group" aria-label="Panel color">
           <button type="button" className={tone === "tangerine" ? "on" : ""} onClick={() => setTone("tangerine")}>
             Tangerine
@@ -271,21 +303,12 @@ function PortalDemo({
         </span>
       </div>
 
-      <div className="dash-picks">
-        {matches.map(({ item, index }) => (
-          <button key={item.address} type="button" className={index === lot ? "on" : ""} onClick={() => setLot(index)}>
-            {item.address}
-          </button>
-        ))}
-        {matches.length === 0 && <p>No house at that address.</p>}
-      </div>
-
       <div className="dash-grid">
         <div className="dash-side">
           <article>
             <span>Houses open</span>
-            <b>2</b>
-            <small>Updating now</small>
+            <b>{LOTS.length}</b>
+            <small>In Keswick</small>
           </article>
           <article>
             <span>This lot</span>
@@ -313,12 +336,22 @@ function PortalDemo({
         </div>
 
         <article className="hero-card">
-          <span>Project manager</span>
+          <span>Address</span>
           <h3>{current.address}</h3>
           <p className={reason ? "late" : ""}>{reason ? `Delayed · ${reason}` : "On schedule"}</p>
           <p className="next">
             Next <b>{next}</b>
           </p>
+          <div className="money">
+            <div>
+              <span>Cost of build</span>
+              <b>{current.cost}</b>
+            </div>
+            <div>
+              <span>Profit margin</span>
+              <b>{current.margin}</b>
+            </div>
+          </div>
           <div className="meter" aria-hidden="true">
             <i style={{ width: `${(doneCount / current.steps.length) * 100}%` }} />
           </div>
@@ -612,13 +645,12 @@ export function FixPage() {
   const [photo, setPhoto] = useState<number | null>(null);
   const [photoFrom, setPhotoFrom] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const [lot, setLot] = useState(0);
-  const [lookup, setLookup] = useState("");
   const [done, setDone] = useState<Record<string, boolean>>({
     "0-0": true,
     "0-1": true,
     "0-2": true,
   });
-  const [hold, setHold] = useState<(string | null)[]>([null, "Supplier"]);
+  const [hold, setHold] = useState<(string | null)[]>([null, null, "Permit", null, null]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -770,8 +802,6 @@ export function FixPage() {
             <PortalDemo
               lot={lot}
               setLot={setLot}
-              lookup={lookup}
-              setLookup={setLookup}
               done={done}
               setDone={setDone}
               hold={hold}
