@@ -17,6 +17,7 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.04em;line-heig
 h2{font-size:clamp(34px,4.6vw,64px)}
 .kick{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--rust-dk);margin-bottom:16px}
 section{padding:clamp(72px,10vw,128px) 0}
+section.rp4{padding:0}
 #broken{padding-bottom:12px}
 #story{padding-top:32px}
 :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
@@ -207,22 +208,6 @@ html:has(.fix){scroll-padding-top:72px}
 .ba .lab{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:var(--cream);font-size:13px;font-weight:600;pointer-events:none}
 .ba .l{left:16px}.ba .r{right:16px}
 .ba-foot{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:16px;color:var(--ink3);font-size:14px}
-
-/* loop */
-.loop{background:var(--bg2)}
-.loop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
-.ring{position:relative;width:min(440px,62vw);aspect-ratio:1;margin:40px auto;border:2px dashed #B7AE9F;border-radius:50%}
-.ring::before{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid var(--line)}
-.ring b{position:absolute;transform:translate(-50%,-50%);padding:14px 22px;border-radius:999px;font-family:var(--head);font-weight:700;font-size:clamp(16px,1.7vw,22px);background:var(--bg);color:var(--ink);transition:background-color .4s,color .4s,transform .4s;white-space:nowrap}
-.ring b.on{background:var(--rust);color:#fff;transform:translate(-50%,-50%) scale(1.08)}
-.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:600;color:var(--ink3);padding:30%}
-.loop p.body{margin-top:20px;font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink2);max-width:32em}
-@media (max-width:860px){
-  .loop .wrap{grid-template-columns:1fr}
-  .loop h2{font-size:clamp(30px,8vw,40px);line-height:1.02}
-  .ring{width:min(220px,52vw);margin:48px auto 20px}
-  .ring b{font-size:15px;padding:10px 14px}
-}
 
 /* photos */
 .field{margin-top:36px}

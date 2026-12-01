@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { CameraPlay, PhotoField } from "@/components/photo-field";
+import { GrowthRings } from "@/components/growth-rings";
 import "@/fix.css";
 
 const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
@@ -183,8 +184,6 @@ const SCHEMA = {
     },
   ],
 };
-
-const LOOP = ["Build", "Test", "Reflect", "Improve"];
 
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -640,7 +639,6 @@ export function FixPage() {
   const year = new Date().getFullYear();
   const [scrolled, setScrolled] = useState(false);
   const [skill, setSkill] = useState(3);
-  const [step, setStep] = useState(0);
   const [x, setX] = useState(50);
   const [photo, setPhoto] = useState<number | null>(null);
   const [photoFrom, setPhotoFrom] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
@@ -657,11 +655,6 @@ export function FixPage() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const ring = window.setInterval(() => setStep((index) => (index + 1) % 4), 1800);
-    return () => window.clearInterval(ring);
   }, []);
 
   // Full word track renders after mount, so crawlers read one clean H1 instead of the repeated word list.
@@ -735,38 +728,7 @@ export function FixPage() {
           </div>
         </section>
 
-        <section className="loop" id="loop">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">How I work</p>
-              <h2>
-                <span className="mark">Summers</span> I build.
-                <br />
-                <span className="mark">Winters</span> I rethink.
-              </h2>
-              <p className="body">
-                Summer is the landscaping business. I'm on site with Landscape Specialists. The websites, the apps, and the rest of what I show here happen on my own time, mostly once the season slows down.
-              </p>
-            </Reveal>
-            <Reveal>
-              <div className="ring" aria-label="Build, test, reflect, improve, repeated every year">
-                {LOOP.map((label, index) => (
-                  <b
-                    key={label}
-                    className={step === index ? "on" : ""}
-                    style={{
-                      left: index === 0 || index === 2 ? "50%" : index === 1 ? "100%" : "0%",
-                      top: index === 0 ? "0%" : index === 2 ? "100%" : "50%",
-                    }}
-                  >
-                    {label}
-                  </b>
-                ))}
-                <span className="c">Every year, a little better</span>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <GrowthRings />
 
         <section id="broken">
           <div className="wrap">
