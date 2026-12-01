@@ -662,12 +662,10 @@ export function FixPage() {
             <li className="hide-m">
               <a href="#photos">Photos</a>
             </li>
-            <li>
-              <a className="pill" href="#contact">
-                Hire me
-              </a>
-            </li>
           </ul>
+          <a className="pill" href="#contact">
+            Hire me
+          </a>
         </div>
       </header>
 
