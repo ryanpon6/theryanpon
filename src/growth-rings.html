@@ -19,7 +19,14 @@
     </div>
     <div class="rp4-foot">
       <ol class="rp4-steps"><li class="on">Build</li><li>Test</li><li>Reflect</li><li>Improve</li></ol>
-      <p class="rp4-desc"></p>
+      <div class="rp4-reel">
+        <div class="rp4-reel-track">
+          <p>Summer is when we build and install.</p>
+          <p>We install and take notes at the same time. Better methods, cleaner steps. Just watching how the build goes.</p>
+          <p>When the season ends, we go through those notes. Reflecting happens in the winter.</p>
+          <p>Winter is when we find the better way. Next summer we build on it, and the cycle starts again.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -49,7 +56,8 @@
 .rp4-steps{list-style:none;margin:0 0 10px;padding:0;display:flex;gap:8px;flex-wrap:wrap}
 .rp4-steps li{font:800 clamp(13px,3.6vw,16px)/1 var(--display);padding:10px 14px;border-radius:999px;background:var(--cream);transition:background .3s,color .3s}
 .rp4-steps li.on{background:var(--orange);color:#fff}
-.rp4-desc{margin:0;font:500 clamp(15px,4vw,18px)/1.4 system-ui,sans-serif;color:var(--ink2);min-height:2.8em}
+.rp4-reel{height:5.4em;overflow:hidden}
+.rp4-reel-track p{margin:0;height:5.4em;font:500 clamp(15px,4vw,18px)/1.4 system-ui,sans-serif;color:var(--ink2)}
 @media (min-width:900px){
   .rp4-stick{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;column-gap:48px}
   .rp4-head{align-self:end}.rp4-stage{grid-row:1/3;grid-column:2}.rp4-foot{align-self:start}
@@ -66,11 +74,7 @@ const mk=(t,a={},par)=>{const e=document.createElementNS(NS,t);for(const k in a)
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{a=hex(a);b=hex(b);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`};
 const NAVY='#12405a',OR='#ff8a4c',CREAM='#f6f3ef',MIST='#e4ecf1';
-const DESC=['A seed goes in the ground. Every job, every long day, it grows.',
-            'Cut it open. The season’s work shows up as a ring.',
-            'Growth stops. A dark winter line, and time to look closer.',
-            'The rings lift into ground I’ve shaped. Every year, a little better.'];
-const NAMES=['Build','Test','Reflect','Improve'], SEAS=['Summer','Summer','Winter','Winter → Spring'];
+const NAMES=['Build','Test','Reflect','Improve'], SEAS=['Summer','Summer','Winter','Winter'];
 
 document.querySelectorAll('.rp4').forEach((s,idx)=>init(s,idx));
 
@@ -124,7 +128,7 @@ function init(s,idx){
   const seam=seedG.lastChild;
 
   const $=q=>s.querySelector(q);
-  const pin=$('.rp4-pin'),pinT=$('.rp4-pinT'),pinS=$('.rp4-pinS'),year=$('.rp4-year'),desc=$('.rp4-desc'),
+  const pin=$('.rp4-pin'),pinT=$('.rp4-pinT'),pinS=$('.rp4-pinS'),year=$('.rp4-year'),reel=$('.rp4-reel-track'),
         steps=[...s.querySelectorAll('.rp4-steps li')],tilt=$('.rp4-tilt');
   let last=-1,lastYear=N;
 
@@ -203,8 +207,9 @@ function init(s,idx){
     const edge=p<.25?maxL+4:discR+8;
     pin.style.setProperty('--py',(-edge*scale-6)+'px');
     pin.style.setProperty('--po',p<.02?0:1-seg(p,.76,.82));
-    if(st!==last){steps.forEach((li,i)=>li.classList.toggle('on',i===st));pinT.textContent=NAMES[st];pinS.textContent=SEAS[st];
-      desc.textContent=DESC[st];last=st}
+    if(st!==last){steps.forEach((li,i)=>li.classList.toggle('on',i===st));pinT.textContent=NAMES[st];pinS.textContent=SEAS[st];last=st}
+    const local=p*4-st, slide=st<3&&local>0.68?ease((local-0.68)/0.32):0;
+    reel.style.transform=`translateY(${(-(st+slide)*25).toFixed(3)}%)`;
   }
   let raf=0;
   const upd=()=>{raf=0;const r=s.getBoundingClientRect(),tot=r.height-innerHeight;render(C(-r.top/tot))};
