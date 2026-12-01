@@ -673,47 +673,39 @@ export function FixPage() {
 
       <main id="start">
         <section className="hero" aria-label="Introduction">
-          <div className="wrap">
-            <div className="hero-text">
-              <h1>
-                <span className="kick h1-kick">Ryan Pon · Edmonton · Entrepreneur since 2009</span>
-                I fix{" "}
-                <span className="vh">websites, quotes, projects, marketing, sales, apps and busywork.</span>
-                <span className="rot" aria-hidden="true">
-                  <span className={`rot-track${mounted ? "" : " still"}`}>
-                    {(mounted ? [...WORDS, WORDS[0]] : [WORDS[0]]).map((item, index) => (
-                      <span key={`${item}-${index}`}>{item}</span>
-                    ))}
-                  </span>
+          <picture className="hero-bg">
+            <source media="(max-width: 760px)" srcSet="/img/ryan-pon-hero-mobile.webp" width={1000} height={1930} />
+            <img
+              src="/img/ryan-pon-hero-desktop.webp"
+              alt="Ryan Pon, Edmonton entrepreneur and owner of Landscape Specialists Ltd., standing with arms crossed"
+              width={2948}
+              height={1512}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div className="hero-fade" aria-hidden="true" />
+          <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} loading="lazy" decoding="async" />
+          <div className="wrap hero-text">
+            <h1>
+              <span className="vh">Ryan Pon · Edmonton · Entrepreneur since 2009. </span>
+              I fix{" "}
+              <span className="vh">websites, quotes, projects, marketing, sales, apps and busywork.</span>
+              <span className="rot" aria-hidden="true">
+                <span className={`rot-track${mounted ? "" : " still"}`}>
+                  {(mounted ? [...WORDS, WORDS[0]] : [WORDS[0]]).map((item, index) => (
+                    <span key={`${item}-${index}`}>{item}</span>
+                  ))}
                 </span>
-              </h1>
-              <p className="sub">
-                The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.
-              </p>
-              <div className="ctas">
-                <a className="pill" href="#contact">
-                  What's broken? <span aria-hidden="true">→</span>
-                </a>
-                <a className="ghost" href="#broken">
-                  See how I work
-                </a>
-              </div>
-            </div>
-            <figure className="hero-img">
-              <img
-                src="/img/ryan-pon-edmonton-entrepreneur.webp"
-                alt="Ryan Pon, Edmonton entrepreneur and owner of Landscape Specialists Ltd., standing with arms crossed"
-                width={1200}
-                height={1200}
-                fetchPriority="high"
-                decoding="async"
-              />
-              <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} loading="lazy" decoding="async" />
-            </figure>
+              </span>
+            </h1>
+            <p className="sub">
+              The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.
+            </p>
           </div>
         </section>
 
-        <section id="broken" style={{ paddingTop: 0 }}>
+        <section id="broken">
           <div className="wrap">
             <SlideToFix />
           </div>
