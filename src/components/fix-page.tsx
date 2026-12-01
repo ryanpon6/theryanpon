@@ -735,6 +735,37 @@ export function FixPage() {
           </div>
         </section>
 
+        <section className="loop" id="loop">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">How I work</p>
+              <h2>
+                <span className="mark">Summers</span> I build. <span className="mark">Winters</span> I rethink.
+              </h2>
+              <p className="body">
+                Summer is the landscaping business. I'm on site with Landscape Specialists. The websites, the apps, and the rest of what I show here happen on my own time, mostly once the season slows down.
+              </p>
+            </Reveal>
+            <Reveal>
+              <div className="ring" aria-label="Build, test, reflect, improve, repeated every year">
+                {LOOP.map((label, index) => (
+                  <b
+                    key={label}
+                    className={step === index ? "on" : ""}
+                    style={{
+                      left: index === 0 || index === 2 ? "50%" : index === 1 ? "100%" : "0%",
+                      top: index === 0 ? "0%" : index === 2 ? "100%" : "50%",
+                    }}
+                  >
+                    {label}
+                  </b>
+                ))}
+                <span className="c">Every year, a little better</span>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         <section id="broken">
           <div className="wrap">
             <SlideToFix />
@@ -935,37 +966,6 @@ export function FixPage() {
                   decoding="async"
                 />
               </a>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="loop" id="loop">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">How I work</p>
-              <h2>
-                <span className="mark">Summers</span> I build. <span className="mark">Winters</span> I rethink.
-              </h2>
-              <p className="body">
-                On site I fix and build. In the off season I step back and look at what worked, what didn't and what could be simpler. Then I test the new answer the next summer.
-              </p>
-            </Reveal>
-            <Reveal>
-              <div className="ring" aria-label="Build, test, reflect, improve, repeated every year">
-                {LOOP.map((label, index) => (
-                  <b
-                    key={label}
-                    className={step === index ? "on" : ""}
-                    style={{
-                      left: index === 0 || index === 2 ? "50%" : index === 1 ? "100%" : "0%",
-                      top: index === 0 ? "0%" : index === 2 ? "100%" : "50%",
-                    }}
-                  >
-                    {label}
-                  </b>
-                ))}
-                <span className="c">Every year, a little better</span>
-              </div>
             </Reveal>
           </div>
         </section>
