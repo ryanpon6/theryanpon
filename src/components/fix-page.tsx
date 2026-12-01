@@ -763,6 +763,10 @@ export function FixPage() {
                 A project manager should not have to phone the site to find out where a house is at. The supervisor checks the work off. Concrete poured on the driveway. That address updates live. Rough grade is next. If a trade, a supplier, the weather, or a permit holds the build up, the timeline marks that house delayed and says exactly why.
               </p>
             </Reveal>
+            <figure className="mock-shot">
+              <img src="/img/lotbook-company-mock.png" alt="Mockup of the company dashboard: cities, supervisors, permits, sales, and cost of builds." width={1360} height={820} />
+              <figcaption>Mockup only. The live house portal is underneath.</figcaption>
+            </figure>
             <PortalDemo
               lot={lot}
               setLot={setLot}

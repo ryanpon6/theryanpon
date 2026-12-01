@@ -121,6 +121,9 @@ html:has(.fix){scroll-padding-top:72px}
 
 /* builder dashboard */
 .portal-lead{max-width:44em;margin-top:22px;color:var(--ink2);font-size:clamp(17px,1.25vw,19px);line-height:1.65}
+.mock-shot{margin:28px 0 36px}
+.mock-shot img{width:100%;height:auto;border-radius:20px}
+.mock-shot figcaption{margin-top:10px;color:var(--ink3);font-size:14px}
 .dash{--accent:#FF8449;--glow:#ffe4d4;margin-top:32px;background:#12191d;color:#e7eef2;border-radius:28px;padding:16px;box-shadow:0 28px 70px rgba(15,68,92,.16)}
 .dash.tone-mint{--accent:#7ddec8;--glow:#e5fff6}
 .dash-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 8px 14px}
