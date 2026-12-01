@@ -217,7 +217,12 @@ html:has(.fix){scroll-padding-top:72px}
 .ring b.on{background:var(--rust);color:#fff;transform:translate(-50%,-50%) scale(1.08)}
 .ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:600;color:var(--ink3);padding:30%}
 .loop p.body{margin-top:20px;font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink2);max-width:32em}
-@media (max-width:860px){.loop .wrap{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .loop .wrap{grid-template-columns:1fr}
+  .loop h2{font-size:clamp(30px,8vw,40px);line-height:1.02}
+  .ring{width:min(220px,52vw);margin:48px auto 20px}
+  .ring b{font-size:15px;padding:10px 14px}
+}
 
 /* photos */
 .field{margin-top:36px}

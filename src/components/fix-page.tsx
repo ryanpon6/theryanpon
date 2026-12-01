@@ -740,7 +740,9 @@ export function FixPage() {
             <Reveal>
               <p className="kick">How I work</p>
               <h2>
-                <span className="mark">Summers</span> I build. <span className="mark">Winters</span> I rethink.
+                <span className="mark">Summers</span> I build.
+                <br />
+                <span className="mark">Winters</span> I rethink.
               </h2>
               <p className="body">
                 Summer is the landscaping business. I'm on site with Landscape Specialists. The websites, the apps, and the rest of what I show here happen on my own time, mostly once the season slows down.
@@ -820,10 +822,10 @@ export function FixPage() {
             <Reveal>
               <p className="kick">For home builders</p>
               <h2>
-                Look up the address. <span className="mark">See the house.</span>
+                Stop chasing your crew. <span className="mark">See the details.</span>
               </h2>
               <p className="portal-lead">
-                A project manager should not have to phone the site to find out where a house is at. The supervisor checks the work off. Concrete poured on the driveway. That address updates live. Rough grade is next. If a trade, a supplier, the weather, or a permit holds the build up, the timeline marks that house delayed and says exactly why.
+                Owners and project managers shouldn't have to call their own people for an answer. The supervisor checks the work off and that house updates live. If a trade, a supplier, the weather, or a permit holds it up, the lot shows what got missed and why.
               </p>
             </Reveal>
             <figure className="mock-shot">
@@ -845,7 +847,9 @@ export function FixPage() {
           <div className="wrap">
             <Reveal>
               <p className="kick">What I can do</p>
-              <h2>Everything I've had to fix myself.</h2>
+              <h2>
+                Everything I've had to fix <span className="mark">myself.</span>
+              </h2>
             </Reveal>
             <Reveal className="bento">
               {SKILLS.map((item, index) => (
@@ -974,7 +978,9 @@ export function FixPage() {
           <div className="wrap">
             <Reveal>
               <p className="kick">Photographs</p>
-              <h2>Where I go to think.</h2>
+              <h2>
+                My <span className="mark">Escape.</span>
+              </h2>
               <p className="photo-note">
                 I love cameras, and I love the edit as much as the shot. These are mine, finished in Lightroom during travel time over the years.
               </p>
