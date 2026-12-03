@@ -86,6 +86,8 @@ const SCHEMA = {
       "@id": `${SITE}#website`,
       url: SITE,
       name: "Ryan Pon",
+      description:
+        "Personal site of Ryan Pon, an Edmonton entrepreneur who designs websites, AI automation and builder portals.",
       inLanguage: "en-CA",
       publisher: { "@id": `${SITE}#ryan` },
     },
@@ -93,12 +95,14 @@ const SCHEMA = {
       "@type": "ProfilePage",
       "@id": `${SITE}#profile`,
       url: SITE,
-      name: "Ryan Pon | Edmonton AI Automation, Web Design & Business Fixer",
+      name: "Ryan Pon | Edmonton Web Design, AI Automation & Portals",
+      description:
+        "Edmonton entrepreneur since 2009. Ryan Pon designs websites, AI automation, quoting systems and live builder portals. Owner of Landscape Specialists.",
       isPartOf: { "@id": `${SITE}#website` },
       about: { "@id": `${SITE}#ryan` },
       mainEntity: { "@id": `${SITE}#ryan` },
       primaryImageOfPage: { "@id": `${SITE}#portrait` },
-      dateModified: "2026-12-03T00:00:00-07:00",
+      dateModified: "2026-12-03T15:00:00-06:00",
       inLanguage: "en-CA",
     },
     {
@@ -108,7 +112,7 @@ const SCHEMA = {
       contentUrl: `${SITE}img/ryan-pon-edmonton-entrepreneur.webp`,
       width: 1200,
       height: 1200,
-      caption: "Ryan Pon, Edmonton entrepreneur and problem solver",
+      caption: "Ryan Pon, Edmonton web designer, AI builder and owner of Landscape Specialists Ltd.",
     },
     {
       "@type": "Person",
@@ -116,9 +120,9 @@ const SCHEMA = {
       name: "Ryan Pon",
       url: SITE,
       image: { "@id": `${SITE}#portrait` },
-      jobTitle: "Entrepreneur, AI automation and web consultant",
+      jobTitle: "Web designer and AI automation consultant",
       description:
-        "Edmonton entrepreneur who has run Landscape Specialists Ltd. since 2009. Fixes the slow, repetitive parts of a business with AI automation, websites, quoting systems, client portals, apps and marketing.",
+        "Edmonton entrepreneur who has run Landscape Specialists Ltd. since 2009. Designs websites, AI automation, quoting systems, live builder portals, apps and marketing.",
       email: "mailto:hello@theryanpon.com",
       telephone: "+1-780-709-0358",
       address: {
@@ -153,7 +157,9 @@ const SCHEMA = {
         "https://www.facebook.com/ryan.pon.1",
         "https://x.com/ryanpon",
         "https://landscapespecialists.ca/",
+        "https://blabara.com/",
         "https://nextaibreakout.com/",
+        "https://github.com/ryanpon6",
       ],
       knowsAbout: [
         "AI automation",
@@ -170,6 +176,9 @@ const SCHEMA = {
         "Landscaping",
         "Carpentry",
         "Photography",
+        "Builder portals",
+        "Home builder project tracking",
+        "Voice-to-text apps",
       ],
       makesOffer: [
         "AI automation for repetitive business tasks",
@@ -180,7 +189,12 @@ const SCHEMA = {
         "App development",
       ].map((name) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name, areaServed: "Edmonton, Alberta" },
+        itemOffered: {
+          "@type": "Service",
+          name,
+          areaServed: ["Edmonton", "Alberta", "Canada"],
+          provider: { "@id": `${SITE}#ryan` },
+        },
       })),
     },
   ],
