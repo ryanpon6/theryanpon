@@ -1,23 +1,290 @@
 {
   "installCommand": "npm install --omit=dev --no-audit --no-fund",
   "redirects": [
-    { "source": "/portraits", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/portraits/", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/wildlife-animals", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/wildlife-animals/", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/landscape", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/landscape/", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/norway", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/norway/", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/bali", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/bali/", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/industrial", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/industrial/", "destination": "/#photos", "statusCode": 301 },
-    { "source": "/contact", "destination": "/#contact", "statusCode": 301 },
-    { "source": "/contact/", "destination": "/#contact", "statusCode": 301 },
-    { "source": "/products", "destination": "/", "statusCode": 301 },
-    { "source": "/products/", "destination": "/", "statusCode": 301 },
-    { "source": "/custom-products", "destination": "/", "statusCode": 301 },
-    { "source": "/custom-products/", "destination": "/", "statusCode": 301 }
+    {
+      "source": "/portraits",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portraits/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portraits/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wildlife-animals",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wildlife-animals/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wildlife-animals/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/animals",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/animals/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/animals/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/candidportraits",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/candidportraits/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/candidportraits/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/landscape",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/landscape/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/landscape/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/norway",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/norway/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/norway/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bali",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bali/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bali/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/denmark",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/denmark/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/denmark/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lisbon",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lisbon/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lisbon/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/madrid",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/madrid/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/madrid/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portugal",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portugal/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portugal/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/spain",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/spain/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/spain/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/industrial",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/industrial/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/industrial/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/photography",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/photography/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/photography/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/custom-products",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/custom-products/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/custom-products/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/store",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/store/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welding",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welding/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welding/:path*",
+      "destination": "/",
+      "statusCode": 301
+    }
   ]
 }

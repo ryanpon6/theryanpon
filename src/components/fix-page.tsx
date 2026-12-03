@@ -98,7 +98,7 @@ const SCHEMA = {
       about: { "@id": `${SITE}#ryan` },
       mainEntity: { "@id": `${SITE}#ryan` },
       primaryImageOfPage: { "@id": `${SITE}#portrait` },
-      dateModified: "2026-11-29",
+      dateModified: "2026-12-03T00:00:00-07:00",
       inLanguage: "en-CA",
     },
     {
@@ -152,6 +152,7 @@ const SCHEMA = {
         "https://www.instagram.com/ryan_keaton_pon/",
         "https://www.facebook.com/ryan.pon.1",
         "https://x.com/ryanpon",
+        "https://landscapespecialists.ca/",
         "https://nextaibreakout.com/",
       ],
       knowsAbout: [
