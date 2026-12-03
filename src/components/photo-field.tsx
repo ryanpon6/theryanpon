@@ -343,22 +343,10 @@ function closeUp() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   if (vw >= 760) {
-    const camAspect = 1243 / 947;
-    let stageW = Math.min(vw * 0.62, 860);
-    let stageH = stageW / camAspect;
-    const maxH = vh * 0.84;
-    if (stageH > maxH) {
-      stageH = maxH;
-      stageW = stageH * camAspect;
-    }
-    const stageLeft = (vw - stageW) / 2;
-    const stageTop = (vh - stageH) / 2;
-    return {
-      top: stageTop + SLOT.t * stageH,
-      left: stageLeft + SLOT.l * stageW,
-      width: SLOT.w * stageW,
-      height: SLOT.h * stageH,
-    };
+    // Desktop photo size is locked at 2x the fitted-camera LCD. Do not rescale.
+    const width = Math.min(vw * 0.634, 880);
+    const height = width / 1.5;
+    return { top: (vh - height) / 2, left: (vw - width) / 2, width, height };
   }
   let width = Math.min(vw * 0.96, 1100);
   let height = Math.min(vh * 0.78, width / 1.15);
