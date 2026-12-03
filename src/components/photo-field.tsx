@@ -344,10 +344,19 @@ function closeUp() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   if (vw >= 760) {
-    // Width stays locked. Height follows the real screen so the camera is not stretched.
-    const width = Math.min(vw * 0.634, 880);
-    const height = width / SCREEN;
-    return { top: (vh - height) / 2, left: (vw - width) / 2, width, height };
+    const margin = 36;
+    const body = { l: 0, t: 0.135, r: 0.998, b: 0.865 };
+    const bodyW = body.r - body.l;
+    const bodyH = body.b - body.t;
+    let stage = Math.min((vw - margin * 2) / bodyW, (vh - margin * 2) / bodyH);
+    const stageLeft = (vw - stage * bodyW) / 2 - stage * body.l;
+    const stageTop = (vh - stage * bodyH) / 2 - stage * body.t;
+    return {
+      left: stageLeft + SLOT.l * stage,
+      top: stageTop + SLOT.t * stage,
+      width: stage * SLOT.w,
+      height: stage * SLOT.h,
+    };
   }
   let width = Math.min(vw * 0.96, 1100);
   width *= 0.9;
@@ -440,10 +449,22 @@ export function CameraPlay({
           <button type="button" aria-label="Next photograph" onClick={() => step(1)} />
         </div>
       </div>
-      <button type="button" className="cam-edge prev" aria-label="Previous photograph" onClick={() => step(-1)}>
+      <button
+        type="button"
+        className="cam-edge prev"
+        aria-label="Previous photograph"
+        style={{ left: shot.left - 56, top: shot.top + shot.height / 2 }}
+        onClick={() => step(-1)}
+      >
         ‹
       </button>
-      <button type="button" className="cam-edge next" aria-label="Next photograph" onClick={() => step(1)}>
+      <button
+        type="button"
+        className="cam-edge next"
+        aria-label="Next photograph"
+        style={{ left: shot.left + shot.width + 12, top: shot.top + shot.height / 2 }}
+        onClick={() => step(1)}
+      >
         ›
       </button>
     </div>

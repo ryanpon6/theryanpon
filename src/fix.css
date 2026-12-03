@@ -239,10 +239,8 @@ html:has(.fix){scroll-padding-top:72px}
 @keyframes cam-nudge-l{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
 .cam-close{position:absolute;top:14px;right:14px;z-index:5;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:rgba(246,243,238,.94);color:var(--ink);border:1.5px solid var(--ink);font-size:30px;line-height:1}
 .cam-close:hover{background:var(--ink);color:var(--cream)}
-.cam-edge{position:absolute;top:50%;z-index:5;width:36px;height:72px;margin-top:-36px;color:#fff;font-size:32px;line-height:1;background:rgba(0,0,0,.25)}
-.cam-edge.prev{left:0;border-radius:0 14px 14px 0}
-.cam-edge.next{right:0;border-radius:14px 0 0 14px}
-.cam-edge:hover{background:rgba(0,0,0,.45)}
+.cam-edge{position:absolute;z-index:5;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;border-radius:50%;color:#fff;font-size:28px;line-height:1;background:rgba(15,68,92,.72);border:1px solid rgba(255,255,255,.35)}
+.cam-edge:hover{background:var(--rust);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.cam-fly,.cam-blur,.cam-veil,.cam-stage,.cam-fly.nudge-r,.cam-fly.nudge-l{transition:none;animation:none}}
 dialog.lb{border:0;padding:0;background:rgba(20,18,16,.94);width:100vw;height:100vh;max-width:none;max-height:none;position:fixed;inset:0;z-index:80}
 dialog.lb::backdrop{background:rgba(20,18,16,.94)}
