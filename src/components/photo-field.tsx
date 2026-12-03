@@ -88,7 +88,7 @@ export function PhotoField({
 
   useEffect(() => {
     const plate = new Image();
-    plate.src = "/media/r6-back.webp";
+    plate.src = "/media/r6-back.png";
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => setReduce(media.matches);
     apply();
@@ -337,21 +337,21 @@ export function PhotoField({
   );
 }
 
-const SLOT = { l: 0.1955, t: 0.434, w: 0.5117, h: 0.4477 };
+const SLOT = { l: 0.098, t: 0.454, w: 0.527, h: 0.393 };
+const SCREEN = SLOT.w / SLOT.h;
 
 function closeUp() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   if (vw >= 760) {
-    // Desktop photo size is locked at 2x the fitted-camera LCD. Do not rescale.
+    // Width stays locked. Height follows the real screen so the camera is not stretched.
     const width = Math.min(vw * 0.634, 880);
-    const height = width / 1.5;
+    const height = width / SCREEN;
     return { top: (vh - height) / 2, left: (vw - width) / 2, width, height };
   }
   let width = Math.min(vw * 0.96, 1100);
-  let height = Math.min(vh * 0.78, width / 1.15);
   width *= 0.9;
-  height *= 0.9;
+  const height = width / SCREEN;
   return { top: (vh - height) / 2, left: (vw - width) / 2, width, height };
 }
 
@@ -419,7 +419,7 @@ export function CameraPlay({
         className="cam-stage"
         style={{ left: shot.left - SLOT.l * stageW, top: shot.top - SLOT.t * stageH, width: stageW, height: stageH }}
       >
-        <img className="cam-plate" src="/media/r6-back.webp" alt="" />
+        <img className="cam-plate" src="/media/r6-back.png" alt="" />
         <div
           className="cam-slot"
           ref={slotRef}
