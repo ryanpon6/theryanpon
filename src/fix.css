@@ -20,6 +20,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 section.rp4{padding:0}
 #broken{padding-bottom:12px}
 #story{padding-top:32px}
+@media (min-width:861px){#story{padding-top:104px}}
 :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 
 /* header */

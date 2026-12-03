@@ -57,10 +57,15 @@
 .rp4-steps li{font:800 clamp(13px,3.6vw,16px)/1 var(--display);padding:10px 14px;border-radius:999px;background:var(--cream);transition:background .3s,color .3s}
 .rp4-steps li.on{background:var(--orange);color:#fff}
 .rp4-reel{height:5.4em;overflow:hidden}
+.rp4-reel-track{transition:transform .45s ease}
 .rp4-reel-track p{margin:0;height:5.4em;font:500 clamp(15px,4vw,18px)/1.4 system-ui,sans-serif;color:var(--ink2)}
 @media (min-width:900px){
-  .rp4-stick{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;column-gap:48px}
-  .rp4-head{align-self:end}.rp4-stage{grid-row:1/3;grid-column:2}.rp4-foot{align-self:start}
+  .rp4-stick{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);grid-template-rows:auto auto;align-content:center;column-gap:clamp(32px,4vw,72px);row-gap:22px}
+  .rp4-head{grid-column:1;grid-row:1;align-self:end}
+  .rp4-foot{grid-column:1;grid-row:2;align-self:start}
+  .rp4-stage{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .rp4-tilt{width:min(40vw,500px)}
+  .rp4-reel,.rp4-reel-track p{height:3.4em}
 }
 @media (prefers-reduced-motion:reduce){.rp4 *{transition:none!important;animation:none!important}}
 </style>
@@ -208,8 +213,7 @@ function init(s,idx){
     pin.style.setProperty('--py',(-edge*scale-6)+'px');
     pin.style.setProperty('--po',p<.02?0:1-seg(p,.76,.82));
     if(st!==last){steps.forEach((li,i)=>li.classList.toggle('on',i===st));pinT.textContent=NAMES[st];pinS.textContent=SEAS[st];last=st}
-    const local=p*4-st, slide=st<3&&local>0.68?ease((local-0.68)/0.32):0;
-    reel.style.transform=`translateY(${(-(st+slide)*25).toFixed(3)}%)`;
+    reel.style.transform=`translateY(${(-st*25).toFixed(3)}%)`;
   }
   let raf=0;
   const upd=()=>{raf=0;const r=s.getBoundingClientRect(),tot=r.height-innerHeight;render(C(-r.top/tot))};
