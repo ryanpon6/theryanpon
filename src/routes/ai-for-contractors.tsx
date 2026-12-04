@@ -4,7 +4,7 @@ import { ContractorsPage } from "@/components/contractors-page";
 const URL = "https://theryanpon.com/ai-for-contractors";
 const TITLE = "AI for Contractors & Trades in Edmonton | Ryan Pon";
 const DESCRIPTION =
-  "Edmonton contractor since 2009 helping trades use AI: business reviews, done-for-you quoting systems, client portals and automations. No long contracts.";
+  "Edmonton contractor since 2009 helping trades with AI: estimates, timesheets, accounting automation, scheduling, portals and full website builds that win clients.";
 
 export const Route = createFileRoute("/ai-for-contractors")({
   head: () => ({
