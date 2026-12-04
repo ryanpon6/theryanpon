@@ -48,7 +48,7 @@ const SERVICES = [
   },
   {
     name: "Support",
-    body: "Optional, with no contract. Most owners keep me on monthly because the setup keeps saving them more than it costs, and I keep improving their leads, scheduling, invoicing, estimating, follow-ups and referrals.",
+    body: "Optional, with no contract. If you want me on, I can keep improving your leads, scheduling, invoicing, estimating, follow-ups and referrals.",
   },
 ];
 
@@ -85,7 +85,7 @@ const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
   ["Can you build my website too?", "Yes. Full website builds are part of the Build step: designed for your trade, written to explain your work, and set up to show on Google."],
   ["What does it cost?", "It depends on the job. The review is a fixed price, so you know what you're getting before committing to anything bigger. My goal is that once you're set up, there are no added costs."],
-  ["Do I have to pay monthly?", "No. Monthly support is optional. Owners usually keep it because the savings and new leads are worth more than it costs. If it isn't paying off, stop any time."],
+  ["Do I have to pay monthly?", "No. Monthly support is optional, and you can stop any time."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
   ["How long does setup take?", "Most single systems, like estimate templates or timesheets, are running within a few weeks."],
