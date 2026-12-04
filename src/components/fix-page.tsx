@@ -702,6 +702,9 @@ export function FixPage() {
             <li className="hide-m">
               <a href="#photos">Photos</a>
             </li>
+            <li className="hide-m">
+              <a href="/ai-for-contractors">AI for trades</a>
+            </li>
           </ul>
           <a className="pill" href="#contact">
             Hire me
@@ -780,6 +783,9 @@ export function FixPage() {
                   Blabara
                 </a>{" "}
                 works better than the one he was paying for.
+              </p>
+              <p>
+                Now I do the same for other trades. <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.
               </p>
               <p className="last">I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
             </Reveal>
@@ -1031,6 +1037,7 @@ export function FixPage() {
             <a href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
               NextAiBreakout
             </a>
+            <a href="/ai-for-contractors">AI for contractors</a>
             <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
               Landscape Specialists
             </a>
