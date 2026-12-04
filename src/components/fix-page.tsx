@@ -702,13 +702,16 @@ export function FixPage() {
             <li className="hide-m">
               <a href="#photos">Photos</a>
             </li>
-            <li>
-              <a href="/ai-for-contractors">AI for trades</a>
-            </li>
           </ul>
-          <a className="pill" href="#contact">
-            Hire me
-          </a>
+          <div className="top-actions">
+            <a className="top-trades" href="/ai-for-contractors">
+              <span className="hide-m">For contractors</span>
+              <span className="show-m">For trades</span>
+            </a>
+            <a className="pill" href="/ai-for-contractors#contact">
+              Hire me
+            </a>
+          </div>
         </div>
       </header>
 

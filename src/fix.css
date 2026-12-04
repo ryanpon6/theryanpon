@@ -288,3 +288,14 @@ footer a:hover{color:var(--rust-dk)}
 .h1-kick{display:block;font-family:var(--body);line-height:1.65}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .rot-track.still{animation:none}
+
+/* header actions: contractors page + hire me (visible on phones) */
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-trades{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(247,244,239,.7);color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.top-trades:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.top.scrolled .top-trades{border-color:var(--ink);color:var(--ink)}
+.top.scrolled .top-trades:hover{background:var(--ink);color:var(--cream)}
+.show-m{display:none}
+@media (max-width:860px){.show-m{display:inline}.top-actions .pill{padding:10px 16px}.top-trades{padding:0 14px;font-size:14px}}
+@media (min-width:861px){.top .top-actions{justify-self:end}}
+@media (max-width:860px){.top-actions .hide-m{display:none}}

@@ -5,6 +5,21 @@ import "@/contractors.css";
 const SITE = "https://theryanpon.com/";
 const URL = `${SITE}ai-for-contractors`;
 
+// Hero headline endings: paperwork for the buried, the rest for owners who need more work.
+const H_WORDS = ["paperwork", "follow-up", "marketing", "next job", "paperwork"];
+
+// New website-form inquiries to Landscape Specialists (Ryan's own company), unique people per year,
+// counted Dec 3, 2026. 2021–2025 on a Squarespace template; new self-built site launched March 2026.
+const INQUIRIES = [
+  { year: "2021", count: 21 },
+  { year: "2022", count: 29 },
+  { year: "2023", count: 23 },
+  { year: "2024", count: 17 },
+  { year: "2025", count: 39 },
+  { year: "2026", count: 139, note: "to Dec" },
+];
+const INQ_MAX = 139;
+
 const WORDS = ["estimates.", "timesheets.", "bookkeeping.", "scheduling.", "website.", "estimates."];
 
 // Before → now. Each card flips on scroll (desktop), on hover, or on tap.
@@ -227,7 +242,21 @@ function CardField() {
           <div className="fp-copy">
             <p className="kick">Edmonton · Contractor since 2009</p>
             <h1>
-              The job's done. <span className="fp-accent">The paperwork</span> isn't.
+              <span className="vh">The job's done. The paperwork, the follow-up, the marketing and the next job aren't.</span>
+              <span aria-hidden="true">
+                The job's done.{" "}
+                <span className="fp-accent">
+                  The{" "}
+                  <span className="fp-h-rot">
+                    <span className="fp-h-track">
+                      {H_WORDS.map((w, i) => (
+                        <span key={`${w}-${i}`}>{w}</span>
+                      ))}
+                    </span>
+                  </span>
+                </span>{" "}
+                isn't.
+              </span>
             </h1>
             <p className="fp-rot-line">
               I automate your{" "}
@@ -241,7 +270,7 @@ function CardField() {
               <span className="vh">estimates, timesheets, bookkeeping, scheduling and website.</span>
             </p>
             <p className="fp-sub">
-              Every card is a problem I had running my own landscaping crew. {animated ? "Scroll and watch them flip." : "Tap one to see what it looks like now."} I'll do the same for your trade.
+              Buried in paperwork, or need more work coming in? Every card is a problem I had running my own landscaping crew. {animated ? "Scroll and watch them flip." : "Tap one to see what it looks like now."} I'll do the same for your trade.
             </p>
             <div className="fp-meter" aria-hidden="true">
               <span className="fp-meter-bar">
@@ -492,6 +521,51 @@ export function ContractorsPage() {
                 </a>
               ))}
             </Reveal>
+
+            <div id="inquiries" className="ct-inq">
+              <Reveal className="ct-inq-grid">
+                <div>
+                  <p className="kick">Proof, from my own company</p>
+                  <h3 className="ct-inq-title">
+                    Website inquiries jumped <span className="mark">about 5×.</span>
+                  </h3>
+                  <p className="ct-inq-body">
+                    These are new inquiries through the website of my own landscaping company, Landscape Specialists: people asking for an estimate, not booked jobs. From 2021 to 2025, on a Squarespace template, I averaged about 26 inquiries a year. In March 2026 I launched a site I rebuilt myself with AI, and added an instant-estimate tool. As of Dec 2026, I've had 139 inquiries, about 5 times that average.
+                  </p>
+                  <div className="ct-inq-stats">
+                    <div>
+                      <b>139</b>
+                      <span>new inquiries in 2026, as of Dec</span>
+                    </div>
+                    <div>
+                      <b>about 5×</b>
+                      <span>the 2021–2025 average</span>
+                    </div>
+                    <div>
+                      <b>about 26</b>
+                      <span>a year on the old template, 2021–2025</span>
+                    </div>
+                  </div>
+                </div>
+                <figure className="ct-bars">
+                  <ol aria-label="New website inquiries per year">
+                    {INQUIRIES.map((row) => (
+                      <li key={row.year} className={row.note ? "is-now" : undefined}>
+                        <span className="ct-bar-year">
+                          {row.year}
+                          {row.note ? <small> {row.note}</small> : null}
+                        </span>
+                        <span className="ct-bar">
+                          <i style={{ ["--w" as string]: `${(row.count / INQ_MAX) * 100}%` }} />
+                        </span>
+                        <b className="ct-bar-count">{row.count}</b>
+                      </li>
+                    ))}
+                  </ol>
+                  <figcaption>New website inquiries per year. 2026 is year-to-date as of Dec 2026.</figcaption>
+                </figure>
+              </Reveal>
+            </div>
 
             <Reveal>
               <h3 className="ct-ba-title">Same company. Fixed website.</h3>
