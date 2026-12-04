@@ -30,7 +30,6 @@ export const Route = createRootRoute({
       { name: "twitter:creator", content: "@ryanpon" },
     ],
     links: [
-      { rel: "canonical", href: "https://theryanpon.com/" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
