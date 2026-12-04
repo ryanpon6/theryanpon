@@ -148,3 +148,5 @@
 @media (max-width:760px){.ct-terrain{display:none}}
 .ct .cta .mark{color:var(--rust)}
 .ct-cta-sub{margin-top:18px;max-width:28em;color:rgba(247,244,239,.85);font-size:18px}
+/* QC: the reduced-motion rule above sits before .fp-rot-track's animation, so repeat it here to win the cascade */
+@media (prefers-reduced-motion:reduce){.fp-rot-track{animation:none}}
