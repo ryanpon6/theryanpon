@@ -530,7 +530,7 @@ export function ContractorsPage() {
                     Website inquiries jumped <span className="mark">about 5×.</span>
                   </h3>
                   <p className="ct-inq-body">
-                    These are new inquiries through the website of my own landscaping company, Landscape Specialists: people asking for an estimate, not booked jobs. From 2021 to 2025, on a Squarespace template, I averaged about 26 inquiries a year. In March 2026 I launched a site I rebuilt myself with AI, and added an instant-estimate tool. As of Dec 2026, I've had 139 inquiries, about 5 times that average.
+                    These are new inquiries through the website of my own landscaping company, Landscape Specialists: people asking for an estimate, not booked jobs. From 2021 to 2025, on a Squarespace template, I averaged about 26 inquiries a year. In March 2026 I launched a site I rebuilt myself with AI, then added an instant-estimate tool in April. As of Dec 2026, I've had 139 inquiries, about 5 times that average.
                   </p>
                   <div className="ct-inq-stats">
                     <div>
