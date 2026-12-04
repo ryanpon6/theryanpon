@@ -702,7 +702,7 @@ export function FixPage() {
             <li className="hide-m">
               <a href="#photos">Photos</a>
             </li>
-            <li className="hide-m">
+            <li>
               <a href="/ai-for-contractors">AI for trades</a>
             </li>
           </ul>
