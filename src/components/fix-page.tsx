@@ -124,7 +124,6 @@ const SCHEMA = {
       description:
         "Edmonton entrepreneur who has run Landscape Specialists Ltd. since 2009. Designs websites, AI automation, quoting systems, live builder portals, apps and marketing.",
       email: "mailto:hello@theryanpon.com",
-      telephone: "+1-780-709-0358",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Edmonton",
@@ -1004,9 +1003,6 @@ export function FixPage() {
                 <a className="pill" href="mailto:hello@theryanpon.com?subject=Something%20needs%20fixing">
                   hello@theryanpon.com <span aria-hidden="true">→</span>
                 </a>
-                <a className="tel" href="tel:+17807090358">
-                  (780) 709-0358
-                </a>
               </div>
             </Reveal>
           </div>
@@ -1041,6 +1037,7 @@ export function FixPage() {
               NextAiBreakout
             </a>
             <a href="/ai-for-contractors">AI for contractors</a>
+            <a href="/privacy">Privacy</a>
             <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
               Landscape Specialists
             </a>

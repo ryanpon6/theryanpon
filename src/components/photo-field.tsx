@@ -327,7 +327,7 @@ export function PhotoField({
         <button type="button" onClick={() => go(index - 1)} aria-label="Previous photograph">
           ←
         </button>
-        <p>{photos[index][1]}</p>
+        <p aria-live="polite">{photos[index][1]}</p>
         <button type="button" onClick={() => go(index + 1)} aria-label="Next photograph">
           →
         </button>

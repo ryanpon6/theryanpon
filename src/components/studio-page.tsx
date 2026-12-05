@@ -650,9 +650,6 @@ function Contact() {
             <a className="block text-lg hover:text-ember" href="mailto:hello@theryanpon.com">
               hello@theryanpon.com
             </a>
-            <a className="block text-mist hover:text-bone" href="tel:+17807090358">
-              Landscape Specialists · (780) 709-0358
-            </a>
             <p className="text-mist">Edmonton, Alberta · born in South Africa</p>
           </div>
         </div>

@@ -617,9 +617,6 @@ export function ContractorsPage() {
                 <a className="pill" href="mailto:hello@theryanpon.com?subject=Help%20for%20my%20trades%20business">
                   hello@theryanpon.com <span aria-hidden="true">→</span>
                 </a>
-                <a className="tel" href="tel:+17807090358">
-                  (780) 709-0358
-                </a>
               </div>
             </div>
           </div>
@@ -637,6 +634,7 @@ export function ContractorsPage() {
             <a href="https://blabara.com/" target="_blank" rel="noreferrer">
               Blabara
             </a>
+            <a href="/privacy">Privacy</a>
             <a href="https://www.linkedin.com/in/theryanpon" target="_blank" rel="noreferrer">
               LinkedIn
             </a>
