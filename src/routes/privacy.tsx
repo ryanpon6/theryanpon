@@ -36,7 +36,7 @@ function PrivacyPage() {
         <div className="wrap pv-body">
           <p className="kick">Privacy</p>
           <h1>How this site treats a visit.</h1>
-          <p className="pv-updated">Updated [date].</p>
+          <p className="pv-updated">Updated December 4, 2026.</p>
 
           <h2>Who's responsible</h2>
           <p>
@@ -70,15 +70,15 @@ function PrivacyPage() {
             The typefaces are loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser requests those files from Google, and that request can include your IP address.
           </p>
           <p>
-            The site is hosted by Vercel. Vercel keeps the server logs described above. [confirm how long those logs are kept]
+            The site is hosted by Vercel. The server logs stay on Vercel's servers. I do not download them or keep a copy on my own computer. Vercel deletes them on a short schedule: about an hour on its free plan, and longer only on a paid plan. I do not ask them to keep the logs any longer than that.
           </p>
           <p>
-            Pages also load a script from grok.com, at https://grok.com/grok-app-builder/extensions.js. It is added by the tool that builds this site. [confirm: is the grok.com app-builder script needed on the live site?]
+            Pages also load a script from grok.com, at https://grok.com/grok-app-builder/extensions.js. It is there because this site is published with the Grok app builder. Your browser requests that file from grok.com.
           </p>
 
           <h2>Outside Canada</h2>
           <p>
-            Google (Analytics and Fonts), Vercel, and grok.com process that visit information outside Canada. [confirm country]
+            I am in Canada. Google (Analytics and Fonts), Vercel, and grok.com are not. They process that visit information in the United States.
           </p>
 
           <h2>Ask to see it, or fix it</h2>
