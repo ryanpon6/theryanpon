@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0F445C">
+  <title>Ryan Pon | Edmonton Web Design, AI Automation &amp; Portals</title>
+  <meta name="description" content="Edmonton entrepreneur since 2009. Ryan Pon designs websites, AI automation, quoting systems and live builder portals. Owner of Landscape Specialists.">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --sailor: #0F445C;
+      --tangerine: #FF8449;
+      --cream: #F7F4EF;
+      --paper: #FFFFFF;
+      --mist: #E7EEF1;
+      --ink: #0F445C;
+      --ink2: #3A6072;
+      --line: #D3DEE3;
+      --head: "Unbounded", system-ui, sans-serif;
+      --body: "Inter Tight", system-ui, sans-serif;
+      --gut: clamp(18px, 4vw, 40px);
+      --max: 1120px;
+      --header: 72px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--cream); color: var(--ink); }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    a { color: var(--sailor); }
+    :focus-visible { outline: 3px solid var(--tangerine); outline-offset: 3px; }
+    .pill:focus-visible, .fixall:focus-visible { outline-color: var(--sailor); }
+    .vh {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 80;
+      background: var(--tangerine);
+      color: var(--sailor);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - var(--gut) * 2)); margin: 0 auto; }
+    h1, h2 {
+      font-family: var(--head);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin: 0;
+    }
+    h1 { font-size: clamp(42px, 6.4vw, 84px); color: var(--cream); }
+    h2 { font-size: clamp(32px, 4.6vw, 58px); color: var(--sailor); }
+    h1 em, h2 em { font-style: normal; color: var(--tangerine); }
+    .kick {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sailor);
+    }
+    .kick::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 4px;
+      margin-right: 8px;
+      border-radius: 99px;
+      background: var(--tangerine);
+      transform: translateY(-2px);
+    }
+
+    /* scroll reveal: fade, un-blur, rise. .in wins. A late keyframe keeps a missed observer from leaving a section blank. */
+    .rise {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(28px);
+      transition: opacity .8s cubic-bezier(.2,.7,.1,1), filter .8s cubic-bezier(.2,.7,.1,1), transform .8s cubic-bezier(.2,.7,.1,1);
+    }
+    .rise.in { opacity: 1; filter: blur(0); transform: none; }
+    .rise:not(.in) { animation: show-anyway .01s linear 4s forwards; }
+    @keyframes show-anyway { to { opacity: 1; filter: blur(0); transform: none; } }
+
+    .top {
+      position: fixed;
+      z-index: 40;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding-top: env(safe-area-inset-top);
+      background: transparent;
+      transition: background-color .3s, border-color .3s, box-shadow .3s;
+      border-bottom: 1px solid transparent;
+    }
+    .top.scrolled {
+      background: rgba(247, 244, 239, .94);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .top-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header);
+    }
+    .logo {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .top.scrolled .logo { color: var(--sailor); }
+    .mode {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(8, 22, 32, .35);
+      border: 1px solid rgba(247, 244, 239, .35);
+    }
+    .top.scrolled .mode { background: var(--mist); border-color: transparent; }
+    .mode button {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .top.scrolled .mode button { color: var(--sailor); }
+    .mode button[aria-pressed="true"] { background: var(--tangerine); color: var(--sailor); }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--header) + env(safe-area-inset-top) + 24px) 0 56px;
+      overflow: hidden;
+      background: #0A2E3F;
+      color: var(--cream);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: -14% 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% center;
+    }
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(8, 28, 40, .88) 0%, rgba(8, 28, 40, .72) 34%, rgba(8, 28, 40, .28) 58%, rgba(8, 28, 40, 0) 74%),
+        linear-gradient(180deg, rgba(8, 28, 40, .55) 0%, rgba(8, 28, 40, 0) 28%, rgba(8, 28, 40, 0) 70%, rgba(8, 28, 40, .35) 100%);
+    }
+    .hero-sign {
+      position: absolute;
+      z-index: 2;
+      right: clamp(20px, 4vw, 56px);
+      bottom: 36px;
+      width: min(210px, 36vw);
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .35));
+    }
+    .hero-copy { position: relative; z-index: 2; width: min(680px, 100%); }
+    .hero .kick { color: var(--cream); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .chips li {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 68, 92, .55);
+      border: 1px solid rgba(247, 244, 239, .28);
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .band { padding: clamp(64px, 9vw, 108px) 0; scroll-margin-top: 84px; }
+    .phone, .ba, .cards { scroll-margin-top: 96px; }
+    .band.white { background: var(--paper); }
+    .band.mist { background: var(--mist); }
+    .split { display: grid; gap: 22px; }
+    .shot {
+      margin: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--mist);
+      box-shadow: 0 18px 50px rgba(15, 68, 92, .12);
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; }
+    .shot.wide { aspect-ratio: 16 / 10; }
+    .shot.tall { aspect-ratio: 4 / 5; }
+    .shot.square { aspect-ratio: 1; }
+    .shot figcaption { padding: 10px 2px 0; color: var(--ink2); font-size: 14px; background: transparent; box-shadow: none; }
+    .shot.cap { aspect-ratio: auto; overflow: visible; background: transparent; box-shadow: none; }
+    .px-frame { overflow: hidden; border-radius: 24px; aspect-ratio: 2 / 1; box-shadow: 0 18px 50px rgba(15, 68, 92, .12); }
+    .px-frame img { width: 100%; height: 140%; max-width: none; object-fit: cover; object-position: center; margin-top: -12%; }
+
+    .copy { min-width: 0; }
+    .rest {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-top: 18px;
+      padding: 0 16px 0 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--sailor);
+      color: var(--sailor);
+      font-weight: 700;
+      font-size: 15px;
+      background: transparent;
+    }
+    .rest:hover, .rest[aria-expanded="true"] { background: var(--sailor); color: var(--cream); }
+    .rest .chev { transition: transform .35s ease; }
+    .rest[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .on-dark .rest { border-color: rgba(247, 244, 239, .75); color: var(--cream); }
+    .on-dark .rest:hover, .on-dark .rest[aria-expanded="true"] {
+      background: var(--tangerine);
+      border-color: var(--tangerine);
+      color: var(--sailor);
+    }
+    .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease; }
+    .drawer.open { grid-template-rows: 1fr; }
+    .drawer-in { overflow: hidden; }
+    .drawer-in .prose { padding-top: 16px; max-width: 42em; }
+    .prose p { margin: 0; color: var(--ink2); font-size: 17px; line-height: 1.7; }
+    .prose p + p { margin-top: 0.95em; }
+    .prose a { font-weight: 700; }
+    .quote {
+      margin: 0 0 14px;
+      padding-top: 4px;
+      font-family: var(--head);
+      font-weight: 500;
+      font-size: clamp(20px, 2vw, 28px);
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      color: var(--sailor);
+    }
+    .on-dark .prose p, .on-dark .prose a { color: var(--cream); }
+    .hero .drawer-in .prose p { color: rgba(247, 244, 239, .92); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .flip {
+      display: block;
+      width: 100%;
+      perspective: 1200px;
+      text-align: left;
+    }
+    .flip-inner {
+      display: grid;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .flip.is-fixed .flip-inner { transform: rotateY(180deg); }
+    .face {
+      grid-area: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 210px;
+      padding: 22px;
+      border-radius: 22px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .face.front {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      box-shadow: 0 10px 30px rgba(15, 68, 92, .06);
+    }
+    .face.back {
+      background: var(--sailor);
+      color: var(--cream);
+      transform: rotateY(180deg);
+    }
+    .tag {
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .tag.bad { color: #8E1B14; background: #FDE8E4; }
+    .tag.good { color: var(--sailor); background: var(--tangerine); }
+    .face p {
+      margin: 0;
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+    .how { font-family: var(--body); font-weight: 600; font-size: 14px; letter-spacing: 0; color: rgba(247, 244, 239, .8); }
+    .fixbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .fixbar p { margin: 0; color: var(--ink2); font-weight: 600; }
+    .fixbar b { color: var(--sailor); font-family: var(--head); font-size: 22px; }
+    .fixall, .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--tangerine);
+      color: var(--sailor);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .fixall:hover, .pill:hover { background: var(--sailor); color: var(--cream); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .phone {
+      width: min(100%, 390px);
+      margin: 28px auto 0;
+      padding: 14px 12px 18px;
+      border-radius: 36px;
+      background: #071820;
+      box-shadow: 0 24px 60px rgba(15, 68, 92, .28), inset 0 0 0 2px #1a3c4e;
+    }
+    .ear {
+      width: 92px;
+      height: 8px;
+      margin: 2px auto 12px;
+      border-radius: 99px;
+      background: #143244;
+    }
+    .screen { background: #0C1E28; color: var(--cream); border-radius: 26px; padding: 16px 14px 18px; }
+    .screen-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .brand { margin: 0; font-family: var(--head); font-weight: 800; letter-spacing: -0.03em; }
+    .live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+    .live i { width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; display: block; }
+    .lot-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(247, 244, 239, .72); }
+    .lot-label select {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 6px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(247, 244, 239, .22);
+      background: #143244;
+      color: var(--cream);
+      font: 600 16px/1 var(--body);
+    }
+    .status { margin: 14px 0 0; font-family: var(--head); font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
+    .status.late { color: var(--tangerine); }
+    .next { margin: 4px 0 12px; color: rgba(247, 244, 239, .8); }
+    .next b { color: var(--tangerine); }
+    .meter { height: 8px; border-radius: 99px; background: #143244; overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 0; background: var(--tangerine); transition: width .35s ease; }
+    .count { margin: 8px 0 0; font-size: 14px; font-weight: 700; }
+    .steps { list-style: none; margin: 8px 0 0; padding: 0; }
+    .step {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(247, 244, 239, .12);
+      color: var(--cream);
+      text-align: left;
+      font-weight: 600;
+    }
+    .box {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      border: 2px solid rgba(247, 244, 239, .45);
+      font-weight: 800;
+      color: var(--sailor);
+    }
+    .step.on .box { background: var(--tangerine); border-color: var(--tangerine); }
+    .held { margin-top: 14px; }
+    .held p { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(247, 244, 239, .72); }
+    .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .reasons button {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 244, 239, .28);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .reasons button.on { background: var(--tangerine); border-color: var(--tangerine); color: var(--sailor); }
+    .money { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .money div { background: #143244; border-radius: 14px; padding: 10px 12px; }
+    .money span { display: block; font-size: 12px; color: rgba(247, 244, 239, .7); }
+    .money b { display: block; margin-top: 2px; font-family: var(--head); font-size: 16px; letter-spacing: -0.03em; }
+
+    .skills { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 0; padding: 0; }
+    .skills li {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .skills .n { font-family: var(--head); font-weight: 700; font-size: 12px; color: var(--ink2); }
+    .skills .name { font-family: var(--head); font-weight: 700; font-size: clamp(16px, 2vw, 20px); letter-spacing: -0.03em; line-height: 1.15; }
+    .defs { margin: 0; }
+    .defs div + div { margin-top: 12px; }
+    .defs dt { font-weight: 800; color: var(--sailor); }
+    .defs dd { margin: 2px 0 0; color: var(--ink2); }
+
+    .ba {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0A2E3F;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      user-select: none;
+      box-shadow: 0 18px 50px rgba(15, 68, 92, .12);
+    }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; pointer-events: none; }
+    .ba .after { clip-path: inset(0 0 0 var(--x, 50%)); }
+    .ba .lab {
+      position: absolute;
+      top: 14px;
+      z-index: 2;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--sailor);
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+    .ba .l { left: 14px; }
+    .ba .r { right: 14px; }
+    .ba .handle {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: var(--x, 50%);
+      width: 3px;
+      background: var(--tangerine);
+      transform: translateX(-1.5px);
+      pointer-events: none;
+    }
+    .ba .handle::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--tangerine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M9 8l-5 6 5 6M19 8l5 6-5 6' fill='none' stroke='%230F445C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 26px no-repeat;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, .7);
+    }
+    .hint { margin: 12px 0 0; color: var(--ink2); font-size: 15px; font-weight: 600; }
+
+    .photo-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+      overflow: hidden;
+      padding-block: 40px;
+      margin-block: -40px;
+    }
+    .pcol { display: flex; flex-direction: column; gap: 12px; }
+    .pic {
+      display: block;
+      padding: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .pic img { width: 100%; height: auto; }
+    #light { border: 0; padding: 12px; background: transparent; max-width: min(1080px, 96vw); }
+    #light::backdrop { background: rgba(8, 22, 32, .86); }
+    #light img { width: 100%; height: auto; border-radius: 16px; }
+    #light .x {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--sailor);
+      font-weight: 800;
+    }
+
+    .contact {
+      background: var(--sailor);
+      color: var(--cream);
+      text-align: left;
+    }
+    .contact h2 { color: var(--cream); }
+    .contact .kick { color: var(--cream); }
+    .sign { width: min(240px, 70%); height: auto; margin-bottom: 18px; }
+    .foot {
+      background: var(--sailor);
+      color: var(--cream);
+      padding: 8px 0 calc(28px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(247, 244, 239, .16);
+    }
+    .foot .wrap { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: space-between; }
+    .foot span, .foot a { color: var(--cream); font-size: 14px; }
+    .social { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .social a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
+    .social a:hover { color: var(--tangerine); }
+
+    html[data-mode="quiet"] .hands-only { display: none; }
+
+    @media (min-width: 800px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+      .skills { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .hero { align-items: center; padding-bottom: 72px; }
+      .split { grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 48px; align-items: center; }
+      .photo-stage { grid-template-columns: 1fr 1fr 1fr; }
+      .pcol.span { display: flex; }
+    }
+    @media (max-width: 899px) {
+      .pcol.span { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+      .hero-sign { display: none; }
+      .hero { align-items: flex-start; padding-top: calc(var(--header) + env(safe-area-inset-top) + 18px); }
+      .hero-bg img { object-position: center 30%; }
+      .hero-fade {
+        background: linear-gradient(180deg, rgba(8, 28, 40, .9) 0%, rgba(8, 28, 40, .72) 24%, rgba(8, 28, 40, .18) 48%, rgba(8, 28, 40, 0) 64%);
+      }
+      h1 { font-size: clamp(40px, 12vw, 56px); }
+    }
+    @media (max-width: 420px) {
+      .mode button { padding: 0 10px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rise, .rise:not(.in) {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
+      .flip-inner, .drawer, .rest .chev, .meter i { transition: none; }
+    }
+  </style>
+  <script>
+    document.documentElement.dataset.mode = /(?:^|[?&])mode=quiet(?:&|$)/.test(location.search) ? "quiet" : "hands";
+  </script>
+  <noscript><style>.rise{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to the work</a>
+  <header class="top" id="bar">
+    <div class="wrap top-in">
+      <a class="logo" href="#top">ryan pon</a>
+      <div class="mode" role="group" aria-label="Page version">
+        <button type="button" id="mode-hands" aria-pressed="true">Hands-on</button>
+        <button type="button" id="mode-quiet" aria-pressed="false">Quiet</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero rise in" aria-label="Introduction">
+      <div class="hero-bg" data-depth="0.16" data-limit="80">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/img/ryan-pon-hero-mobile.webp" width="1000" height="1930">
+          <img src="/img/ryan-pon-hero-desktop.webp" alt="Ryan Pon, Edmonton entrepreneur and owner of Landscape Specialists Ltd., standing with arms crossed" width="2948" height="1512" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <img class="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width="600" height="319">
+      <div class="wrap hero-copy on-dark">
+        <p class="kick">Edmonton · since 2009</p>
+        <h1><span class="vh">Ryan Pon · Edmonton · Entrepreneur since 2009. </span>I fix the <em>busywork.</em></h1>
+        <ul class="chips" aria-label="What gets fixed">
+          <li>websites</li>
+          <li>quotes</li>
+          <li>projects</li>
+          <li>marketing</li>
+          <li>sales</li>
+          <li>apps</li>
+        </ul>
+        <button type="button" class="rest" aria-expanded="false" aria-controls="d-hero">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="drawer" id="d-hero">
+          <div class="drawer-in">
+            <div class="prose">
+              <p>The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band white rise" id="seasons">
+      <div class="wrap split">
+        <figure class="shot wide">
+          <img src="/img/tromso-norway-winter-last-light.webp" alt="Tromsø, Norway at last light on a winter evening." width="1800" height="1012" loading="lazy" decoding="async">
+        </figure>
+        <div class="copy">
+          <p class="kick">Year 17</p>
+          <h2>Summers I build. Winters I rethink.</h2>
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-year">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-year">
+            <div class="drawer-in">
+              <div class="prose">
+                <p>Summer is when we build and install.</p>
+                <p>We install and take notes at the same time. Better methods, cleaner steps. Just watching how the build goes.</p>
+                <p>When the season ends, we go through those notes. Reflecting happens in the winter.</p>
+                <p>Winter is when we find the better way. Next summer we build on it, and the cycle starts again.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band rise hands-only" id="broken">
+      <div class="wrap">
+        <div class="copy">
+          <h2>Something is always broken.</h2>
+        </div>
+        <div class="cards" id="cards" style="margin-top:22px">
+          <button type="button" class="flip" aria-pressed="false" data-broken="A quote that takes three hours." data-fixed="Quotes that take minutes." data-how="Templates and automation" aria-label="Broken. A quote that takes three hours.">
+            <span class="flip-inner">
+              <span class="face front" aria-hidden="false"><span class="tag bad">Broken</span><p>A quote that takes three hours.</p></span>
+              <span class="face back" aria-hidden="true"><span class="tag good">Fixed</span><p>Quotes that take minutes.</p><span class="how">Templates and automation</span></span>
+            </span>
+          </button>
+          <button type="button" class="flip" aria-pressed="false" data-broken="A website that never brings in a call." data-fixed="A site that explains the work." data-how="Hand-built, not a template" aria-label="Broken. A website that never brings in a call.">
+            <span class="flip-inner">
+              <span class="face front" aria-hidden="false"><span class="tag bad">Broken</span><p>A website that never brings in a call.</p></span>
+              <span class="face back" aria-hidden="true"><span class="tag good">Fixed</span><p>A site that explains the work.</p><span class="how">Hand-built, not a template</span></span>
+            </span>
+          </button>
+          <button type="button" class="flip" aria-pressed="false" data-broken="A builder phoning to ask where his lot is at." data-fixed="A portal he checks himself." data-how="Live job tracking" aria-label="Broken. A builder phoning to ask where his lot is at.">
+            <span class="flip-inner">
+              <span class="face front" aria-hidden="false"><span class="tag bad">Broken</span><p>A builder phoning to ask where his lot is at.</p></span>
+              <span class="face back" aria-hidden="true"><span class="tag good">Fixed</span><p>A portal he checks himself.</p><span class="how">Live job tracking</span></span>
+            </span>
+          </button>
+          <button type="button" class="flip" aria-pressed="false" data-broken="Another contractor's job that failed." data-fixed="Done right, warrantied, owned." data-how="Called in to fix it" aria-label="Broken. Another contractor's job that failed.">
+            <span class="flip-inner">
+              <span class="face front" aria-hidden="false"><span class="tag bad">Broken</span><p>Another contractor's job that failed.</p></span>
+              <span class="face back" aria-hidden="true"><span class="tag good">Fixed</span><p>Done right, warrantied, owned.</p><span class="how">Called in to fix it</span></span>
+            </span>
+          </button>
+        </div>
+        <div class="fixbar">
+          <p id="fix-live" aria-live="polite"><b id="fixed-count">0</b> of 4 fixed</p>
+          <button type="button" class="fixall" id="fix-all">Fix them all</button>
+        </div>
+        <div class="copy" style="margin-top:8px">
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-broken">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-broken">
+            <div class="drawer-in">
+              <div class="prose">
+                <p>For seventeen years those were my problems, and nobody was coming to fix them. So I learned how to fix them myself.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band white rise" id="story">
+      <div class="wrap split">
+        <figure class="shot square">
+          <img src="/img/ryan-pon-edmonton-entrepreneur.webp" alt="Ryan Pon, Edmonton web designer, AI builder and owner of Landscape Specialists Ltd." width="1200" height="1200" loading="lazy" decoding="async">
+        </figure>
+        <div class="copy">
+          <p class="kick">My story</p>
+          <h2>Do it right the first time.</h2>
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-story">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-story">
+            <div class="drawer-in">
+              <div class="prose">
+                <p class="quote">"I can't sell something I haven't done myself."</p>
+                <p>A quote that takes three hours. A website that never brings in a call. A builder phoning to ask where his lot is at. For seventeen years those were my problems, and nobody was coming to fix them.</p>
+                <p>So I learned how to fix them myself. Since 2009, <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">Landscape Specialists Ltd.</a> has taught me how to write accurate estimates, send invoices, hire, market, sell, and do the physical work that gets a job done on time. I can't sell something I haven't done myself, so everything I quote has real work behind it.</p>
+                <p>We often get called in to fix other contractors' work, when they should have called us from the start. I learn a lot from other people's mistakes. I make my own too, but I stand behind my work. If my name is on it, I warranty it and I own it.</p>
+                <p>Same goes off site. When our template website wasn't bringing in work, I built a better one. When builders kept calling for updates, I built them a portal. When my brother was about to keep paying for a dictation app he wasn't happy with, I built him one instead. <a href="https://blabara.com/" target="_blank" rel="noreferrer">Blabara</a> works better than the one he was paying for.</p>
+                <p>Now I do the same for other trades. <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.</p>
+                <p>I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band mist rise" id="portal">
+      <div class="wrap">
+        <figure class="shot cap">
+          <div class="px-frame">
+            <img data-depth="0.05" data-limit="26" src="/img/lotbook-company-mock.png" alt="Mockup of the company dashboard: cities, supervisors, permits, sales, and cost of builds." width="2720" height="1332" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Mockup only. The live house portal is underneath.</figcaption>
+        </figure>
+        <div class="copy" style="margin-top:22px">
+          <p class="kick">For home builders</p>
+          <h2>Stop chasing your crew.</h2>
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-portal">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-portal">
+            <div class="drawer-in">
+              <div class="prose">
+                <p>Owners and project managers shouldn't have to call their own people for an answer. The supervisor checks the work off and that house updates live. If a trade, a supplier, the weather, or a permit holds it up, the lot shows what got missed and why.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone hands-only" id="lot-phone">
+          <div class="ear" aria-hidden="true"></div>
+          <div class="screen">
+            <div class="screen-top">
+              <p class="brand">Keswick</p>
+              <span class="live"><i></i> Live</span>
+            </div>
+            <label class="lot-label">House
+              <select id="lot-select" autocomplete="off">
+                <option value="0">76 Keswick Drive</option>
+                <option value="1">88 Keswick Drive</option>
+                <option value="2">14 Keswick Way</option>
+                <option value="3">22 Keswick Close</option>
+                <option value="4">141 Keswick Boulevard</option>
+              </select>
+            </label>
+            <div aria-live="polite">
+              <p class="status" id="lot-status">On schedule</p>
+              <p class="next">Next <b id="lot-next">Rough grade</b></p>
+              <div class="meter" id="lot-meter" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-label="Steps done on this lot"><i id="lot-bar" style="width:60%"></i></div>
+              <p class="count" id="lot-count">3 of 5 done</p>
+            </div>
+            <p class="lot-label" style="margin-top:14px">Site supervisor</p>
+            <ul class="steps" id="lot-steps"></ul>
+            <div class="held">
+              <p>Held up by</p>
+              <div class="reasons" id="lot-holds" role="group" aria-label="What is holding this lot up">
+                <button type="button" data-reason="Trade">Trade</button>
+                <button type="button" data-reason="Supplier">Supplier</button>
+                <button type="button" data-reason="Weather">Weather</button>
+                <button type="button" data-reason="Permit">Permit</button>
+              </div>
+            </div>
+            <div class="money">
+              <div><span>Cost of build</span><b id="lot-cost">$412k + GST</b></div>
+              <div><span>Profit margin</span><b id="lot-margin">18%</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band white rise" id="skills">
+      <div class="wrap split">
+        <figure class="shot wide">
+          <img src="/img/tormach-cnc-mill-edmonton-workshop.webp" alt="Tormach CNC mill in Ryan Pon's Edmonton workshop, used to machine custom parts." width="1500" height="1000" loading="lazy" decoding="async">
+        </figure>
+        <div class="copy">
+          <p class="kick">What I can do</p>
+          <h2>Everything I've had to fix myself.</h2>
+        </div>
+      </div>
+      <div class="wrap">
+        <ol class="skills">
+          <li><span class="n">01</span><span class="name">Entrepreneur</span></li>
+          <li><span class="n">02</span><span class="name">Website design</span></li>
+          <li><span class="n">03</span><span class="name">App building</span></li>
+          <li><span class="n">04</span><span class="name">AI and automation</span></li>
+          <li><span class="n">05</span><span class="name">Marketing</span></li>
+          <li><span class="n">06</span><span class="name">Sales</span></li>
+          <li><span class="n">07</span><span class="name">Carpentry</span></li>
+          <li><span class="n">08</span><span class="name">Photography</span></li>
+          <li><span class="n">09</span><span class="name">Travel</span></li>
+        </ol>
+        <button type="button" class="rest" aria-expanded="false" aria-controls="d-skills">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="drawer" id="d-skills">
+          <div class="drawer-in">
+            <div class="prose">
+              <dl class="defs">
+                <div><dt>Entrepreneur</dt><dd>Seventeen years running every job in my own company</dd></div>
+                <div><dt>Website design</dt><dd>Hand-built sites that bring in calls</dd></div>
+                <div><dt>App building</dt><dd>A dictation app that beat the paid one</dd></div>
+                <div><dt>AI and automation</dt><dd>Portals and tools that cut the busywork</dd></div>
+                <div><dt>Marketing</dt><dd>Getting found, and making the work clear</dd></div>
+                <div><dt>Sales</dt><dd>Leads, estimates and closing the job</dd></div>
+                <div><dt>Carpentry</dt><dd>Furniture and builds, done properly</dd></div>
+                <div><dt>Photography</dt><dd>Landscapes, people and light</dd></div>
+                <div><dt>Travel</dt><dd>Seeing how the rest of the world does it</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band rise" id="work">
+      <div class="wrap">
+        <div class="ba" id="compare" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Drag to compare the old and new Landscape Specialists website" style="--x:50%">
+          <img src="/img/landscape-specialists-website-before-squarespace.webp" alt="Before: the old Landscape Specialists Ltd. homepage on a Squarespace template" width="1600" height="1111" loading="lazy" decoding="async">
+          <img class="after" src="/img/landscape-specialists-website-after-redesign.webp" alt="After: the hand-built Landscape Specialists Ltd. homepage designed by Ryan Pon, an excavator grading a new Edmonton subdivision" width="1600" height="794" loading="lazy" decoding="async">
+          <span class="lab l">Before</span>
+          <span class="lab r">After</span>
+          <span class="handle" aria-hidden="true"></span>
+        </div>
+        <p class="hint">Drag to compare. Template on the left, hand-built on the right.</p>
+        <div class="copy" style="margin-top:22px">
+          <p class="kick">Landscape Specialists Ltd.</p>
+          <h2>Same company. Fixed website.</h2>
+          <div class="actions">
+            <a class="pill" href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">Visit landscapespecialists.ca</a>
+          </div>
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-work">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-work">
+            <div class="drawer-in">
+              <div class="prose">
+                <p>When our template website wasn't bringing in work, I built a better one.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band white rise" id="blabara">
+      <div class="wrap split">
+        <figure class="shot wide">
+          <img src="/img/blabara-ai-voice-typing-website.webp" alt="Blabara AI voice typing app website built by Ryan Pon, headline Stop typing. Just talk." width="1440" height="900" loading="lazy" decoding="async">
+        </figure>
+        <div class="copy">
+          <p class="kick">Blabara</p>
+          <h2>Stop typing. Just talk.</h2>
+          <div class="actions">
+            <a class="pill" href="https://blabara.com/" target="_blank" rel="noreferrer">Visit blabara.com</a>
+          </div>
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-blab">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-blab">
+            <div class="drawer-in">
+              <div class="prose">
+                <p>My brother was about to keep paying for a dictation app. I built him one instead, then the site to go with it. It works better than the one he was paying for.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band rise" id="nextai">
+      <div class="wrap split">
+        <figure class="shot tall">
+          <img src="/media/nextai-site.jpg" alt="The NextAiBreakout website, Grok Bot tips from real work." width="1170" height="1560" loading="lazy" decoding="async" style="object-position:top center">
+        </figure>
+        <div class="copy">
+          <p class="kick">NextAiBreakout</p>
+          <h2>I test it on real work.</h2>
+          <div class="actions">
+            <a class="pill" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">Visit nextaibreakout.com</a>
+          </div>
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-next">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-next">
+            <div class="drawer-in">
+              <div class="prose">
+                <p>I don't just talk about AI. I run it on the jobs I already have. Email drafts, safety forms, crew attendance, scheduling. NextAiBreakout is where I write down what actually held up, including a team of Grok bots and an Android app built in a day. If it didn't survive a real job, it doesn't get posted.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band mist rise" id="photos">
+      <div class="wrap">
+        <div class="photo-stage" id="mosaic">
+          <div class="pcol" data-depth="0.03" data-limit="22">
+            <button type="button" class="pic" data-full="/img/reine-lofoten-norway-fishing-cabins.webp" data-alt="Red fishing cabins below snow-capped mountains in Reine, Lofoten Islands, Norway. Travel photograph by Ryan Pon."><img src="/img/reine-lofoten-norway-fishing-cabins-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></button>
+            <button type="button" class="pic" data-full="/img/reindeer-northern-norway.webp" data-alt="A reindeer in the snow in Northern Norway. Wildlife photograph by Ryan Pon."><img src="/img/reindeer-northern-norway-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></button>
+            <button type="button" class="pic" data-full="/img/island-haze-canadian-rockies.webp" data-alt="A small island in the haze on a mountain lake in the Canadian Rockies."><img src="/img/island-haze-canadian-rockies-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pcol" data-depth="0.09" data-limit="34">
+            <button type="button" class="pic" data-full="/img/northern-lights-norway.webp" data-alt="Green northern lights over the mountains of Northern Norway."><img src="/img/northern-lights-norway-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></button>
+            <button type="button" class="pic" data-full="/img/nyhavn-copenhagen-denmark.webp" data-alt="Colourful canal houses and wooden boats along Nyhavn in Copenhagen, Denmark."><img src="/img/nyhavn-copenhagen-denmark-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></button>
+            <button type="button" class="pic" data-full="/img/red-house-reine-lofoten-norway.webp" data-alt="A red house on the water in Reine, Lofoten, Norway."><img src="/img/red-house-reine-lofoten-norway-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></button>
+            <button type="button" class="pic" data-full="/img/castillo-de-la-mola-spain.webp" data-alt="Castillo de la Mola on a hilltop in Spain."><img src="/img/castillo-de-la-mola-spain-800.webp" alt="" width="800" height="640" loading="lazy" decoding="async"></button>
+          </div>
+          <div class="pcol span" data-depth="0.05" data-limit="26">
+            <button type="button" class="pic" data-full="/img/alfama-lisbon-portugal-evening.webp" data-alt="Evening light over the rooftops of the Alfama district in Lisbon, Portugal."><img src="/img/alfama-lisbon-portugal-evening-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></button>
+            <button type="button" class="pic" data-full="/img/couple-bench-alicante-spain.webp" data-alt="A couple sitting on a bench in Alicante, Spain. Street portrait."><img src="/img/couple-bench-alicante-spain-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></button>
+            <button type="button" class="pic" data-full="/img/city-street-after-dark.webp" data-alt="A city street after dark, lit by shop windows. Street photograph."><img src="/img/city-street-after-dark-800.webp" alt="" width="800" height="640" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="copy" style="margin-top:22px">
+          <p class="kick">Photographs</p>
+          <h2>Landscapes, people and light.</h2>
+          <button type="button" class="rest" aria-expanded="false" aria-controls="d-photos">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="drawer" id="d-photos">
+            <div class="drawer-in">
+              <div class="prose">
+                <p>I love cameras, and I love the edit as much as the shot. These are mine, finished in Lightroom during travel time over the years.</p>
+                <p>They're not for sale. I just love what a photo does: the mood it puts you in, the way it takes you back to a moment. I use AI for a lot of things, but this is one place I want to keep real. You have to be there in person, and nothing replaces that.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band contact rise on-dark" id="contact">
+      <div class="wrap">
+        <img class="sign" src="/img/ryan-pon-signature.webp" alt="" width="600" height="319">
+        <p class="kick">Say hello</p>
+        <h2>What's broken in your business?</h2>
+        <div class="actions">
+          <a class="pill" href="mailto:hello@theryanpon.com?subject=Something%20needs%20fixing">hello@theryanpon.com</a>
+        </div>
+        <button type="button" class="rest" aria-expanded="false" aria-controls="d-contact">The rest <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="drawer" id="d-contact">
+          <div class="drawer-in">
+            <div class="prose">
+              <p>Now I do the same for other trades. <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.</p>
+              <p>I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Ryan Pon · Edmonton, Alberta</span>
+      <nav class="social" aria-label="Elsewhere">
+        <a href="https://www.instagram.com/ryan_keaton_pon/" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/ryan.pon.1" target="_blank" rel="noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/theryanpon" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6.5 9H3.7v11h2.8V9zM5.1 3.3A1.7 1.7 0 1 0 5.1 6.7 1.7 1.7 0 0 0 5.1 3.3zM20.3 13.4c0-3.1-1.6-4.6-3.8-4.6-1.8 0-2.6 1-3.1 1.7V9H10.6c0 1.3 0 11 0 11h2.8v-6.1c0-.3 0-.7.1-1 .3-.7.9-1.4 2-1.4 1.4 0 2 1.1 2 2.6V20h2.8v-6.6z"/></svg>
+        </a>
+        <a href="https://blabara.com/" target="_blank" rel="noreferrer">Blabara</a>
+        <a href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">NextAiBreakout</a>
+        <a href="/ai-for-contractors">AI for contractors</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">Landscape Specialists</a>
+      </nav>
+    </div>
+  </footer>
+
+    <dialog id="light">
+    <form method="dialog"><button type="submit" class="x">Close</button></form>
+    <img id="light-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  </dialog>
+
+  <script>
+    (function () {
+      var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var reduce = reduceMq.matches;
+      var year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      document.querySelectorAll(".drawer").forEach(function (panel) {
+        panel.setAttribute("inert", "");
+      });
+      document.querySelectorAll(".rest").forEach(function (btn) {
+        var panel = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          panel.classList.toggle("open", open);
+          if (open) panel.removeAttribute("inert");
+          else panel.setAttribute("inert", "");
+        });
+      });
+
+      function revealInView() {
+        var h = window.innerHeight || document.documentElement.clientHeight;
+        document.querySelectorAll(".rise:not(.in)").forEach(function (el) {
+          if (el.classList.contains("hands-only") && document.documentElement.dataset.mode === "quiet") return;
+          var r = el.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) return;
+          if (r.bottom > 0 && r.top < h * 1.12) el.classList.add("in");
+        });
+      }
+      if (reduce || !("IntersectionObserver" in window)) {
+        document.querySelectorAll(".rise").forEach(function (el) { el.classList.add("in"); });
+      } else {
+        try {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            });
+          }, { root: null, rootMargin: "0px 0px 15% 0px", threshold: 0 });
+          document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+        } catch (err) {
+          document.querySelectorAll(".rise").forEach(function (el) { el.classList.add("in"); });
+        }
+        revealInView();
+        window.addEventListener("scroll", revealInView, { passive: true });
+        window.addEventListener("resize", revealInView);
+        [80, 400, 1200, 2500].forEach(function (ms) { window.setTimeout(revealInView, ms); });
+      }
+
+      function parallax() {
+        if (reduce) return;
+        var mid = (window.innerHeight || 800) * 0.5;
+        document.querySelectorAll("[data-depth]").forEach(function (el) {
+          if (!el.getClientRects().length) return;
+          var depth = Number(el.getAttribute("data-depth")) || 0;
+          var current = Number(el.dataset.shift || "0");
+          var r = el.getBoundingClientRect();
+          var center = r.top - current + r.height * 0.5;
+          var shift = (center - mid) * depth;
+          var limit = Number(el.getAttribute("data-limit")) || 40;
+          if (shift > limit) shift = limit;
+          if (shift < -limit) shift = -limit;
+          el.dataset.shift = String(shift);
+          el.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+        });
+      }
+      if (!reduce) {
+        parallax();
+        window.addEventListener("scroll", parallax, { passive: true });
+        window.addEventListener("resize", parallax);
+      }
+      reduceMq.addEventListener("change", function () {
+        reduce = reduceMq.matches;
+        if (reduce) {
+          document.querySelectorAll("[data-depth]").forEach(function (el) { el.style.transform = ""; });
+          document.querySelectorAll(".rise").forEach(function (el) { el.classList.add("in"); });
+        }
+      });
+
+      var handsBtn = document.getElementById("mode-hands");
+      var quietBtn = document.getElementById("mode-quiet");
+      function setMode(mode) {
+        document.documentElement.dataset.mode = mode;
+        handsBtn.setAttribute("aria-pressed", mode === "hands" ? "true" : "false");
+        quietBtn.setAttribute("aria-pressed", mode === "quiet" ? "true" : "false");
+        if (mode === "quiet" && document.activeElement && document.activeElement.closest && document.activeElement.closest(".hands-only")) {
+          quietBtn.focus();
+        }
+        revealInView();
+        parallax();
+      }
+      setMode(document.documentElement.dataset.mode || "hands");
+      handsBtn.addEventListener("click", function () { setMode("hands"); });
+      quietBtn.addEventListener("click", function () { setMode("quiet"); });
+
+      function paintCard(card) {
+        var fixed = card.classList.contains("is-fixed");
+        card.setAttribute("aria-pressed", fixed ? "true" : "false");
+        card.setAttribute("aria-label", (fixed ? "Fixed. " : "Broken. ") + (fixed ? card.dataset.fixed : card.dataset.broken));
+        card.querySelector(".front").setAttribute("aria-hidden", fixed ? "true" : "false");
+        card.querySelector(".back").setAttribute("aria-hidden", fixed ? "false" : "true");
+      }
+      function paintCount() {
+        var n = document.querySelectorAll(".flip.is-fixed").length;
+        document.getElementById("fixed-count").textContent = String(n);
+        document.getElementById("fix-all").textContent = n === 4 ? "Break them again" : "Fix them all";
+      }
+      document.querySelectorAll(".flip").forEach(function (card) {
+        paintCard(card);
+        card.addEventListener("click", function () {
+          card.classList.toggle("is-fixed");
+          paintCard(card);
+          paintCount();
+        });
+      });
+      document.getElementById("fix-all").addEventListener("click", function () {
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".flip"));
+        var turnOn = cards.some(function (card) { return !card.classList.contains("is-fixed"); });
+        cards.forEach(function (card, i) {
+          window.setTimeout(function () {
+            card.classList.toggle("is-fixed", turnOn);
+            paintCard(card);
+            paintCount();
+          }, reduce ? 0 : i * 110);
+        });
+      });
+
+      var LOTS = [
+        { address: "76 Keswick Drive", cost: "$412k", margin: "18%", steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"] },
+        { address: "88 Keswick Drive", cost: "$398k", margin: "16%", steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"] },
+        { address: "14 Keswick Way", cost: "$455k", margin: "12%", steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"] },
+        { address: "22 Keswick Close", cost: "$470k", margin: "19%", steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"] },
+        { address: "141 Keswick Boulevard", cost: "$510k", margin: "21%", steps: ["Excavation", "Foundation", "Framing", "Mechanical", "Occupancy"] }
+      ];
+      var done = { "0-0": true, "0-1": true, "0-2": true };
+      var hold = [null, null, "Permit", null, null];
+      var lot = 0;
+      var select = document.getElementById("lot-select");
+      var stepsEl = document.getElementById("lot-steps");
+      var focusStep = null;
+
+      function renderLot() {
+        var item = LOTS[lot];
+        var checks = item.steps.map(function (_, i) { return !!done[lot + "-" + i]; });
+        var count = checks.filter(Boolean).length;
+        var nextIndex = checks.findIndex(function (on) { return !on; });
+        var reason = hold[lot];
+        var status = document.getElementById("lot-status");
+        status.textContent = reason ? "Delayed · " + reason : "On schedule";
+        status.classList.toggle("late", !!reason);
+        document.getElementById("lot-next").textContent = nextIndex === -1 ? "Clear to close" : item.steps[nextIndex];
+        document.getElementById("lot-count").textContent = count + " of " + item.steps.length + " done";
+        document.getElementById("lot-bar").style.width = (count / item.steps.length) * 100 + "%";
+        var meter = document.getElementById("lot-meter");
+        meter.setAttribute("aria-valuenow", String(count));
+        meter.setAttribute("aria-valuemax", String(item.steps.length));
+        document.getElementById("lot-cost").textContent = item.cost + " + GST";
+        document.getElementById("lot-margin").textContent = item.margin;
+        stepsEl.textContent = "";
+        item.steps.forEach(function (label, i) {
+          var li = document.createElement("li");
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = checks[i] ? "step on" : "step";
+          button.setAttribute("aria-pressed", checks[i] ? "true" : "false");
+          var box = document.createElement("span");
+          box.className = "box";
+          box.setAttribute("aria-hidden", "true");
+          box.textContent = checks[i] ? "✓" : "";
+          var name = document.createElement("span");
+          name.textContent = label;
+          button.appendChild(box);
+          button.appendChild(name);
+          button.addEventListener("click", function () {
+            focusStep = i;
+            done[lot + "-" + i] = !done[lot + "-" + i];
+            renderLot();
+          });
+          li.appendChild(button);
+          stepsEl.appendChild(li);
+        });
+        if (focusStep !== null && stepsEl.children[focusStep]) {
+          stepsEl.children[focusStep].querySelector("button").focus();
+        }
+        document.querySelectorAll("#lot-holds button").forEach(function (button) {
+          var on = button.dataset.reason === reason;
+          button.classList.toggle("on", on);
+          button.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        select.value = String(lot);
+      }
+      select.addEventListener("change", function () {
+        focusStep = null;
+        lot = Number(select.value);
+        renderLot();
+      });
+      document.querySelectorAll("#lot-holds button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          focusStep = null;
+          hold[lot] = hold[lot] === button.dataset.reason ? null : button.dataset.reason;
+          renderLot();
+        });
+      });
+      renderLot();
+
+      var ba = document.getElementById("compare");
+      var drag = false;
+      function applyX(value) {
+        var x = Math.min(100, Math.max(0, value));
+        ba.style.setProperty("--x", x + "%");
+        ba.setAttribute("aria-valuenow", String(Math.round(x)));
+        ba.setAttribute("aria-valuetext", Math.round(x) + " percent toward the new site");
+      }
+      function xFromEvent(event) {
+        var rect = ba.getBoundingClientRect();
+        if (!rect.width) return;
+        applyX(((event.clientX - rect.left) / rect.width) * 100);
+      }
+      ba.addEventListener("pointerdown", function (event) {
+        drag = true;
+        ba.setPointerCapture(event.pointerId);
+        xFromEvent(event);
+      });
+      ba.addEventListener("pointermove", function (event) {
+        if (!drag) return;
+        xFromEvent(event);
+      });
+      function endDrag() { drag = false; }
+      ba.addEventListener("pointerup", endDrag);
+      ba.addEventListener("pointercancel", endDrag);
+      ba.addEventListener("keydown", function (event) {
+        var current = Number(ba.getAttribute("aria-valuenow")) || 0;
+        var next = current;
+        if (event.key === "ArrowRight" || event.key === "ArrowUp") next = Math.min(100, current + 5);
+        else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = Math.max(0, current - 5);
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = 100;
+        else return;
+        event.preventDefault();
+        applyX(next);
+      });
+
+      var light = document.getElementById("light");
+      var lightImg = document.getElementById("light-img");
+      document.querySelectorAll(".pic").forEach(function (button) {
+        var alt = button.getAttribute("data-alt") || "Photograph";
+        button.setAttribute("aria-label", alt);
+        button.addEventListener("click", function () {
+          lightImg.src = button.getAttribute("data-full");
+          lightImg.alt = alt;
+          if (typeof light.showModal === "function") light.showModal();
+        });
+      });
+      light.addEventListener("click", function (event) {
+        if (event.target === light) light.close();
+      });
+
+      var bar = document.getElementById("bar");
+      function onScroll() { bar.classList.toggle("scrolled", window.scrollY > 8); }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>
