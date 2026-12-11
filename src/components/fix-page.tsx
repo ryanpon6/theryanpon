@@ -8,8 +8,8 @@ const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "app
 const PROBLEMS = [
   ["A quote that takes three hours.", "Quotes that take minutes.", "Templates and automation"],
   ["A website that never brings in a call.", "A site that explains the work.", "Hand-built, not a template"],
-  ["A builder phoning to ask where his lot is at.", "A portal he checks himself.", "Live job tracking"],
-  ["Another contractor's job that failed.", "Done right, warrantied, owned.", "Called in to fix it"],
+  ["A builder or client phoning for an ETA.", "A portal with the live schedule.", "Live schedule access"],
+  ["Chasing my own crews for an ETA.", "Scheduling that runs itself.", "Custom scheduling portal"],
 ] as const;
 
 const LOTS = [
@@ -767,7 +767,7 @@ export function FixPage() {
             </Reveal>
             <Reveal className="prose">
               <p className="lead">
-                A quote that takes three hours. A website that never brings in a call. A builder phoning to ask where his lot is at. For seventeen years those were my problems, and nobody was coming to fix them.
+                A quote that takes three hours. A website that never brings in a call. A client phoning for an ETA. For seventeen years those were my problems, and nobody was coming to fix them.
               </p>
               <p>
                 So I learned how to fix them myself. Since 2009,{" "}
