@@ -103,6 +103,25 @@ const PROOF = [
 
 const TRADES = ["Landscaping", "Excavation", "Concrete", "Framing", "Roofing", "Electrical", "Plumbing", "HVAC", "Home builders"];
 
+// Practical HVAC outcomes. No prices, no tool names, no claimed client results.
+const HVAC = [
+  {
+    kicker: "Reminders",
+    title: "Filter and tune\u2011up follow\u2011ups",
+    body: "Filter size and unit info stay on each customer's file. Filter-change reminders go out when they're due, and spring A/C and fall furnace tune-ups get a nudge to book.",
+  },
+  {
+    kicker: "Commercial",
+    title: "Maintenance across buildings",
+    body: "Unit lists, filter specs and the recurring maintenance dates for every building sit in one place, instead of a spreadsheet someone has to keep current by hand.",
+  },
+  {
+    kicker: "Office",
+    title: "Parts, quotes and portals",
+    body: "Part numbers go on the work order. Maintenance quotes and work orders get written from the visit. Invoices get built and uploaded to the commercial customer's portal.",
+  },
+] as const;
+
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
   ["Can you build my website too?", "Yes. Full website builds are part of the Build step: designed for your trade, written to explain your work, and set up to show on Google."],
@@ -882,8 +901,29 @@ export function ContractorsPage() {
             <Reveal>
               <p className="kick">Who this is for</p>
               <p className="ct-who-text">
-                Landscapers, excavation and grading, concrete, framers, roofers, electricians, plumbers, HVAC, home builders and small developers in {AREAS.slice(0, -1).join(", ")} and {AREAS[AREAS.length - 1]}. Usually 2 to 50 people, with the owner still involved in the day-to-day.
+                Landscapers, excavation and grading, concrete, framers, roofers, electricians, plumbers, <a href="#hvac">HVAC</a>, home builders and small developers in {AREAS.slice(0, -1).join(", ")} and {AREAS[AREAS.length - 1]}. Usually 2 to 50 people, with the owner still involved in the day-to-day.
               </p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="hvac" aria-labelledby="hvac-title">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">For HVAC shops</p>
+              <h2 id="hvac-title">The service file, the season, the paperwork.</h2>
+              <p className="ct-lede">
+                Three jobs for a heating and cooling company: who is due for a filter or a tune-up, which units are due at which building, and the paperwork after the truck is back.
+              </p>
+            </Reveal>
+            <Reveal className="ct-hvac-grid">
+              {HVAC.map((item) => (
+                <article key={item.title} className="ct-hvac-card">
+                  <span className="ct-hvac-kicker">{item.kicker}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
             </Reveal>
           </div>
         </section>
