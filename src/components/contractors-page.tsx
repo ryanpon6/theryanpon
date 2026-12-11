@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { sendReviewRequest } from "@/lib/review-mail";
+import { PaperworkScenes } from "@/components/paperwork-scene";
+import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
 import "@/fix.css";
 import "@/contractors.css";
+import "@/styles/liquid-glass.css";
 
 const SITE = "https://theryanpon.com/";
 const URL = `${SITE}ai-for-contractors`;
+const MAIL_HREF = "mailto:hello@theryanpon.com?subject=Help%20for%20my%20trades%20business";
 
 // Hero headline endings: paperwork for the buried, the rest for owners who need more work.
 const H_WORDS = ["paperwork", "follow-up", "marketing", "next job", "paperwork"];
@@ -48,17 +53,19 @@ const BUILD = [
   "Accounting automation",
   "Crew scheduling",
   "Client and builder portals",
+  "Custom CRM for leads, quotes, jobs and follow-ups",
   "Full website builds that win clients",
+  "Branding that stays consistent",
 ];
 
 const SERVICES = [
   {
     name: "Review",
-    body: "I spend time with you and your office and find where the hours leak. You get a plain-English list of what to fix first, what it should save, and what to leave alone.",
+    body: "I can sit with you at the office, or we do it on FaceTime. You fill out a questionnaire, as a PDF or online. Then you get a plain-English list of what to fix first, what it should save, and what to leave alone.",
   },
   {
     name: "Build",
-    body: "I build it and hand it over working, around how your crew already runs. My goal is that once it's set up, it doesn't add new costs to your business.",
+    body: "I build it and hand it over working, around how your crew already runs. On a website or a rebrand, you see more than one mockup before anything is final. Branding stays in the work either way, one piece or the full package: the name, the colours, and the look stay consistent. My goal is that once it's set up, it doesn't add new costs to your business.",
     list: BUILD,
   },
   {
@@ -99,12 +106,49 @@ const TRADES = ["Landscaping", "Excavation", "Concrete", "Framing", "Roofing", "
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
   ["Can you build my website too?", "Yes. Full website builds are part of the Build step: designed for your trade, written to explain your work, and set up to show on Google."],
+  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of the Build step: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
   ["What does it cost?", "It depends on the job. The review is a fixed price, so you know what you're getting before committing to anything bigger. My goal is that once you're set up, there are no added costs."],
   ["Do I have to pay monthly?", "No. Monthly support is optional, and you can stop any time."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
   ["How long does setup take?", "Most single systems, like estimate templates or timesheets, are running within a few weeks."],
   ["Do you work outside Edmonton?", "Yes, remotely across Alberta and Canada. Edmonton-area clients get on-site visits."],
+  ["What's a CRM, and do I need one?", "It's one app for your customers, schedule, quotes, invoices and crew pay. If you have recurring customers and anyone working besides you, you already run one; it's just spread across texts, spreadsheets and paper."],
+  ["Will my crews actually use it?", "It's built for phones first, with big buttons, and it keeps working on weak signal: check-ins and photos save on the phone and send when signal comes back."],
+  ["Can it handle subcontractors, not just employees?", "Yes, that's how I built it. Subs get their own app with their route and their pay. They never see your customer's phone number, email or your prices, and it tracks their WCB clearance and insurance dates."],
+] as const;
+
+const LAWN_SCREENS = [
+  {
+    src: "/img/lawn-crew-app-today-route-edmonton.webp?v=2",
+    caption: "Today's route, on the crew's phone.",
+    line: "Stops in order, gate notes, one tap for directions.",
+    alt: "Crew phone app showing today's lawn mowing stops in order, with gate notes and a Start job button",
+  },
+  {
+    src: "/img/lawn-visit-before-after-photo-proof.webp?v=2",
+    caption: "No before and after photos, no closed visit.",
+    line: "Time and location are saved with every photo.",
+    alt: "Lawn visit screen with before and after photos and a completed mowing checklist",
+  },
+  {
+    src: "/img/lawn-care-quote-e-sign-on-phone.webp?v=2",
+    caption: "Quotes signed on the homeowner's phone.",
+    line: "No printing, no chasing a signature.",
+    alt: "Homeowner signing a lawn care quote and agreement on a phone",
+  },
+  {
+    src: "/img/lawn-crew-schedule-offer-to-subcontractor.webp?v=2",
+    caption: "Offer a house to a sub in a few taps.",
+    line: "The week at a glance, crew by crew.",
+    alt: "Weekly lawn crew schedule with a form to offer a house to a subcontractor",
+  },
+  {
+    src: "/img/lawn-subcontractor-pay-tracking.webp?v=2",
+    caption: "Subs see what they've earned, not your prices.",
+    line: "Paid only for visits closed with photo proof.",
+    alt: "Subcontractor pay screen showing visits owed and payouts, amounts blurred",
+  },
 ] as const;
 
 const AREAS = ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Leduc"];
@@ -120,14 +164,24 @@ const SCHEMA = {
       url: URL,
       provider: { "@id": `${SITE}#ryan` },
       areaServed: [...AREAS.map((name) => ({ "@type": "City", name })), { "@type": "AdministrativeArea", name: "Alberta" }],
-      audience: { "@type": "BusinessAudience", audienceType: "Contractors, trades and home builders" },
+      audience: { "@type": "BusinessAudience", audienceType: "Contractors, trades, home builders, and lawn maintenance and landscaping companies" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Services for trades",
-        itemListElement: ["AI business review", ...BUILD, "Ongoing support retainer"].map((name) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name },
-        })),
+        itemListElement: [
+          ...["AI business review", ...BUILD, "Ongoing support retainer"].map((name) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name },
+          })),
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Lawn care scheduling, quoting and invoicing app setup",
+              serviceType: "Crew app and CRM setup for lawn maintenance and landscaping companies",
+            },
+          },
+        ],
       },
     },
     {
@@ -379,9 +433,154 @@ function Terrain() {
   );
 }
 
+const REVIEW_TRADES = [
+  "Home builder",
+  "Developer",
+  "Landscaping",
+  "Concrete or excavation",
+  "Electrical, plumbing or HVAC",
+  "General contractor",
+  "Other",
+] as const;
+
+function ReviewForm() {
+  const [sent, setSent] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [fx, setFx] = useState<FxState>("idle");
+  const [formError, setFormError] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (fx === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const company = String(data.get("company") ?? "").trim();
+    const website = String(data.get("website") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const trade = String(data.get("trade") ?? "").trim();
+    const leak = String(data.get("leak") ?? "").trim();
+    const companyFax = String(data.get("companyFax") ?? "");
+    const next: Record<string, string> = {};
+    if (!name) next.name = "Add your name.";
+    if (!company) next.company = "Add your company.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "That email doesn't look right.";
+    if (!trade) next.trade = "Pick a trade.";
+    setErrors(next);
+    setFormError("");
+    if (Object.keys(next).length) return;
+    setPending(true);
+    setFx("sending");
+    const t0 = performance.now();
+    try {
+      const result = await sendReviewRequest({ data: { name, company, website, email, phone, trade, leak, companyFax } });
+      const left = 1200 - (performance.now() - t0);
+      if (left > 0) await new Promise((r) => setTimeout(r, left));
+      if (result.ok) {
+        setFx("sent");
+        setSent(true);
+        return;
+      }
+      setFx("error");
+      setFormError("send");
+      setTimeout(() => setFx((f) => (f === "error" ? "idle" : f)), 600);
+    } catch {
+      const left = 1200 - (performance.now() - t0);
+      if (left > 0) await new Promise((r) => setTimeout(r, left));
+      setFx("error");
+      setFormError("send");
+      setTimeout(() => setFx((f) => (f === "error" ? "idle" : f)), 600);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const label = sent ? "Sent" : pending ? "Sending" : "Send it over";
+
+  return (
+    <section className="review-wrap" id="review">
+      <div className="wrap">
+        <form className="review" onSubmit={onSubmit} noValidate>
+          <p className="review-pill">Fixed-price review</p>
+              <h2>
+                Want a quick look at your company? <span>I'll find the leaks.</span>
+              </h2>
+              <p className="review-lead">Tell me what slows you down. I'll come back with where you're losing time or leads, and what I'd fix first.</p>
+              <p className="review-mail">
+                Or email <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>
+              </p>
+              <label>
+                Name
+                <input name="name" autoComplete="name" required aria-invalid={errors.name ? true : undefined} />
+                {errors.name ? <small>{errors.name}</small> : null}
+              </label>
+              <label>
+                Company
+                <input name="company" autoComplete="organization" required aria-invalid={errors.company ? true : undefined} />
+                {errors.company ? <small>{errors.company}</small> : null}
+              </label>
+              <label>
+                Company website
+                <input name="website" inputMode="url" autoComplete="url" placeholder="yourcompany.ca" />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" autoComplete="email" required aria-invalid={errors.email ? true : undefined} />
+                {errors.email ? <small>{errors.email}</small> : null}
+              </label>
+              <label>
+                Phone
+                <input name="phone" type="tel" autoComplete="tel" />
+              </label>
+              <label>
+                Trade
+                <select name="trade" defaultValue="Home builder" required aria-invalid={errors.trade ? true : undefined}>
+                  {REVIEW_TRADES.map((trade) => (
+                    <option key={trade}>{trade}</option>
+                  ))}
+                </select>
+                {errors.trade ? <small>{errors.trade}</small> : null}
+              </label>
+              <label>
+                Biggest leak right now
+                <textarea name="leak" rows={4} placeholder="Quotes take forever, leads go cold, crew hours are a mess..." />
+              </label>
+              <label className="review-hp" aria-hidden="true">
+                Company fax
+                <input name="companyFax" tabIndex={-1} autoComplete="off" />
+              </label>
+              {formError ? (
+                <p className="review-error" role="alert">
+                  That didn't send. Please try again, or email me at <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>.
+                </p>
+              ) : null}
+              <button className="review-send lg-btn" type="submit" disabled={pending || sent} data-state={fx} aria-busy={fx === "sending"}>
+                <LiquidFx />
+                <span className="lg-label" key={label}>{label}</span>
+                <span className="lg-orb" aria-hidden="true">
+                  <span className="lg-arr">→</span>
+                  <LiquidRing />
+                  <LiquidCheck />
+                </span>
+              </button>
+              <span className="lg-sr" role="status" aria-live="polite">{fx === "sent" ? "Sent" : ""}</span>
+              {sent ? <p className="review-note">Thanks, got it.</p> : null}
+              <p className="review-note">
+                I'll only use this to reply about your review. <a href="/privacy">See the privacy page.</a>
+              </p>
+        </form>
+      </div>
+    </section>
+  );
+}
+
 export function ContractorsPage() {
   const year = new Date().getFullYear();
   const [scrolled, setScrolled] = useState(false);
+  const [mailFx, setMailFx] = useState<FxState>("idle");
+  const mailTimers = useRef<number[]>([]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -389,6 +588,20 @@ export function ContractorsPage() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => () => mailTimers.current.forEach(clearTimeout), []);
+
+  function onMailClick(e: MouseEvent<HTMLAnchorElement>) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (mailFx !== "idle") return;
+    const lead = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
+    setMailFx("sending");
+    mailTimers.current.push(window.setTimeout(() => { setMailFx("sent"); window.location.href = MAIL_HREF; }, lead));
+    mailTimers.current.push(window.setTimeout(() => setMailFx("idle"), lead + 2600));
+  }
+
+  const mailLabel = mailFx === "sent" ? "Opening email" : "hello@theryanpon.com";
 
   return (
     <div className="fix ct">
@@ -431,6 +644,67 @@ export function ContractorsPage() {
             ))}
           </div>
         </div>
+
+        <PaperworkScenes />
+
+        <section id="lawn-crew-app">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">Built for my own crews</p>
+              <h2>
+                Lawn crews: the app I built <span className="mark">for my own.</span>
+              </h2>
+              <p className="ct-lede">
+                I stopped running landscape maintenance crews in Edmonton for 17 years. Scheduling was about ten times the work of landscape construction, and chasing invoices was too. I started maintenance again in 2026, once I could build a custom CRM around the problems I already knew. It's in testing with my own company, and I can set the same thing up for yours.
+              </p>
+              <div className="lawn-strip">
+                {LAWN_SCREENS.map((screen) => (
+                  <figure key={screen.src}>
+                    <img src={screen.src} alt={screen.alt} width={780} height={1688} loading="lazy" decoding="async" />
+                    <figcaption>
+                      <b>{screen.caption}</b>
+                      <span>{screen.line}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="lawn-demo">Demo data. Prices blurred.</p>
+            </Reveal>
+            <Reveal>
+              <div className="lawn-cols">
+                <div>
+                  <h3>What it replaces for me</h3>
+                  <ul>
+                    <li>50 or more clients in one place, including the chats</li>
+                    <li>Quotes and estimates as a PDF, signed online, instead of driving back for the contract</li>
+                    <li>Before and after photos the client can see, so there's nothing to dispute</li>
+                    <li>A clear view of who pays on time, and who doesn't</li>
+                    <li>A schedule I change on the road, and it updates the rest of the job</li>
+                    <li>The admin handled, so the time goes to the work</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>How it works with you</h3>
+                  <ol>
+                    <li>
+                      <b>Look:</b> we walk through how you schedule, quote, bill and pay crews today.
+                    </li>
+                    <li>
+                      <b>Set up:</b> I load your services, price lists and crews, and brand it as yours.
+                    </li>
+                    <li>
+                      <b>Run:</b> your crews use it on their phones. I stay on call.
+                    </li>
+                  </ol>
+                  <p className="lawn-cost">No monthly software subscription to me. Usage like card processing and text messages is paid directly to those providers.</p>
+                </div>
+              </div>
+              <a className="pill" href="#contact">
+                See it on your phone <span aria-hidden="true">→</span>
+              </a>
+            </Reveal>
+          </div>
+        </section>
 
         <section id="help">
           <div className="wrap ct-help">
@@ -570,7 +844,35 @@ export function ContractorsPage() {
             <Reveal>
               <h3 className="ct-ba-title">Same company. Fixed website.</h3>
               <BeforeAfter />
-              <p className="ct-ba-foot">Drag to compare. Template on the left, hand-built on the right.</p>
+              <p className="ct-ba-foot">Not just a new look. The old template averaged about 26 inquiries a year. The new site has 139 inquiries in 2026, and that count does not include phone calls.</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="crm" className="ct-solo">
+          <div className="wrap">
+            <Reveal className="ct-solo-grid">
+              <div>
+                <p className="kick">Who needs a CRM?</p>
+                <h2>
+                  One place for every <span className="mark" style={{ whiteSpace: "nowrap" }}>customer.</span>
+                </h2>
+              </div>
+              <div className="ct-solo-copy">
+                <p className="lead">
+                  A CRM keeps each customer's details, quotes and notes together. You need one when that info gets lost between people. Sales promised it, but it wasn't in the quote. The crew never got the notes.
+                </p>
+                <p>
+                  When I sold solar, I used a big all-in-one CRM for two years. I only needed part of it, and the extra features got in the way. So I build yours around how your company already works. Already using a job app you like? I'll build around it instead of replacing it.
+                </p>
+                <p>Working solo on quick one-off jobs? You probably don't need one. Signs you do:</p>
+                <ul className="ct-promises">
+                  <li>More than one person deals with each customer</li>
+                  <li>Weeks between first call and signed quote</li>
+                  <li>Leads and follow-ups slip</li>
+                  <li>Repeat or seasonal customers who need reminders</li>
+                </ul>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -614,13 +916,18 @@ export function ContractorsPage() {
                 <p className="ct-cta-sub">Tell me the one thing that eats the most time every week. I'll tell you honestly whether I can fix it.</p>
               </div>
               <div className="links ct-box-copy">
-                <a className="pill" href="mailto:hello@theryanpon.com?subject=Help%20for%20my%20trades%20business">
-                  hello@theryanpon.com <span aria-hidden="true">→</span>
+                <a className="pill lg-btn lg-mail" href={MAIL_HREF} onClick={onMailClick} data-state={mailFx}>
+                  <LiquidFx />
+                  <span className="lg-label" key={mailLabel}>{mailLabel}</span>
+                  <span className="lg-ico" aria-hidden="true"><span className="lg-arr">→</span><LiquidCheck /></span>
                 </a>
+                <span className="lg-sr" role="status" aria-live="polite">{mailFx === "sent" ? "Opening email" : ""}</span>
               </div>
             </div>
           </div>
         </section>
+
+        <ReviewForm />
       </main>
 
       <footer>
