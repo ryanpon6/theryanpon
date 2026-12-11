@@ -188,7 +188,7 @@ const SCHEMA = {
         "@type": "OfferCatalog",
         name: "Services for trades",
         itemListElement: [
-          ...["AI business review", ...BUILD, "Ongoing support retainer"].map((name) => ({
+          ...["AI business review", ...BUILD, ...HVAC.map((item) => item.title), "Ongoing support retainer"].map((name) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name },
           })),

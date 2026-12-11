@@ -11,6 +11,7 @@ import {
   parseAppEnv,
   projectRoot,
   readAppEnv,
+  parseServerEnv,
 } from "./with-app-env.mjs";
 
 const execFileAsync = promisify(execFile);
@@ -39,6 +40,14 @@ test("drops non-VITE keys, non-string values and malformed documents", () => {
   assert.deepEqual(parseAppEnv("not json"), {});
   assert.deepEqual(parseAppEnv('["VITE_AUTH_ENABLED"]'), {});
   assert.deepEqual(parseAppEnv("null"), {});
+});
+
+test("server env keeps secrets and drops browser keys", () => {
+  assert.deepEqual(
+    parseServerEnv('{"REVIEW_FORM_WEB_APP_URL":" https://example.test/exec ","VITE_SECRET":"no","empty":"","bad":1}'),
+    { REVIEW_FORM_WEB_APP_URL: "https://example.test/exec" },
+  );
+  assert.deepEqual(parseServerEnv("nope"), {});
 });
 
 test("a missing app-env.json is a clean no-op", () => {

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "How theryanpon.com handles visits. No forms. Google Analytics, Google Fonts, Vercel hosting, and how to ask Ryan Pon about your information.",
+          "How theryanpon.com handles visits. One review form emails Ryan Pon. Google Analytics, Google Fonts, Vercel hosting, and how to ask about your information.",
       },
     ],
     links: [{ rel: "canonical", href: URL }],
@@ -36,22 +36,22 @@ function PrivacyPage() {
         <div className="wrap pv-body">
           <p className="kick">Privacy</p>
           <h1>How this site treats a visit.</h1>
-          <p className="pv-updated">Updated December 4, 2026.</p>
+          <p className="pv-updated">Updated December 9, 2026.</p>
 
           <h2>Who's responsible</h2>
           <p>
             This site is run by Ryan Pon, in Edmonton, Alberta. Privacy questions go to{" "}
-            <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>. That is also the only way to contact me from the site.
+            <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>. You can also use the review form on the contractors page. When you send the review form, the name, company, website, email, phone, trade, and note you type are saved in a private Google Sheet and emailed to me, both in my Google Workspace account. I use them to reply to you.
           </p>
 
           <h2>What gets collected</h2>
-          <p>There are no forms, accounts, or shopping carts. You don't type anything into this site.</p>
+          <p>There are no accounts or shopping carts. The only thing you type into this site is that review form.</p>
           <p>A normal visit can leave two kinds of records:</p>
           <ul>
             <li>Server logs from the host: the page requested, the time, your IP address, and the browser you used.</li>
             <li>Visit counts from Google Analytics 4, which uses cookies.</li>
           </ul>
-          <p>If you email me, I keep that email so I can reply. It is not stored by a form on this site.</p>
+          <p>If you email me, I keep that email so I can reply. The review form is stored in a private Google Sheet and my email, not on this site's host.</p>
 
           <h2>Google Analytics</h2>
           <p>
@@ -78,7 +78,7 @@ function PrivacyPage() {
 
           <h2>Outside Canada</h2>
           <p>
-            I am in Canada. Google (Analytics and Fonts), Vercel, and grok.com are not. They process that visit information in the United States.
+            I am in Canada. Google (Analytics and Fonts), Vercel, and grok.com are not. They process that visit information in the United States. Google also processes the review form information (the Sheet and email) in the United States.
           </p>
 
           <h2>Ask to see it, or fix it</h2>
@@ -90,6 +90,18 @@ function PrivacyPage() {
           </p>
         </div>
       </main>
+      <section className="cta">
+        <div className="wrap">
+          <div className="box">
+            <h2>Want a quick look at your company?</h2>
+            <div className="links">
+              <a className="pill" href="/ai-for-contractors">
+                Review my company <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
       <footer>
         <div className="wrap">
           <span>© {year} Ryan Pon · Edmonton, Alberta</span>

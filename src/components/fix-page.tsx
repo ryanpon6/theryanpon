@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { CameraPlay, PhotoField } from "@/components/photo-field";
 import { GrowthRings } from "@/components/growth-rings";
+import { LiquidFx } from "@/components/LiquidFx";
 import "@/fix.css";
+import "@/styles/liquid-glass.css";
 
 const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
 
 const PROBLEMS = [
   ["A quote that takes three hours.", "Quotes that take minutes.", "Templates and automation"],
   ["A website that never brings in a call.", "A site that explains the work.", "Hand-built, not a template"],
-  ["A builder phoning to ask where his lot is at.", "A portal he checks himself.", "Live job tracking"],
-  ["Another contractor's job that failed.", "Done right, warrantied, owned.", "Called in to fix it"],
+  ["A builder or client phoning for an ETA.", "A portal with the live schedule.", "Live schedule access"],
+  ["Chasing my own crews for an ETA.", "Scheduling that runs itself.", "Custom scheduling portal"],
 ] as const;
 
 const LOTS = [
@@ -51,29 +52,11 @@ const SKILLS: [string, string, number][] = [
   ["Entrepreneur", "Seventeen years running every job in my own company", 1],
   ["Website design", "Hand-built sites that bring in calls", 0],
   ["App building", "A dictation app that beat the paid one", 0],
-  ["AI and automation", "Portals and tools that cut the busywork", 0],
+  ["AI and automation", "Portals, CRMs and tools that cut the busywork", 0],
   ["Marketing", "Getting found, and making the work clear", 0],
   ["Sales", "Leads, estimates and closing the job", 1],
   ["Carpentry", "Furniture and builds, done properly", 0],
-  ["Photography", "Landscapes, people and light", 0],
-  ["Travel", "Seeing how the rest of the world does it", 1],
-];
-
-// [file stem in /img, alt text, grid span class, full width, full height]
-const PHOTOS: [string, string, string, number, number][] = [
-  ["reine-lofoten-norway-fishing-cabins", "Red fishing cabins below snow-capped mountains in Reine, Lofoten Islands, Norway. Travel photograph by Ryan Pon.", "s7", 1800, 1012],
-  ["northern-lights-norway", "Green northern lights over the mountains of Northern Norway.", "s5", 1800, 1012],
-  ["tromso-norway-winter-last-light", "Tromsø, Norway at last light on a winter evening.", "s4", 1800, 1012],
-  ["alfama-lisbon-portugal-evening", "Evening light over the rooftops of the Alfama district in Lisbon, Portugal.", "s8", 1800, 1012],
-  ["reindeer-northern-norway", "A reindeer in the snow in Northern Norway. Wildlife photograph by Ryan Pon.", "s6", 1500, 1000],
-  ["nyhavn-copenhagen-denmark", "Colourful canal houses and wooden boats along Nyhavn in Copenhagen, Denmark.", "s6", 1800, 1200],
-  ["island-haze-canadian-rockies", "A small island in the haze on a mountain lake in the Canadian Rockies.", "s8", 1000, 1000],
-  ["couple-bench-alicante-spain", "A couple sitting on a bench in Alicante, Spain. Street portrait.", "s4", 1500, 1000],
-  ["red-house-reine-lofoten-norway", "A red house on the water in Reine, Lofoten, Norway.", "s5", 1500, 1000],
-  ["castillo-de-la-mola-spain", "Castillo de la Mola on a hilltop in Spain.", "s7", 1800, 1440],
-  ["portrait-natural-light-edmonton", "Portrait in soft natural light, photographed by Ryan Pon in Edmonton.", "s4", 1000, 1000],
-  ["city-street-after-dark", "A city street after dark, lit by shop windows. Street photograph.", "s4", 1000, 800],
-  ["tormach-cnc-mill-edmonton-workshop", "Tormach CNC mill in Ryan Pon's Edmonton workshop, used to machine custom parts.", "s4", 1500, 1000],
+  ["CRM", "Four years on HighLevel, custom CRMs for solar reps across the USA", 0],
 ];
 
 const SITE = "https://theryanpon.com/";
@@ -174,7 +157,6 @@ const SCHEMA = {
         "Rough grading",
         "Landscaping",
         "Carpentry",
-        "Photography",
         "Builder portals",
         "Home builder project tracking",
         "Voice-to-text apps",
@@ -229,6 +211,79 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   return (
     <div ref={ref} className={`reveal ${className}`}>
       {children}
+    </div>
+  );
+}
+
+function PortalCompare() {
+  const [x, setX] = useState(50);
+  const rows = [
+    ["18", "12", "14", "$9.4M"],
+    ["24", "11", "16", "$12.8M"],
+    ["15", "10", "12", "$7.6M"],
+    ["21", "13", "18", "$11.2M"],
+    ["16", "11", "15", "$8.1M"],
+  ];
+  return (
+    <div className="pba" style={{ ["--x" as string]: `${x}%` }}>
+      <div className="pba-before">
+        <div className="pba-thread" aria-hidden="true">
+          <p className="them">Any update on 76 Keswick?</p>
+          <p className="me">Checking with the super</p>
+          <p className="them">Is rough grade done?</p>
+          <p className="them">Need it for the walkthrough Fri</p>
+          <p className="me">Let me call you back</p>
+          <p className="them huh">???</p>
+        </div>
+        <span className="pba-sample">Sample texts</span>
+      </div>
+      <div className="pba-after">
+        <div className="pba-dash">
+          <p className="pba-tag">Sample data</p>
+          <div className="pba-filters">
+            <span>City <b>Edmonton</b></span>
+            <span>Supervisor <b>All supervisors</b></span>
+          </div>
+          <div className="pba-stats">
+            <article>
+              <span>Sold · 30 days</span>
+              <b>75</b>
+              <small>Closed this month</small>
+            </article>
+            <article>
+              <span>Waiting on permit</span>
+              <b>57</b>
+              <small>Needs a city sign-off</small>
+            </article>
+          </div>
+          <ul>
+            {rows.map((row, index) => (
+              <li key={row.join("-")} className={index === 1 ? "on" : ""}>
+                {row.map((cell, cellIndex) => (
+                  <span key={cell}>
+                    <b>{cell}</b>
+                    <small>{["In build", "Permits", "Sold 30D", "Cost"][cellIndex]}</small>
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <span className="pba-pill l">Before</span>
+      <span className="pba-pill r">After</span>
+      <span className="pba-line" aria-hidden="true" />
+      <span className="pba-handle" aria-hidden="true">
+        ‹ ›
+      </span>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={x}
+        aria-label="Compare before and after"
+        onChange={(event) => setX(Number(event.target.value))}
+      />
     </div>
   );
 }
@@ -654,8 +709,6 @@ export function FixPage() {
   const [scrolled, setScrolled] = useState(false);
   const [skill, setSkill] = useState(3);
   const [x, setX] = useState(50);
-  const [photo, setPhoto] = useState<number | null>(null);
-  const [photoFrom, setPhotoFrom] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const [lot, setLot] = useState(0);
   const [done, setDone] = useState<Record<string, boolean>>({
     "0-0": true,
@@ -697,9 +750,6 @@ export function FixPage() {
             </li>
             <li className="hide-m">
               <a href="#skills">Skills</a>
-            </li>
-            <li className="hide-m">
-              <a href="#photos">Photos</a>
             </li>
           </ul>
           <div className="top-actions">
@@ -767,7 +817,7 @@ export function FixPage() {
             </Reveal>
             <Reveal className="prose">
               <p className="lead">
-                A quote that takes three hours. A website that never brings in a call. A builder phoning to ask where his lot is at. For seventeen years those were my problems, and nobody was coming to fix them.
+                A quote that takes three hours. A website that never brings in a call. A client phoning for an ETA. For seventeen years those were my problems, and nobody was coming to fix them.
               </p>
               <p>
                 So I learned how to fix them myself. Since 2009,{" "}
@@ -815,8 +865,12 @@ export function FixPage() {
             </Reveal>
             <figure className="mock-shot">
               <img src="/img/lotbook-company-mock.png" alt="Mockup of the company dashboard: cities, supervisors, permits, sales, and cost of builds." width={1360} height={820} />
-              <figcaption>Mockup only. The live house portal is underneath.</figcaption>
+              <figcaption>Mockup only. The live dashboard and house portal are private. The real one is more detailed, and I don't share a client's information.</figcaption>
             </figure>
+            <a className="ghost portal-ask" href="/ai-for-contractors#review">
+              Ask about a portal <span aria-hidden="true">→</span>
+            </a>
+            <PortalCompare />
             <PortalDemo
               lot={lot}
               setLot={setLot}
@@ -882,6 +936,13 @@ export function FixPage() {
                 <span className="lab l">Before</span>
                 <span className="lab r">After</span>
                 <span className="handle" aria-hidden="true" />
+                <p className="ba-pop">
+                  {x >= 58
+                    ? "More than 15 years on a Squarespace template. About 26 inquiries a year. Google ads on top of that still didn't bring the work in."
+                    : x <= 42
+                      ? "Built so the right people find it on Google. 139 inquiries in 2026, about five times the old yearly average. The marketing followed who was actually hiring us."
+                      : "Slide it. Left is the years that barely got found. Right is the site that started bringing the work in."}
+                </p>
                 <input
                   type="range"
                   min={0}
@@ -892,7 +953,9 @@ export function FixPage() {
                 />
               </div>
               <div className="ba-foot">
-                <span>Drag to compare. Template on the left, hand-built on the right.</span>
+                <p className="ba-note">
+                  This is not a new coat of paint. I had a website for more than 15 years and averaged about 26 inquiries a year. The rebuild was so builders and homeowners could find the company on Google, and so the marketing was aimed at the people who actually hire us.
+                </p>
                 <a className="pill" href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
                   Visit landscapespecialists.ca <span aria-hidden="true">→</span>
                 </a>
@@ -939,7 +1002,7 @@ export function FixPage() {
                   I test it on <span className="mark">real work.</span>
                 </h2>
                 <p>
-                  I don't just talk about AI. I run it on the jobs I already have. Email drafts, safety forms, crew attendance, scheduling. NextAiBreakout is where I write down what actually held up, including a team of Grok bots and an Android app built in a day. If it didn't survive a real job, it doesn't get posted.
+                  AI is new, and a lot of people are nervous about it. I get it, nobody likes change. NextAiBreakout is where I teach what I've learned: how I actually use AI on real jobs, explained in plain language, so you can get started without feeling lost. If it didn't hold up on a real job, I don't post it.
                 </p>
                 <a className="pill" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
                   Visit nextaibreakout.com <span aria-hidden="true">→</span>
@@ -959,49 +1022,23 @@ export function FixPage() {
           </div>
         </section>
 
-        <section id="photos">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">Photographs</p>
-              <h2>
-                My <span className="mark">Escape.</span>
-              </h2>
-              <p className="photo-note">
-                I love cameras, and I love the edit as much as the shot. These are mine, finished in Lightroom during travel time over the years.
-              </p>
-              <p className="photo-note">
-                They're not for sale. I just love what a photo does: the mood it puts you in, the way it takes you back to a moment. I use AI for a lot of things, but this is one place I want to keep real. You have to be there in person, and nothing replaces that.
-              </p>
-            </Reveal>
-            <PhotoField
-              photos={PHOTOS}
-              onOpen={(index, from) => {
-                setPhoto(index);
-                setPhotoFrom(from);
-              }}
-            />
-          </div>
-          {photo !== null && photoFrom ? (
-            <CameraPlay
-              src={`/img/${PHOTOS[photo][0]}.webp`}
-              alt={PHOTOS[photo][1]}
-              from={photoFrom}
-              onStep={(dir) => setPhoto((current) => (current === null ? current : (current + dir + PHOTOS.length) % PHOTOS.length))}
-              onClose={() => {
-                setPhoto(null);
-                setPhotoFrom(null);
-              }}
-            />
-          ) : null}
-        </section>
-
         <section className="cta" id="contact">
           <div className="wrap">
             <Reveal className="box">
-              <h2>What's broken in your business?</h2>
+              <div>
+                <h2>Want a quick look at your company?</h2>
+                <p className="cta-sub">I'll look at what's leaking time or leads, and tell you straight if I can fix it.</p>
+              </div>
               <div className="links">
-                <a className="pill" href="mailto:hello@theryanpon.com?subject=Something%20needs%20fixing">
-                  hello@theryanpon.com <span aria-hidden="true">→</span>
+                <a className="pill lg-btn" href="/ai-for-contractors" data-state="idle">
+                  <LiquidFx />
+                  <span className="lg-label">Review my company</span>
+                  <span className="lg-ico" aria-hidden="true">
+                    <span className="lg-arr">→</span>
+                  </span>
+                </a>
+                <a className="tel" href="mailto:hello@theryanpon.com?subject=Something%20needs%20fixing">
+                  hello@theryanpon.com
                 </a>
               </div>
             </Reveal>

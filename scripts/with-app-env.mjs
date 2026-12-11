@@ -26,6 +26,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const APP_ENV_REL_PATH = ".grok/app-env.json";
+export const SERVER_ENV_REL_PATH = ".grok/server-env.json";
 
 const VITE_PREFIX = "VITE_";
 
@@ -63,6 +64,36 @@ export function readAppEnv(root) {
 /** File values under the process environment: an explicit override wins. */
 export function mergeAppEnv(appEnv, processEnv) {
   return { ...appEnv, ...processEnv };
+}
+
+/**
+ * Server-only secrets. `VITE_` keys are dropped so this file can never become
+ * a client env var. Missing or malformed files are an empty environment.
+ */
+export function parseServerEnv(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return {};
+  }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+  const env = {};
+  for (const [key, value] of Object.entries(parsed)) {
+    if (key.startsWith(VITE_PREFIX)) continue;
+    if (!/^[A-Z][A-Z0-9_]*$/.test(key)) continue;
+    if (typeof value !== "string" || !value.trim()) continue;
+    env[key] = value.trim();
+  }
+  return env;
+}
+
+export function readServerEnv(root) {
+  try {
+    return parseServerEnv(readFileSync(join(root, SERVER_ENV_REL_PATH), "utf8"));
+  } catch {
+    return {};
+  }
 }
 
 /**
@@ -110,7 +141,10 @@ function main(argv) {
     console.error("usage: node scripts/with-app-env.mjs <command> [args…]");
     process.exit(2);
   }
-  const env = mergeAppEnv(readAppEnv(projectRoot()), process.env);
+  const env = mergeAppEnv(
+    { ...readServerEnv(projectRoot()), ...readAppEnv(projectRoot()) },
+    process.env,
+  );
   const child = spawn(command, args, { stdio: "inherit", env });
   // The dev server is long-running and is stopped by signalling this wrapper.
   for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {

@@ -339,18 +339,6 @@ function applyCustomCardFromFs(site, cwd) {
   return { ...site, card: "custom", image: disk };
 }
 
-/** Absolute https canonical URL from site.json `url`, or "" when unset/invalid. */
-export function siteCanonicalUrl(site = {}) {
-  const raw = String(site.url ?? "").trim();
-  if (!raw) return "";
-  try {
-    const parsed = new URL(raw);
-    return parsed.protocol === "https:" ? parsed.href : "";
-  } catch {
-    return "";
-  }
-}
-
 export function grokOgHeadTags({
   host = "",
   appName = DEFAULT_APP_NAME,
@@ -359,17 +347,11 @@ export function grokOgHeadTags({
   cwd = process.cwd(),
 } = {}) {
   const title = resolveOgTitle(site, appName, host, documentTitle);
-  // Custom domain: site.json `url` (absolute https) pins og:url and the
-  // og:image host to the canonical domain instead of the *.grok.me host.
-  const canonical = siteCanonicalUrl(site);
-  const publicHost = canonical ? new URL(canonical).host : resolvePublicHost(host);
+  const publicHost = resolvePublicHost(host);
   const tags = [
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
   ];
-  if (canonical) {
-    tags.push(`<meta property="og:url" content="${escapeHtml(canonical)}">`);
-  }
   const description = String(site.description ?? "").trim();
   if (description) {
     tags.push(`<meta property="og:description" content="${escapeHtml(description)}">`);
