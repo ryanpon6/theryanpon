@@ -8,7 +8,7 @@ import "@/styles/liquid-glass.css";
 
 const SITE = "https://theryanpon.com/";
 const PAGE = `${SITE}ai-for-small-business`;
-const UPDATED = "December 12, 2026";
+const UPDATED = "December 11, 2026";
 
 const AREAS = ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Leduc", "Alberta"] as const;
 
@@ -80,9 +80,9 @@ const TYPES = [
 ] as const;
 
 const PROOF = [
-  { title: "Timesheets", before: "[Ryan supplies real numbers]", after: "[Ryan supplies real numbers]" },
-  { title: "Follow-ups", before: "[Ryan supplies real numbers]", after: "[Ryan supplies real numbers]" },
-  { title: "Receipts", before: "[Ryan supplies real numbers]", after: "[Ryan supplies real numbers]" },
+  { title: "Timesheets", before: "Spreadsheets in Excel.", after: "My own portal." },
+  { title: "Follow-ups", before: "Chasing messages manually.", after: "Automatic follow-ups." },
+  { title: "Receipts", before: "Paper and scattered receipts.", after: "One organized place." },
 ] as const;
 
 const WONT = [
@@ -118,7 +118,7 @@ const FAQ = [
   ],
   [
     "What does it cost?",
-    "The review is a Fixed-price review, so you know the price before you book anything bigger. [price + GST, or what drives cost] What you pay follows how many tasks we set up and how many people touch them. Once you are set up, my goal is that you are not paying me a new monthly bill.",
+    "What you pay depends on the size of the task or project. The Fixed-price review gives you a clear price + GST up front, before anything bigger. Every price is quoted + GST. Once you are set up, my goal is that you are not paying me a new monthly bill.",
   ],
   [
     "How long does it take?",
@@ -138,7 +138,7 @@ const FAQ = [
   ],
   [
     "Do you only work in Edmonton?",
-    "I am based in Edmonton, and I also work with owners in St. Albert, Sherwood Park, Spruce Grove, Leduc, and the rest of Alberta. [Ryan's service area answer] Edmonton-area owners can sit with me in person. Farther out, we do it by video.",
+    "One-on-one, in person, in Edmonton and the surrounding area: St. Albert, Sherwood Park, Spruce Grove, and Leduc. Anywhere else, we can meet over FaceTime if needed.",
   ],
 ] as const;
 
@@ -174,7 +174,7 @@ const SCHEMA = {
       name: "AI for Small Business in Edmonton | Ryan Pon",
       description:
         "Can AI actually help your business? A plain-English answer from an Edmonton owner who tested it on his own company. Ask a quick question or book a Fixed-price review.",
-      dateModified: "2026-12-12",
+      dateModified: "2026-12-11",
       inLanguage: "en-CA",
       isPartOf: { "@id": `${SITE}#website` },
       about: { "@id": `${SITE}#practice` },
@@ -214,19 +214,6 @@ const SCHEMA = {
     },
   ],
 };
-
-function Text({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\])/g);
-  return parts.map((part, index) =>
-    part.startsWith("[") && part.endsWith("]") ? (
-      <span key={index} className="todo">
-        {part}
-      </span>
-    ) : (
-      <span key={index}>{part}</span>
-    ),
-  );
-}
 
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -376,7 +363,7 @@ function FitForm() {
         {fx === "sent" ? "Sent" : ""}
       </span>
       <p className="review-note" role="status">
-        <Text text="Thanks. I'll reply personally within [X] business days." />
+        Thanks. I'll reply personally within 48 hours.
       </p>
       <p className="review-note">
         I'll only use this to reply to you. <a href="/privacy">See the privacy page.</a>
@@ -498,7 +485,7 @@ export function SmallBusinessPage() {
               <p className="kick">Proof, from my own company</p>
               <h2>What I changed in my own company</h2>
               <p className="ct-lede">
-                Three before-and-afters from the company I run. Small, real numbers only. <Text text="[Ryan supplies real numbers]" />
+                Three before-and-afters from the company I run. Timesheets moved off spreadsheets. Follow-ups stopped being a manual chase. Receipts went from paper scattered around to one organized place.
               </p>
             </Reveal>
             <Reveal className="sb-proof">
@@ -507,13 +494,9 @@ export function SmallBusinessPage() {
                   <h3>{item.title}</h3>
                   <dl>
                     <dt>Before</dt>
-                    <dd>
-                      <Text text={item.before} />
-                    </dd>
+                    <dd>{item.before}</dd>
                     <dt>After</dt>
-                    <dd>
-                      <Text text={item.after} />
-                    </dd>
+                    <dd>{item.after}</dd>
                   </dl>
                 </article>
               ))}
@@ -575,10 +558,10 @@ export function SmallBusinessPage() {
                   <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>.
                 </p>
                 <p>
-                  I work in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, and Alberta. <Text text="[confirm list]" /> I can sit with you in Edmonton. Farther out, we do it by video.
+                  I work in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, and Alberta. One-on-one in person in Edmonton and the surrounding area, and over FaceTime anywhere else if needed.
                 </p>
                 <p>
-                  The same name and the same city are on landscapespecialists.ca, blabara.com, LinkedIn, and X @ryanpon. <Text text="[confirm URLs]" />
+                  The same name and the same city are on landscapespecialists.ca, blabara.com, LinkedIn, and X @ryanpon.
                 </p>
                 <ul className="sb-promises">
                   <li>Seventeen years running an Edmonton business</li>
@@ -598,7 +581,7 @@ export function SmallBusinessPage() {
               <p className="kick">Step 2</p>
               <h2>Ready to dig in? Book a Fixed-price review</h2>
               <p>
-                You fill out a short questionnaire. I sit with you in Edmonton, or we talk by video. You get a plain-English list of what to fix first, what it should save, and what to leave alone. <Text text="[price + GST]" />
+                The Fixed-price review includes a short questionnaire, a one-on-one meeting in person in Edmonton and the surrounding area (or over FaceTime if you are farther away), and a plain-English list of what to fix first, what it should save, and what to leave alone. All prices are + GST.
               </p>
               <a className="pill" href="/ai-for-contractors#review">
                 Book a Fixed-price review <span aria-hidden="true">→</span>
@@ -619,9 +602,7 @@ export function SmallBusinessPage() {
                 {FAQ.map(([question, answer]) => (
                   <article key={question}>
                     <h3>{question}</h3>
-                    <p>
-                      <Text text={answer} />
-                    </p>
+                    <p>{answer}</p>
                   </article>
                 ))}
               </div>
