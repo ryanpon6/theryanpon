@@ -8,7 +8,11 @@ const DESCRIPTION =
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [{ title: TITLE }, { name: "description", content: DESCRIPTION }],
-    links: [{ rel: "canonical", href: "https://theryanpon.com/" }],
+    links: [
+      { rel: "canonical", href: "https://theryanpon.com/" },
+      { rel: "preload", as: "image", href: "/img/hero-background-crisp.webp" },
+      { rel: "preload", as: "image", href: "/img/hero-foreground-crisp.webp" },
+    ],
   }),
   component: Home,
 });

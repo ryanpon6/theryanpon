@@ -745,12 +745,52 @@ export function FixPage() {
     "0-2": true,
   });
   const [hold, setHold] = useState<(string | null)[]>([null, null, "Permit", null, null]);
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      const hero = heroRef.current;
+      const release = hero ? hero.offsetHeight - window.innerHeight : 8;
+      setScrolled(window.scrollY > Math.max(8, release));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (media.matches) {
+        hero.style.setProperty("--p", "0");
+        return;
+      }
+      const max = hero.offsetHeight - window.innerHeight;
+      const next = max <= 0 ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / max));
+      hero.style.setProperty("--p", next.toFixed(4));
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    media.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      media.removeEventListener("change", update);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Full word track renders after mount, so crawlers read one clean H1 instead of the repeated word list.
@@ -759,7 +799,7 @@ export function FixPage() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <div className="fix">
+    <div className="fix home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
 
       <header className={`top${scrolled ? " scrolled" : ""}`}>
@@ -794,36 +834,57 @@ export function FixPage() {
       </header>
 
       <main id="start">
-        <section className="hero" aria-label="Introduction">
-          <picture className="hero-bg">
-            <source media="(max-width: 760px)" srcSet="/img/ryan-pon-hero-mobile.webp" width={1000} height={1930} />
-            <img
-              src="/img/ryan-pon-hero-desktop.webp"
-              alt="Ryan Pon, Edmonton entrepreneur and owner of Landscape Specialists Ltd., standing with arms crossed"
-              width={2948}
-              height={1512}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div className="hero-fade" aria-hidden="true" />
-          <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} loading="lazy" decoding="async" />
-          <div className="wrap hero-text">
-            <h1>
-              <span className="vh">Ryan Pon · Edmonton · Entrepreneur since 2009. </span>
-              I fix{" "}
-              <span className="vh">websites, quotes, projects, marketing, sales, apps and busywork.</span>
-              <span className="rot" aria-hidden="true">
-                <span className={`rot-track${mounted ? "" : " still"}`}>
-                  {(mounted ? [...WORDS, WORDS[0]] : [WORDS[0]]).map((item, index) => (
-                    <span key={`${item}-${index}`}>{item}</span>
-                  ))}
+        <section className="hero-scroll" ref={heroRef} aria-label="Introduction">
+          <div className="hero-stage">
+            <div className="hero-layer hero-bg">
+              <img
+                src="/img/hero-background-crisp.webp"
+                alt=""
+                width={2160}
+                height={1567}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+            <div className="hero-scrim" aria-hidden="true" />
+            <div className="hero-layer hero-type">
+              <h1>
+                <span className="vh">Ryan Pon · Edmonton · Entrepreneur since 2009. </span>
+                <span className="hero-fix">I fix</span>{" "}
+                <span className="vh">websites, quotes, projects, marketing, sales, apps and busywork.</span>
+                <span className="rot" aria-hidden="true">
+                  <span className={`rot-track${mounted ? "" : " still"}`}>
+                    {(mounted ? [...WORDS, WORDS[0]] : [WORDS[0]]).map((item, index) => (
+                      <span key={`${item}-${index}`}>{item}</span>
+                    ))}
+                  </span>
                 </span>
-              </span>
-            </h1>
-            <p className="sub">
-              The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.
-            </p>
+              </h1>
+            </div>
+            <div className="hero-layer hero-ryan">
+              <img
+                src="/img/hero-foreground-crisp.webp"
+                alt="Ryan Pon, Edmonton entrepreneur and owner of Landscape Specialists Ltd., standing with arms crossed"
+                width={2160}
+                height={1567}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+            <div className="hero-ui">
+              <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} />
+              <p className="sub">
+                The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.
+              </p>
+              <div className="hero-actions">
+                <a className="pill" href="#broken">
+                  See what I fix
+                </a>
+                <a className="ghost" href="#story">
+                  My story
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
