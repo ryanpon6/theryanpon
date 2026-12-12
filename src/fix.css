@@ -267,7 +267,6 @@ h2 .mark{color:var(--rust)}
 .blab .deck{margin:12px 0 8px}
 .ai-help .lead{margin-top:18px;max-width:40em;font-size:clamp(18px,1.35vw,22px);line-height:1.55;color:var(--ink)}
 .ai-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
-.todo{background:#FFF3C4;color:var(--ink);padding:0 .3em;border-radius:4px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .blab-shot{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
 .blab-shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s}
 .blab-shot:hover img{transform:scale(1.02)}
