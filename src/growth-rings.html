@@ -12,10 +12,12 @@
     <div class="rp4-head">
       <p class="rp4-kick">Year <b class="rp4-year">17</b></p>
       <h2 class="rp4-title">Summers I <em>build.</em><br>Winters I <em>rethink.</em></h2>
+      <p class="rp4-deck">Seventeen years of building in the summer and rethinking the work in the winter.</p>
     </div>
     <div class="rp4-stage">
       <div class="rp4-tilt"><svg viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
       <span class="rp4-pin"><b class="rp4-pinT">Build</b><i class="rp4-pinS">Summer</i></span>
+      <p class="vh">Build. Test. Reflect. Improve. Summer. Winter.</p>
     </div>
     <div class="rp4-foot">
       <ol class="rp4-steps"><li class="on">Build</li><li>Test</li><li>Reflect</li><li>Improve</li></ol>
@@ -41,6 +43,7 @@
 .rp4-year.bump{animation:rp4bump .6s}
 @keyframes rp4bump{40%{transform:translateY(-6px) scale(1.4)}}
 .rp4-title{margin:0;font:800 clamp(28px,7.6vw,64px)/1.04 var(--display);letter-spacing:-.02em}
+.rp4-deck{margin:.55em 0 0;max-width:22em;font:500 clamp(15px,3.4vw,18px)/1.45 system-ui,sans-serif;letter-spacing:0;color:var(--ink2)}
 .rp4-title em{font-style:normal;transition:color .4s}
 .rp4:not(.is-winter) .rp4-title em:first-of-type{color:var(--orange)}
 .rp4.is-winter .rp4-title em:last-of-type{color:var(--orange)}
@@ -81,7 +84,7 @@ const mix=(a,b,t)=>{a=hex(a);b=hex(b);return`rgb(${a.map((v,i)=>Math.round(v+(b[
 const NAVY='#12405a',OR='#ff8a4c',CREAM='#f6f3ef',MIST='#e4ecf1';
 const NAMES=['Build','Test','Reflect','Improve'], SEAS=['Summer','Summer','Winter','Winter'];
 
-document.querySelectorAll('.rp4').forEach((s,idx)=>init(s,idx));
+document.querySelectorAll('.rp4').forEach((s,idx)=>{if(s.dataset.booted)return;s.dataset.booted='1';init(s,idx)});
 
 function init(s,idx){
   const N=+s.dataset.years||17, svg=s.querySelector('svg');

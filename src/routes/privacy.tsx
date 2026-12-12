@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "How theryanpon.com handles visits. One review form emails Ryan Pon. Google Analytics, Google Fonts, Vercel hosting, and how to ask about your information.",
+          "How theryanpon.com handles visits. Two forms email Ryan Pon. Google Analytics, Google Fonts, Vercel hosting, and how to ask about your information.",
       },
     ],
     links: [{ rel: "canonical", href: URL }],
@@ -41,17 +41,19 @@ function PrivacyPage() {
           <h2>Who's responsible</h2>
           <p>
             This site is run by Ryan Pon, in Edmonton, Alberta. Privacy questions go to{" "}
-            <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>. You can also use the review form on the contractors page. When you send the review form, the name, company, website, email, phone, trade, and note you type are saved in a private Google Sheet and emailed to me, both in my Google Workspace account. I use them to reply to you.
+            <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>. You can also use the short question form on the{" "}
+            <a href="/ai-for-small-business#ask">small business page</a>, or the Fixed-price review form on the{" "}
+            <a href="/ai-for-contractors#review">contractors page</a>. When you send either form, what you type is saved in a private Google Sheet and emailed to me, both in my Google Workspace account. I use them to reply to you. The short question asks for your name, an email or phone number, the type of business, and what eats most of your time. The Fixed-price review asks for your name, company, website, email, phone, type of business, your trade if you are in construction, and a note.
           </p>
 
           <h2>What gets collected</h2>
-          <p>There are no accounts or shopping carts. The only thing you type into this site is that review form.</p>
+          <p>There are no accounts or shopping carts. The only things you type into this site are those two forms.</p>
           <p>A normal visit can leave two kinds of records:</p>
           <ul>
             <li>Server logs from the host: the page requested, the time, your IP address, and the browser you used.</li>
             <li>Visit counts from Google Analytics 4, which uses cookies.</li>
           </ul>
-          <p>If you email me, I keep that email so I can reply. The review form is stored in a private Google Sheet and my email, not on this site's host.</p>
+          <p>If you email me, I keep that email so I can reply. Both forms are stored in a private Google Sheet and my email, not on this site's host.</p>
 
           <h2>Google Analytics</h2>
           <p>
@@ -78,7 +80,7 @@ function PrivacyPage() {
 
           <h2>Outside Canada</h2>
           <p>
-            I am in Canada. Google (Analytics and Fonts), Vercel, and grok.com are not. They process that visit information in the United States. Google also processes the review form information (the Sheet and email) in the United States.
+            I am in Canada. Google (Analytics and Fonts), Vercel, and grok.com are not. They process that visit information in the United States. Google also processes both forms (the Sheet and email) in the United States.
           </p>
 
           <h2>Ask to see it, or fix it</h2>
@@ -107,6 +109,7 @@ function PrivacyPage() {
           <span>© {year} Ryan Pon · Edmonton, Alberta</span>
           <nav aria-label="Elsewhere">
             <Link to="/">Home</Link>
+            <Link to="/ai-for-small-business">AI for small business</Link>
             <Link to="/ai-for-contractors">AI for contractors</Link>
             <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>
           </nav>

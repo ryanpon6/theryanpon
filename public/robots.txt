@@ -1,4 +1,64 @@
+# All crawlers may read the public site, including Googlebot, Bingbot,
+# and AI assistant crawlers (ChatGPT, Claude, Perplexity, Apple, Meta, Amazon).
+# /__grok/ is the install-tutorial chrome, not a page of the site.
+
 User-agent: *
+Allow: /
+Disallow: /__grok/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /__grok/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /__grok/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /__grok/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /__grok/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /__grok/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /__grok/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /__grok/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /__grok/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /__grok/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /__grok/
+
+User-agent: Applebot
+Allow: /
+Disallow: /__grok/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /__grok/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /__grok/
+
+User-agent: meta-externalagent
 Allow: /
 Disallow: /__grok/
 

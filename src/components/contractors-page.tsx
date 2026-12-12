@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
-import { sendReviewRequest } from "@/lib/review-mail";
+import { BUSINESS_TYPES, REVIEW_TRADES, sendReviewRequest } from "@/lib/review-mail";
 import { PaperworkScenes } from "@/components/paperwork-scene";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
 import "@/fix.css";
@@ -343,7 +343,12 @@ function CardField() {
               <span className="vh">estimates, timesheets, bookkeeping, scheduling and website.</span>
             </p>
             <p className="fp-sub">
-              Buried in paperwork, or need more work coming in? Every card is a problem I had running my own landscaping crew. {animated ? "Scroll and watch them flip." : "Tap one to see what it looks like now."} I'll do the same for your trade.
+              Buried in paperwork, or need more work coming in? Every card is a problem I had running my own landscaping crew.{" "}
+              <span className={animated ? undefined : "vh"}>Scroll and watch them flip.</span>
+              <span className={animated ? "vh" : undefined}>Tap one to see what it looks like now.</span> I'll do the same for your trade.
+            </p>
+            <p className="fp-alt">
+              <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
             </p>
             <div className="fp-meter" aria-hidden="true">
               <span className="fp-meter-bar">
@@ -452,22 +457,13 @@ function Terrain() {
   );
 }
 
-const REVIEW_TRADES = [
-  "Home builder",
-  "Developer",
-  "Landscaping",
-  "Concrete or excavation",
-  "Electrical, plumbing or HVAC",
-  "General contractor",
-  "Other",
-] as const;
-
 function ReviewForm() {
   const [sent, setSent] = useState(false);
   const [pending, setPending] = useState(false);
   const [fx, setFx] = useState<FxState>("idle");
   const [formError, setFormError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [businessType, setBusinessType] = useState("");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -479,14 +475,16 @@ function ReviewForm() {
     const website = String(data.get("website") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
-    const trade = String(data.get("trade") ?? "").trim();
+    const businessTypeValue = String(data.get("businessType") ?? "").trim();
+    const trade = businessTypeValue === "Trades & construction" ? String(data.get("trade") ?? "").trim() : "";
     const leak = String(data.get("leak") ?? "").trim();
     const companyFax = String(data.get("companyFax") ?? "");
     const next: Record<string, string> = {};
     if (!name) next.name = "Add your name.";
     if (!company) next.company = "Add your company.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "That email doesn't look right.";
-    if (!trade) next.trade = "Pick a trade.";
+    if (!businessTypeValue) next.businessType = "Pick a type of business.";
+    if (businessTypeValue === "Trades & construction" && !trade) next.trade = "Pick a trade.";
     setErrors(next);
     setFormError("");
     if (Object.keys(next).length) return;
@@ -494,7 +492,9 @@ function ReviewForm() {
     setFx("sending");
     const t0 = performance.now();
     try {
-      const result = await sendReviewRequest({ data: { name, company, website, email, phone, trade, leak, companyFax } });
+      const result = await sendReviewRequest({
+        data: { name, company, website, email, phone, businessType: businessTypeValue, trade, leak, companyFax },
+      });
       const left = 1200 - (performance.now() - t0);
       if (left > 0) await new Promise((r) => setTimeout(r, left));
       if (result.ok) {
@@ -554,14 +554,37 @@ function ReviewForm() {
                 <input name="phone" type="tel" autoComplete="tel" />
               </label>
               <label>
-                Trade
-                <select name="trade" defaultValue="Home builder" required aria-invalid={errors.trade ? true : undefined}>
-                  {REVIEW_TRADES.map((trade) => (
-                    <option key={trade}>{trade}</option>
+                Type of business
+                <select
+                  name="businessType"
+                  value={businessType}
+                  required
+                  aria-invalid={errors.businessType ? true : undefined}
+                  onChange={(event) => setBusinessType(event.target.value)}
+                >
+                  <option value="">Choose one</option>
+                  {BUSINESS_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
                   ))}
                 </select>
-                {errors.trade ? <small>{errors.trade}</small> : null}
+                {errors.businessType ? <small>{errors.businessType}</small> : null}
               </label>
+              {businessType === "Trades & construction" ? (
+                <label>
+                  Trade
+                  <select name="trade" defaultValue="" required aria-invalid={errors.trade ? true : undefined}>
+                    <option value="">Choose a trade</option>
+                    {REVIEW_TRADES.map((trade) => (
+                      <option key={trade} value={trade}>
+                        {trade}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.trade ? <small>{errors.trade}</small> : null}
+                </label>
+              ) : null}
               <label>
                 Biggest leak right now
                 <textarea name="leak" rows={4} placeholder="Quotes take forever, leads go cold, crew hours are a mess..." />
@@ -975,6 +998,7 @@ export function ContractorsPage() {
           <span>© {year} Ryan Pon · Edmonton, Alberta</span>
           <nav aria-label="Elsewhere">
             <a href="/">About Ryan</a>
+            <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
             <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
               Landscape Specialists
             </a>

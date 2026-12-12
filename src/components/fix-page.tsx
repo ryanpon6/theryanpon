@@ -70,7 +70,7 @@ const SCHEMA = {
       url: SITE,
       name: "Ryan Pon",
       description:
-        "Personal site of Ryan Pon, an Edmonton entrepreneur who designs websites, AI automation and builder portals.",
+        "Edmonton business owner since 2009. Ryan Pon helps small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on his own company first.",
       inLanguage: "en-CA",
       publisher: { "@id": `${SITE}#ryan` },
     },
@@ -78,14 +78,14 @@ const SCHEMA = {
       "@type": "ProfilePage",
       "@id": `${SITE}#profile`,
       url: SITE,
-      name: "Ryan Pon | Edmonton Web Design, AI Automation & Portals",
+      name: "Ryan Pon | AI Automation & Websites for Edmonton Small Businesses",
       description:
-        "Edmonton entrepreneur since 2009. Ryan Pon designs websites, AI automation, quoting systems and live builder portals. Owner of Landscape Specialists.",
+        "Edmonton business owner since 2009. I help small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on my own company first.",
       isPartOf: { "@id": `${SITE}#website` },
       about: { "@id": `${SITE}#ryan` },
       mainEntity: { "@id": `${SITE}#ryan` },
       primaryImageOfPage: { "@id": `${SITE}#portrait` },
-      dateModified: "2026-12-03T15:00:00-06:00",
+      dateModified: "2026-12-12T12:00:00-07:00",
       inLanguage: "en-CA",
     },
     {
@@ -105,7 +105,7 @@ const SCHEMA = {
       image: { "@id": `${SITE}#portrait` },
       jobTitle: "Web designer and AI automation consultant",
       description:
-        "Edmonton entrepreneur who has run Landscape Specialists Ltd. since 2009. Designs websites, AI automation, quoting systems, live builder portals, apps and marketing.",
+        "Edmonton business owner since 2009. Helps small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on his own company first. Also designs websites, quoting systems and live builder portals.",
       email: "mailto:hello@theryanpon.com",
       address: {
         "@type": "PostalAddress",
@@ -177,6 +177,32 @@ const SCHEMA = {
           provider: { "@id": `${SITE}#ryan` },
         },
       })),
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE}#practice`,
+      name: "Ryan Pon",
+      url: SITE,
+      email: "hello@theryanpon.com",
+      image: `${SITE}img/ryan-pon-edmonton-entrepreneur.webp`,
+      description:
+        "Edmonton business owner since 2009. I help small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on my own company first.",
+      founder: { "@id": `${SITE}#ryan` },
+      provider: { "@id": `${SITE}#ryan` },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Edmonton",
+        addressRegion: "AB",
+        addressCountry: "CA",
+      },
+      areaServed: [
+        { "@type": "City", name: "Edmonton" },
+        { "@type": "City", name: "St. Albert" },
+        { "@type": "City", name: "Sherwood Park" },
+        { "@type": "City", name: "Spruce Grove" },
+        { "@type": "City", name: "Leduc" },
+        { "@type": "AdministrativeArea", name: "Alberta" },
+      ],
     },
   ],
 };
@@ -596,7 +622,10 @@ function SlideToFix() {
   return (
     <>
       <Reveal className="broken-head">
-        <h2>Something is always <span className="mark">broken.</span></h2>
+        <div>
+          <h2>Something is always <span className="mark">broken.</span></h2>
+          <p className="deck">Four problems that kept showing up, and what they look like once they are fixed.</p>
+        </div>
         <div className="bk-meter">
           <span className="bar" aria-hidden="true">
             <i style={{ width: `${fixedCount * 25}%` }} />
@@ -798,6 +827,26 @@ export function FixPage() {
           </div>
         </section>
 
+        <section className="ai-help" id="ai-help">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">Small business</p>
+              <h2>Can AI help your business?</h2>
+              <p className="lead">
+                Yes, if someone on your team keeps answering the same question, rebuilding the same quote, or chasing the same follow-up, AI can take that task. I tested it on my own Edmonton company first, and it will not run the business for you or replace your judgment.
+              </p>
+              <div className="ai-links">
+                <a className="pill" href="/ai-for-small-business">
+                  AI for small business <span aria-hidden="true">→</span>
+                </a>
+                <a className="ghost" href="/ai-for-contractors">
+                  Run a trade? See AI for contractors
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         <GrowthRings />
 
         <section id="broken">
@@ -813,6 +862,7 @@ export function FixPage() {
               <h2>
                 Do it right the <span className="mark">first time.</span>
               </h2>
+              <p className="deck">How seventeen years of running my own company taught me what to fix.</p>
               <p className="quote">"I can't sell something I haven't done myself."</p>
             </Reveal>
             <Reveal className="prose">
@@ -859,6 +909,7 @@ export function FixPage() {
               <h2>
                 Stop chasing your crew. <span className="mark">See the details.</span>
               </h2>
+              <p className="deck">A live view of each house, so you can stop phoning your own people for an update.</p>
               <p className="portal-lead">
                 Owners and project managers shouldn't have to call their own people for an answer. The supervisor checks the work off and that house updates live. If a trade, a supplier, the weather, or a permit holds it up, the lot shows what got missed and why.
               </p>
@@ -889,6 +940,7 @@ export function FixPage() {
               <h2>
                 Everything I've had to fix <span className="mark">myself.</span>
               </h2>
+              <p className="deck">The work I had to learn while running the company.</p>
             </Reveal>
             <Reveal className="bento">
               {SKILLS.map((item, index) => (
@@ -915,6 +967,7 @@ export function FixPage() {
             <Reveal>
               <p className="kick">Landscape Specialists Ltd.</p>
               <h2>Same company. Fixed website.</h2>
+              <p className="deck">The old Landscape Specialists site beside the one I rebuilt.</p>
               <div className="ba" style={{ ["--x" as string]: `${x}%` }}>
                 <img
                   src="/img/landscape-specialists-website-before-squarespace.webp"
@@ -937,11 +990,15 @@ export function FixPage() {
                 <span className="lab r">After</span>
                 <span className="handle" aria-hidden="true" />
                 <p className="ba-pop">
-                  {x >= 58
-                    ? "More than 15 years on a Squarespace template. About 26 inquiries a year. Google ads on top of that still didn't bring the work in."
-                    : x <= 42
-                      ? "Built so the right people find it on Google. 139 inquiries in 2026, about five times the old yearly average. The marketing followed who was actually hiring us."
-                      : "Slide it. Left is the years that barely got found. Right is the site that started bringing the work in."}
+                  <span className={x >= 58 ? undefined : "vh"}>
+                    More than 15 years on a Squarespace template. About 26 inquiries a year. Google ads on top of that still didn't bring the work in.
+                  </span>
+                  <span className={x <= 42 ? undefined : "vh"}>
+                    Built so the right people find it on Google. 139 inquiries in 2026, about five times the old yearly average. The marketing followed who was actually hiring us.
+                  </span>
+                  <span className={x > 42 && x < 58 ? undefined : "vh"}>
+                    Slide it. Left is the years that barely got found. Right is the site that started bringing the work in.
+                  </span>
                 </p>
                 <input
                   type="range"
@@ -972,6 +1029,7 @@ export function FixPage() {
                 <h2>
                   Stop typing. <span className="mark">Just talk.</span>
                 </h2>
+                <p className="deck">A voice-typing app I built for my brother, and the site that goes with it.</p>
                 <p>
                   My brother was about to keep paying for a dictation app. I built him one instead, then the site to go with it. It works better than the one he was paying for.
                 </p>
@@ -1001,6 +1059,7 @@ export function FixPage() {
                 <h2>
                   I test it on <span className="mark">real work.</span>
                 </h2>
+                <p className="deck">Plain-language notes on what held up on a real job.</p>
                 <p>
                   AI is new, and a lot of people are nervous about it. I get it, nobody likes change. NextAiBreakout is where I teach what I've learned: how I actually use AI on real jobs, explained in plain language, so you can get started without feeling lost. If it didn't hold up on a real job, I don't post it.
                 </p>
@@ -1073,6 +1132,7 @@ export function FixPage() {
             <a href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
               NextAiBreakout
             </a>
+            <a href="/ai-for-small-business">AI for small business</a>
             <a href="/ai-for-contractors">AI for contractors</a>
             <a href="/privacy">Privacy</a>
             <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">

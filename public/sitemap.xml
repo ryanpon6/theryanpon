@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://theryanpon.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://theryanpon.com/img/ryan-pon-edmonton-entrepreneur.webp</image:loc>
       <image:title>Ryan Pon, Edmonton entrepreneur</image:title>
@@ -25,7 +25,11 @@
   </url>
   <url>
     <loc>https://theryanpon.com/ai-for-contractors</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/ai-for-small-business</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://theryanpon.com/privacy</loc>
