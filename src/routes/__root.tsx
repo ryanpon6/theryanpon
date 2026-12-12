@@ -9,12 +9,12 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "Ryan Pon | Edmonton Web Design, AI Automation & Portals",
+        title: "Ryan Pon | AI Automation & Websites for Edmonton Small Businesses",
       },
       {
         name: "description",
         content:
-          "Edmonton entrepreneur since 2009. Ryan Pon designs websites, AI automation, quoting systems and live builder portals. Owner of Landscape Specialists.",
+          "Edmonton business owner since 2009. I help small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on my own company first.",
       },
       { name: "author", content: "Ryan Pon" },
       { name: "geo.region", content: "CA-AB" },

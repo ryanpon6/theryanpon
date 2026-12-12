@@ -28,6 +28,8 @@
   60%,76%{transform:translateY(-3.75em)}80%,96%{transform:translateY(-5em)}100%{transform:translateY(-6.25em)}
 }
 .fp-sub{margin-top:18px;max-width:30em;color:var(--ink2);font-size:clamp(16px,1.15vw,18px);line-height:1.65}
+.fp-alt{margin-top:14px;max-width:30em;font-weight:600}
+.fp-alt a{color:var(--rust-dk);text-underline-offset:.18em}
 .fp-meter{margin-top:24px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--ink2)}
 .fp-meter b{color:var(--ink)}
 .fp-meter-bar{width:180px;height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
@@ -172,6 +174,9 @@
 .review-mail{margin:16px 0 22px;color:rgba(247,244,239,.7);font-size:15px}
 .review-mail a,.review-note a,.review-error a{color:var(--cream);text-decoration:underline}
 .review label{display:block;margin-top:16px;font-size:14px;color:rgba(247,244,239,.78)}
+@media (min-width:960px){
+  .review label:has(select[name="trade"]){grid-column:1 / -1}
+}
 .review input,.review select,.review textarea{width:100%;margin-top:8px;padding:16px 18px;border-radius:16px;border:1.5px solid transparent;background:#163C52;color:var(--cream);font:inherit}
 .review textarea{resize:vertical;min-height:120px}
 .review input::placeholder,.review textarea::placeholder{color:rgba(247,244,239,.38)}
