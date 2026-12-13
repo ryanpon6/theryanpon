@@ -1,9 +1,8 @@
-export type MockupId = 1 | 2 | 3;
+export type MockupId = 1 | 2;
 
-const MODES: { id: MockupId; label: string }[] = [
-  { id: 1, label: "Mockup 1" },
-  { id: 2, label: "Mockup 2" },
-  { id: 3, label: "Mockup 3" },
+const MODES: { id: MockupId; short: string; full: string }[] = [
+  { id: 1, short: "UI Cards", full: "Mockup 1 · Realistic UI Cards" },
+  { id: 2, short: "Photo Scenes", full: "Mockup 2 · Photorealistic Scenes" },
 ];
 
 export function MockupDock({
@@ -19,18 +18,19 @@ export function MockupDock({
 }) {
   return (
     <div className="s2-dock" role="navigation" aria-label="Section 2 mockups">
-      <div className="s2-dock-switch" role="tablist">
+      <div className="s2-dock-switch" role="tablist" aria-label="Choose a mockup">
         {MODES.map((mode) => (
           <button
             key={mode.id}
             type="button"
             role="tab"
             aria-selected={active === mode.id}
+            aria-label={mode.full}
             className={active === mode.id ? "is-on" : ""}
             onClick={() => onSelect(mode.id)}
           >
-            <span className="s2-dock-short">{mode.id}</span>
-            <span className="s2-dock-full">{mode.label}</span>
+            <span className="s2-dock-short">{mode.short}</span>
+            <span className="s2-dock-full">{mode.full}</span>
           </button>
         ))}
       </div>

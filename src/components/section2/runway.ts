@@ -33,6 +33,25 @@ export function bindRunway(el: HTMLElement, onProgress?: (progress: number) => v
 
 export const PLAY_MS = 14000;
 
+/** Share of the runway used to open the split headline before the four chapters. */
+export const OPEN_AT = 0.18;
+
+const CHAPTER_SPAN = (1 - OPEN_AT) / 4;
+
+export function chapterAt(progress: number) {
+  if (progress <= OPEN_AT) return 0;
+  return Math.min(3, Math.floor((progress - OPEN_AT) / CHAPTER_SPAN));
+}
+
+export function progressForChapter(index: number) {
+  return OPEN_AT + (index + 0.45) * CHAPTER_SPAN;
+}
+
+/** Gentle whole-runway parallax, with no jump when the chapter changes. */
+export function driftFor(progress: number) {
+  return (progress - 0.5) * 0.85;
+}
+
 export function playRunway(el: HTMLElement, onDone?: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   const top = el.getBoundingClientRect().top + window.scrollY;
