@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiForContractorsRouteImport } from './routes/ai-for-contractors'
 import { Route as AiForSmallBusinessRouteImport } from './routes/ai-for-small-business'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as Section2MockupsRouteImport } from './routes/section2-mockups'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,25 +34,18 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Section2MockupsRoute = Section2MockupsRouteImport.update({
-  id: '/section2-mockups',
-  path: '/section2-mockups',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
-  '/section2-mockups': typeof Section2MockupsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
-  '/section2-mockups': typeof Section2MockupsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,30 +53,18 @@ export interface FileRoutesById {
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
-  '/section2-mockups': typeof Section2MockupsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/ai-for-contractors'
-    | '/ai-for-small-business'
-    | '/privacy'
-    | '/section2-mockups'
+  fullPaths: '/' | '/ai-for-contractors' | '/ai-for-small-business' | '/privacy'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/ai-for-contractors'
-    | '/ai-for-small-business'
-    | '/privacy'
-    | '/section2-mockups'
+  to: '/' | '/ai-for-contractors' | '/ai-for-small-business' | '/privacy'
   id:
     | '__root__'
     | '/'
     | '/ai-for-contractors'
     | '/ai-for-small-business'
     | '/privacy'
-    | '/section2-mockups'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -92,7 +72,6 @@ export interface RootRouteChildren {
   AiForContractorsRoute: typeof AiForContractorsRoute
   AiForSmallBusinessRoute: typeof AiForSmallBusinessRoute
   PrivacyRoute: typeof PrivacyRoute
-  Section2MockupsRoute: typeof Section2MockupsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -125,13 +104,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/section2-mockups': {
-      id: '/section2-mockups'
-      path: '/section2-mockups'
-      fullPath: '/section2-mockups'
-      preLoaderRoute: typeof Section2MockupsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -140,7 +112,6 @@ const rootRouteChildren: RootRouteChildren = {
   AiForContractorsRoute: AiForContractorsRoute,
   AiForSmallBusinessRoute: AiForSmallBusinessRoute,
   PrivacyRoute: PrivacyRoute,
-  Section2MockupsRoute: Section2MockupsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
