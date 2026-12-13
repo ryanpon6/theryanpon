@@ -6,7 +6,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html:has(.fix){scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink)}
-body:has(.fix){background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(16px,1.1vw,18px);line-height:1.65;overflow-x:hidden}
+/* clip keeps sideways overflow contained without turning the body into a scrollport.
+   overflow-x:hidden computes overflow-y to auto, which unpins position:sticky in Safari. */
+body:has(.fix){background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(16px,1.1vw,18px);line-height:1.65;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:var(--ink)}
 a:hover{color:var(--rust)}
