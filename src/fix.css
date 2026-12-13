@@ -68,7 +68,6 @@ section.hero-scroll{--p:0;position:relative;z-index:0;height:220vh;padding:0;bac
 .hero-sign{display:block;width:156px;height:auto;filter:brightness(0) saturate(100%) invert(15%) sepia(28%) saturate(1486%) hue-rotate(163deg) brightness(.92) contrast(1.05)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .hero-actions .ghost{background:rgba(255,255,255,.55)}
-.ai-help{position:relative;z-index:1;background:var(--bg)}
 @media (min-width:901px){
   .hero-type{transform:translate3d(0,calc(var(--p) * 1.2vh),0)}
   .rot{text-align:left;transform:translate3d(calc(var(--p) * 44vw),0,0)}
@@ -290,8 +289,6 @@ h2 .mark{color:var(--rust)}
 .blab p{margin:8px 0 24px;color:var(--ink2);max-width:36em}
 .deck{margin-top:14px;max-width:36em;font-family:var(--body);font-weight:500;font-size:clamp(16px,1.15vw,19px);line-height:1.45;letter-spacing:0;color:var(--ink2)}
 .blab .deck{margin:12px 0 8px}
-.ai-help .lead{margin-top:18px;max-width:40em;font-size:clamp(18px,1.35vw,22px);line-height:1.55;color:var(--ink)}
-.ai-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 .blab-shot{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
 .blab-shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s}
 .blab-shot:hover img{transform:scale(1.02)}

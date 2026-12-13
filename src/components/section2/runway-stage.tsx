@@ -4,6 +4,7 @@ import {
   FINAL_SAY,
   HOUR_PILLS,
   WORK_WEEKS,
+  emptyHours,
   hourUnit,
   weekHours,
   yearHours,
@@ -13,25 +14,14 @@ import {
 } from "./chapters";
 import { Odometer } from "./odometer";
 import { PhotoScenes } from "./photo-scenes";
-import { UiCards } from "./ui-cards";
 import { bindRunway, chapterAt, driftFor, progressForChapter, smoothstep } from "./runway";
 
-export function RunwayStage({
-  mock,
-  runwayRef,
-  hours,
-  onHour,
-  onInteract,
-}: {
-  mock: "cards" | "scenes";
-  runwayRef: (node: HTMLElement | null) => void;
-  hours: HourMap;
-  onHour: (id: ChapterId, value: HourPick) => void;
-  onInteract: () => void;
-}) {
+/** Live homepage Section 2. Photorealistic scenes, no preview chrome. */
+export function Section2() {
   const root = useRef<HTMLElement>(null);
   const [focus, setFocus] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [hours, setHours] = useState<HourMap>(emptyHours);
   const week = weekHours(hours);
   const year = yearHours(week);
   const chapter = CHAPTERS[focus];
@@ -68,8 +58,11 @@ export function RunwayStage({
     });
   }, [reduced]);
 
+  function onHour(id: ChapterId, value: HourPick) {
+    setHours((current) => ({ ...current, [id]: value }));
+  }
+
   function go(index: number) {
-    onInteract();
     if (reduced) {
       setFocus(index);
       return;
@@ -86,13 +79,10 @@ export function RunwayStage({
     <section
       className="s2-runway"
       id="section2"
-      data-mock={mock}
+      data-mock="scenes"
       data-chapter={chapter.id}
       aria-label="Still working after the crew is done for the day"
-      ref={(node) => {
-        root.current = node;
-        runwayRef(node);
-      }}
+      ref={root}
     >
       <div className="s2-pin">
         <div className="s2-mood" aria-hidden="true" />
@@ -117,7 +107,7 @@ export function RunwayStage({
 
         <div className="s2-stage">
           <div className="s2-visual">
-            {mock === "cards" ? <UiCards focus={focus} /> : <PhotoScenes focus={focus} />}
+            <PhotoScenes focus={focus} />
           </div>
 
           <div className="s2-story">
@@ -151,10 +141,7 @@ export function RunwayStage({
                         type="button"
                         aria-pressed={on}
                         className={on ? "is-on" : ""}
-                        onClick={() => {
-                          onInteract();
-                          onHour(chapter.id, pill.value);
-                        }}
+                        onClick={() => onHour(chapter.id, pill.value)}
                       >
                         {pill.label}
                       </button>
@@ -176,17 +163,13 @@ export function RunwayStage({
                   <strong>
                     <Odometer value={week} places={2} />
                   </strong>
-                  <span className="s2-unit">
-                    {hourUnit(week)} / week
-                  </span>
+                  <span className="s2-unit">{hourUnit(week)} / week</span>
                 </p>
                 <p>
                   <strong>
                     <Odometer value={year} places={3} />
                   </strong>
-                  <span className="s2-unit">
-                    {hourUnit(year)} / year
-                  </span>
+                  <span className="s2-unit">{hourUnit(year)} / year</span>
                 </p>
               </div>
               <p className="s2-readout-note">Your estimate · {WORK_WEEKS} work weeks</p>

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { GrowthRings } from "@/components/growth-rings";
 import { LiquidFx } from "@/components/LiquidFx";
+import { Section2 } from "@/components/section2/runway-stage";
 import "@/fix.css";
+import "@/section2.css";
 import "@/styles/liquid-glass.css";
 
 const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
@@ -888,25 +890,7 @@ export function FixPage() {
           </div>
         </section>
 
-        <section className="ai-help" id="ai-help">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">Small business</p>
-              <h2>Can AI help your business?</h2>
-              <p className="lead">
-                Yes, if someone on your team keeps answering the same question, rebuilding the same quote, or chasing the same follow-up, AI can take that task. I tested it on my own Edmonton company first, and it will not run the business for you or replace your judgment.
-              </p>
-              <div className="ai-links">
-                <a className="pill" href="/ai-for-small-business">
-                  AI for small business <span aria-hidden="true">→</span>
-                </a>
-                <a className="ghost" href="/ai-for-contractors">
-                  Run a trade? See AI for contractors
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <Section2 />
 
         <GrowthRings />
 
