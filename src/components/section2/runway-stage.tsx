@@ -1,0 +1,214 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  CHAPTERS,
+  FINAL_SAY,
+  HOUR_PILLS,
+  WORK_WEEKS,
+  hourUnit,
+  weekHours,
+  yearHours,
+  type ChapterId,
+  type HourMap,
+  type HourPick,
+} from "./chapters";
+import { Odometer } from "./odometer";
+import { PhotoScenes } from "./photo-scenes";
+import { UiCards } from "./ui-cards";
+import { bindRunway, chapterAt, driftFor, progressForChapter, smoothstep } from "./runway";
+
+export function RunwayStage({
+  mock,
+  runwayRef,
+  hours,
+  onHour,
+  onInteract,
+}: {
+  mock: "cards" | "scenes";
+  runwayRef: (node: HTMLElement | null) => void;
+  hours: HourMap;
+  onHour: (id: ChapterId, value: HourPick) => void;
+  onInteract: () => void;
+}) {
+  const root = useRef<HTMLElement>(null);
+  const [focus, setFocus] = useState(0);
+  const [reduced, setReduced] = useState(false);
+  const week = weekHours(hours);
+  const year = yearHours(week);
+  const chapter = CHAPTERS[focus];
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(media.matches);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (reduced) {
+      el.style.setProperty("--split", "1");
+      el.style.setProperty("--open", "1");
+      el.style.setProperty("--copy", "1");
+      el.style.setProperty("--drift", "0");
+      el.classList.add("is-open");
+      return;
+    }
+    return bindRunway(el, (progress) => {
+      const split = smoothstep(0.02, 0.2, progress);
+      const copy = smoothstep(0.14, 0.26, progress);
+      const next = chapterAt(progress);
+      el.style.setProperty("--split", split.toFixed(4));
+      el.style.setProperty("--open", split.toFixed(4));
+      el.style.setProperty("--copy", copy.toFixed(4));
+      el.style.setProperty("--drift", driftFor(progress).toFixed(4));
+      el.classList.toggle("is-open", copy > 0.92);
+      setFocus((current) => (current === next ? current : next));
+    });
+  }, [reduced]);
+
+  function go(index: number) {
+    onInteract();
+    if (reduced) {
+      setFocus(index);
+      return;
+    }
+    const el = root.current;
+    if (!el) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const max = Math.max(0, el.offsetHeight - window.innerHeight);
+    const top = el.getBoundingClientRect().top + window.scrollY + max * progressForChapter(index);
+    window.scrollTo({ top, behavior: media.matches ? "auto" : "smooth" });
+  }
+
+  return (
+    <section
+      className="s2-runway"
+      id="section2"
+      data-mock={mock}
+      data-chapter={chapter.id}
+      aria-label="Still working after the crew is done for the day"
+      ref={(node) => {
+        root.current = node;
+        runwayRef(node);
+      }}
+    >
+      <div className="s2-pin">
+        <div className="s2-mood" aria-hidden="true" />
+        <h2 className="vh">Still Working After. Crew Done for the Day. No Free Time.</h2>
+        <p className="s2-reduced-title" aria-hidden="true">
+          <span>Still Working After</span>
+          Crew Done for the Day
+          <span>No Free Time</span>
+        </p>
+        <div className="s2-bands" aria-hidden="true">
+          <div className="s2-band top">
+            <div className="s2-band-stack">
+              <p className="s2-eyebrow">Still Working After</p>
+              <p className="s2-lock s2-lock-top">Crew Done</p>
+              <p className="s2-lock s2-lock-top">for the Day</p>
+            </div>
+          </div>
+          <div className="s2-band bot">
+            <p className="s2-lock s2-lock-free">No Free Time</p>
+          </div>
+        </div>
+
+        <div className="s2-stage">
+          <div className="s2-visual">
+            {mock === "cards" ? <UiCards focus={focus} /> : <PhotoScenes focus={focus} />}
+          </div>
+
+          <div className="s2-story">
+            <div className="s2-index" role="tablist" aria-label="Four parts of the week">
+              {CHAPTERS.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === focus}
+                  onClick={() => go(index)}
+                >
+                  <i>{item.index}</i>
+                  <span>{item.short}</span>
+                </button>
+              ))}
+            </div>
+
+            <article className="s2-article" key={chapter.id}>
+              <p className="kick">{chapter.kicker}</p>
+              <h3>{chapter.title}</h3>
+              <p>{chapter.body}</p>
+              <fieldset className="s2-picks">
+                <legend>Hours this eats each week</legend>
+                <div className="s2-pills">
+                  {HOUR_PILLS.map((pill) => {
+                    const on = hours[chapter.id] === pill.value;
+                    return (
+                      <button
+                        key={pill.label}
+                        type="button"
+                        aria-pressed={on}
+                        className={on ? "is-on" : ""}
+                        onClick={() => {
+                          onInteract();
+                          onHour(chapter.id, pill.value);
+                        }}
+                      >
+                        {pill.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {hours[chapter.id] === 4 ? (
+                  <p className="s2-pick-note">4h+ counts as 4 in your estimate.</p>
+                ) : null}
+              </fieldset>
+            </article>
+          </div>
+
+          <div className="s2-hours">
+            <div className="s2-readout">
+              <p className="s2-readout-kicker">Your weekly hours back</p>
+              <div className="s2-readout-nums">
+                <p>
+                  <strong>
+                    <Odometer value={week} places={2} />
+                  </strong>
+                  <span className="s2-unit">
+                    {hourUnit(week)} / week
+                  </span>
+                </p>
+                <p>
+                  <strong>
+                    <Odometer value={year} places={3} />
+                  </strong>
+                  <span className="s2-unit">
+                    {hourUnit(year)} / year
+                  </span>
+                </p>
+              </div>
+              <p className="s2-readout-note">Your estimate · {WORK_WEEKS} work weeks</p>
+              <p className="vh" aria-live="polite">
+                {week} {week === 1 ? "hour" : "hours"} per week. {year}{" "}
+                {year === 1 ? "hour" : "hours"} per year. Your estimate, over 50 work weeks.
+              </p>
+            </div>
+            {week > 0 ? (
+              <div className="s2-cta">
+                <a className="pill" href="/ai-for-contractors#review">
+                  Book a review
+                </a>
+                <a className="s2-cta-quiet" href="/ai-for-small-business">
+                  See what comes off your plate first
+                </a>
+              </div>
+            ) : null}
+            <p className="s2-say">{FINAL_SAY}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
