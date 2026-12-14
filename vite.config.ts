@@ -6,6 +6,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { nitro } from "nitro/vite";
+import { sentryTanstackStart } from "@sentry/tanstackstart-react/vite";
 // @ts-expect-error JS plugin alongside the TS vite config
 import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
@@ -201,5 +202,16 @@ export default defineConfig(({ command, isPreview }) => ({
         ]
       : []),
     viteReact(),
+    // Last. Source-map upload runs only when SENTRY_AUTH_TOKEN is set; without
+    // it the plugin warns and the build continues. On Vercel the release is
+    // VERCEL_GIT_COMMIT_SHA, written into the HTML instead of the client chunks.
+    ...sentryTanstackStart({
+      org: "landscape-specialists-ltd",
+      project: "theryanpon-web",
+      authToken: process.env.SENTRY_AUTH_TOKEN,
+      bundleSizeOptimizations: {
+        excludeDebugStatements: true,
+      },
+    }),
   ],
 }));
