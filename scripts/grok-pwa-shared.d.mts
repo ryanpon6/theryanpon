@@ -57,6 +57,8 @@ export declare function resolveOgTitle(
   documentTitle?: string,
 ): string;
 export declare function siteHasCustomCard(site?: OgSite): boolean;
+/** Absolute https canonical URL from site.json url, or "" when unset/invalid. */
+export declare function siteCanonicalUrl(site?: { url?: string }): string;
 export declare function grokOgHeadTags(ctx?: {
   host?: string;
   appName?: string;

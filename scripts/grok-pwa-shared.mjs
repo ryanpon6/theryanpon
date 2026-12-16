@@ -339,6 +339,22 @@ function applyCustomCardFromFs(site, cwd) {
   return { ...site, card: "custom", image: disk };
 }
 
+/**
+ * Absolute https canonical URL from site.json `url`, or "" when unset/invalid.
+ * theryanpon.com: this pins og:url and the og:image host to the custom domain
+ * instead of the *.grok.me host. Keep it (scripts/check-share-card.mjs).
+ */
+export function siteCanonicalUrl(site = {}) {
+  const raw = String(site.url ?? "").trim();
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "https:" ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
 export function grokOgHeadTags({
   host = "",
   appName = DEFAULT_APP_NAME,
@@ -347,11 +363,16 @@ export function grokOgHeadTags({
   cwd = process.cwd(),
 } = {}) {
   const title = resolveOgTitle(site, appName, host, documentTitle);
-  const publicHost = resolvePublicHost(host);
+  // Custom domain: site.json `url` pins og:url and the og:image host.
+  const canonical = siteCanonicalUrl(site);
+  const publicHost = canonical ? new URL(canonical).host : resolvePublicHost(host);
   const tags = [
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
   ];
+  if (canonical) {
+    tags.push(`<meta property="og:url" content="${escapeHtml(canonical)}">`);
+  }
   const description = String(site.description ?? "").trim();
   if (description) {
     tags.push(`<meta property="og:description" content="${escapeHtml(description)}">`);
@@ -370,8 +391,11 @@ export function grokOgHeadTags({
     tags.push(`<meta property="og:image" content="${escapeHtml(image)}">`);
     tags.push(`<meta property="og:image:width" content="1200">`);
     tags.push(`<meta property="og:image:height" content="630">`);
+    tags.push(`<meta name="twitter:image" content="${escapeHtml(image)}">`);
+    // x:game banner tags only for real games; on a non-game page X shows a
+    // grey card instead of the summary_large_image.
     const banner = String(site.banner ?? "").trim();
-    if (banner) {
+    if (banner && String(site.type ?? "").toLowerCase() === "x:game") {
       const bannerUrl = `https://${publicHost}${banner.startsWith("/") ? banner : `/${banner}`}`;
       tags.push(`<meta property="x:game:image" content="${escapeHtml(bannerUrl)}">`);
       tags.push(`<meta property="x:game:image:width" content="1200">`);

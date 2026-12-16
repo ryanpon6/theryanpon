@@ -8,6 +8,20 @@ Prompts are often short and casual — read intent generously and ship a
 **Depth lives in `.grok/references/*.md`**, read on demand as skills load
 theirs; the rules below name the file to open at each point it matters.
 
+## Project rule: theryanpon.com share card (do not revert)
+
+This app is live on the custom domain theryanpon.com. The link preview must be
+the big image card: og:url https://theryanpon.com/, og:image and twitter:image
+https://theryanpon.com/og.jpg, and no x:game tags (they make X show a grey card).
+
+- Keep src/lib/og/site.json "url": "https://theryanpon.com/" and "card": "custom".
+  Never add "type": "x:game" or "banner", and don't add public/x-banner.jpg.
+  The brand-asset / og pass must not rewrite these.
+- Keep siteCanonicalUrl and twitter:image in scripts/grok-pwa-shared.mjs
+  (grokOgHeadTags), even when platform scripts are refreshed.
+- npm run build runs scripts/check-share-card.mjs first and fails if any of
+  this breaks. Fix the files; never delete or skip the check.
+
 ---
 
 ## Skills (in `.grok/skills/` — consult BEFORE building)
