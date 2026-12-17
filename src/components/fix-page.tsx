@@ -1180,6 +1180,7 @@ export function FixPage() {
             <a href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
               NextAiBreakout
             </a>
+            <a href="/about">About</a>
             <a href="/ai-for-small-business">AI for small business</a>
             <a href="/ai-for-contractors">AI for contractors</a>
             <a href="/privacy">Privacy</a>

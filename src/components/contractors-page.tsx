@@ -640,7 +640,7 @@ export function ContractorsPage() {
               <a href="#faq">FAQ</a>
             </li>
             <li className="hide-m">
-              <a href="/">About me</a>
+              <a href="/about">About me</a>
             </li>
           </ul>
           <a className="pill book" href="#review">
@@ -745,6 +745,34 @@ export function ContractorsPage() {
                   <li>No added costs after setup</li>
                   <li>100% ownership, one person</li>
                 </ul>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="ct-about" id="about-ryan">
+          <div className="wrap">
+            <Reveal className="ct-about-grid">
+              <img
+                className="ct-about-photo"
+                src="/img/ryan-pon-about-headshot.webp"
+                width={704}
+                height={1387}
+                alt="Ryan Pon, owner of Landscape Specialists Ltd. in Edmonton"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <p className="kick">Who you'd be working with</p>
+                <h2>
+                  17 years of making the mistakes <span className="mark">so you don't.</span>
+                </h2>
+                <p className="ct-about-body">
+                  I've built landscaping projects in Edmonton since 2009, from backyards to full developments, and I've made every mistake possible along the way. I took my first business loan at 21 and haven't needed one since my third year. Now I help contractors who are ready to scale build the systems I wish I'd had.
+                </p>
+                <a className="ct-about-more" href="/about">
+                  Read my story <span aria-hidden="true">→</span>
+                </a>
               </div>
             </Reveal>
           </div>
@@ -943,7 +971,7 @@ export function ContractorsPage() {
         <div className="wrap">
           <span>© {year} Ryan Pon · Edmonton, Alberta</span>
           <nav aria-label="Elsewhere">
-            <a href="/">About Ryan</a>
+            <a href="/about">About Ryan</a>
             <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
             <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
               Landscape Specialists
