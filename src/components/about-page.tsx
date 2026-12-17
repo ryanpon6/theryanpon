@@ -143,8 +143,13 @@ export function AboutPage() {
             <li className="hide-m">
               <a href="/ai-for-contractors#faq">FAQ</a>
             </li>
+            <li className="nav-about">
+              <a href="/about" aria-current="page">
+                About
+              </a>
+            </li>
           </ul>
-          <a className="pill" href="/ai-for-contractors#review">
+          <a className="pill book" href="/ai-for-contractors#review">
             Book a company review
           </a>
         </div>

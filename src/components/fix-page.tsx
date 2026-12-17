@@ -803,6 +803,9 @@ export function FixPage() {
             <li className="hide-m">
               <a href="#skills">Skills</a>
             </li>
+            <li className="nav-about">
+              <a href="/about">About</a>
+            </li>
           </ul>
           <div className="top-actions">
             <a className="top-trades" href="/ai-for-contractors">
