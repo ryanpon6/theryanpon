@@ -30,3 +30,34 @@ test("a banner on a non-game site does not emit x:game tags", () => {
   }).join("\n");
   assert.doesNotMatch(tags, /x:game/);
 });
+
+test("the guard still rejects a refreshed head that omits the custom domain", () => {
+  const problems = checkShareCard(root, {
+    snapshotOgIdentity: () => ({
+      site: { url: "https://theryanpon.com/", card: "custom", image: "/og.jpg" },
+    }),
+    grokOgHeadTags: () => [
+      '<meta name="twitter:card" content="summary_large_image">',
+      '<meta property="og:image" content="https://theryanpon.grok.me/og.jpg">',
+    ],
+  }).problems;
+  assert.ok(problems.some((problem) => problem.startsWith("og:url is ")));
+  assert.ok(problems.some((problem) => problem.startsWith("twitter:image is ")));
+  assert.ok(problems.some((problem) => problem.startsWith("og:image is ")));
+});
+
+test("x:game tags still fail the guard", () => {
+  const problems = checkShareCard(root, {
+    snapshotOgIdentity: () => ({
+      site: { url: "https://theryanpon.com/", card: "custom", image: "/og.jpg" },
+    }),
+    grokOgHeadTags: () => [
+      '<meta property="og:url" content="https://theryanpon.com/">',
+      '<meta property="og:image" content="https://theryanpon.com/og.jpg">',
+      '<meta name="twitter:image" content="https://theryanpon.com/og.jpg">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      '<meta property="x:game:image" content="https://theryanpon.com/x-banner.jpg">',
+    ],
+  }).problems;
+  assert.ok(problems.some((problem) => problem.includes("x:game")));
+});
