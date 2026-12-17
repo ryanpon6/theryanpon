@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, typ
 import { GrowthRings } from "@/components/growth-rings";
 import { LiquidFx } from "@/components/LiquidFx";
 import { Section2 } from "@/components/section2/runway-stage";
+import { StartSmallStrip } from "@/components/start-small-strip";
 import "@/fix.css";
 import "@/section2.css";
 import "@/styles/liquid-glass.css";
@@ -892,6 +893,8 @@ export function FixPage() {
 
         <Section2 />
 
+        <StartSmallStrip />
+
         <GrowthRings />
 
         <section id="broken">
@@ -1134,9 +1137,9 @@ export function FixPage() {
                 <p className="cta-sub">I'll look at what's leaking time or leads, and tell you straight if I can fix it.</p>
               </div>
               <div className="links">
-                <a className="pill lg-btn" href="/ai-for-contractors" data-state="idle">
+                <a className="pill lg-btn" href="/ai-for-contractors#review" data-state="idle">
                   <LiquidFx />
-                  <span className="lg-label">Review my company</span>
+                  <span className="lg-label">Book a company review</span>
                   <span className="lg-ico" aria-hidden="true">
                     <span className="lg-arr">→</span>
                   </span>

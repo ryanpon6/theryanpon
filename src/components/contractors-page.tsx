@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { BUSINESS_TYPES, REVIEW_TRADES, sendReviewRequest } from "@/lib/review-mail";
+import { INQUIRIES, INQ_MAX } from "@/data/inquiries";
+import { OfferLadder } from "@/components/offer-ladder";
 import { PaperworkScenes } from "@/components/paperwork-scene";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
 import "@/fix.css";
@@ -12,18 +14,6 @@ const MAIL_HREF = "mailto:hello@theryanpon.com?subject=Help%20for%20my%20trades%
 
 // Hero headline endings: paperwork for the buried, the rest for owners who need more work.
 const H_WORDS = ["paperwork", "follow-up", "marketing", "next job", "paperwork"];
-
-// New website-form inquiries to Landscape Specialists (Ryan's own company), unique people per year,
-// counted Dec 3, 2026. 2021–2025 on a Squarespace template; new self-built site launched March 2026.
-const INQUIRIES = [
-  { year: "2021", count: 21 },
-  { year: "2022", count: 29 },
-  { year: "2023", count: 23 },
-  { year: "2024", count: 17 },
-  { year: "2025", count: 39 },
-  { year: "2026", count: 139, note: "to Dec" },
-];
-const INQ_MAX = 139;
 
 const WORDS = ["estimates.", "timesheets.", "bookkeeping.", "scheduling.", "website.", "estimates."];
 
@@ -56,22 +46,6 @@ const BUILD = [
   "Custom CRM for leads, quotes, jobs and follow-ups",
   "Full website builds that win clients",
   "Branding that stays consistent",
-];
-
-const SERVICES = [
-  {
-    name: "Review",
-    body: "I can sit with you at the office, or we do it on FaceTime. You fill out a questionnaire, as a PDF or online. Then you get a plain-English list of what to fix first, what it should save, and what to leave alone.",
-  },
-  {
-    name: "Build",
-    body: "I build it and hand it over working, around how your crew already runs. On a website or a rebrand, you see more than one mockup before anything is final. Branding stays in the work either way, one piece or the full package: the name, the colours, and the look stay consistent. My goal is that once it's set up, it doesn't add new costs to your business.",
-    list: BUILD,
-  },
-  {
-    name: "Support",
-    body: "Optional, with no contract. If you want me on, I can keep improving your leads, scheduling, invoicing, estimating, follow-ups and referrals.",
-  },
 ];
 
 // Real Google figures go here when you have them, e.g. { value: "1,240", label: "Google search impressions, first month" }.
@@ -124,10 +98,11 @@ const HVAC = [
 
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
-  ["Can you build my website too?", "Yes. Full website builds are part of the Build step: designed for your trade, written to explain your work, and set up to show on Google."],
-  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of the Build step: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
-  ["What does it cost?", "It depends on the job. The review is a fixed price, so you know what you're getting before committing to anything bigger. My goal is that once you're set up, there are no added costs."],
-  ["Do I have to pay monthly?", "No. Monthly support is optional, and you can stop any time."],
+  ["Can you build my website too?", "Yes. A website is part of Core: designed for your trade, written to explain your work, and set up to show on Google."],
+  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
+  ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
+  ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit, and website upkeep and local SEO are optional add-ons if you want them."],
+  ["What do I own?", "You own your website, your domain and your data. Your CRM is yours for life: a lifetime licence, no monthly fee."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
   ["How long does setup take?", "Most single systems, like estimate templates or timesheets, are running within a few weeks."],
@@ -516,17 +491,17 @@ function ReviewForm() {
     }
   }
 
-  const label = sent ? "Sent" : pending ? "Sending" : "Send it over";
+  const label = sent ? "Sent" : pending ? "Sending" : "Book a company review";
 
   return (
     <section className="review-wrap" id="review">
       <div className="wrap">
         <form className="review" onSubmit={onSubmit} noValidate>
-          <p className="review-pill">Fixed-price review</p>
+          <p className="review-pill">Paid, fixed price: $795 + GST</p>
               <h2>
-                Want a quick look at your company? <span>I'll find the leaks.</span>
+                Book a company review. <span>$795 + GST.</span>
               </h2>
-              <p className="review-lead">Tell me what slows you down. I'll come back with where you're losing time or leads, and what I'd fix first.</p>
+              <p className="review-lead">I look at how your office runs and hand you a list of what to fix first. The review is a paid, fixed price: $795 + GST. Half ($397.50 + GST) is credited once if you build with me within 30 days.</p>
               <p className="review-mail">
                 Or email <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>
               </p>
@@ -656,7 +631,7 @@ export function ContractorsPage() {
           </a>
           <ul className="nav">
             <li className="hide-m">
-              <a href="#help">How I help</a>
+              <a href="#ladder">How I help</a>
             </li>
             <li className="hide-m">
               <a href="#proof">Proof</a>
@@ -668,8 +643,8 @@ export function ContractorsPage() {
               <a href="/">About me</a>
             </li>
           </ul>
-          <a className="pill" href="#contact">
-            Hire me
+          <a className="pill book" href="#review">
+            Book a company review
           </a>
         </div>
       </header>
@@ -748,35 +723,7 @@ export function ContractorsPage() {
           </div>
         </section>
 
-        <section id="help">
-          <div className="wrap ct-help">
-            <Reveal>
-              <p className="kick">How I help</p>
-              <h2>A contractor who figured out the tech.</h2>
-              <p className="ct-lede">
-                Not a tech company that discovered construction. I run the office side and win new clients, so your crew can stay on the tools. Edmonton-based, no long contracts.
-              </p>
-            </Reveal>
-            <Reveal className="ct-steps">
-              {SERVICES.map((s, i) => (
-                <article key={s.name} className="ct-step">
-                  <span className="ct-num">0{i + 1}</span>
-                  <div>
-                    <h3>{s.name}</h3>
-                    <p>{s.body}</p>
-                    {s.list ? (
-                      <ul className="ct-chips">
-                        {s.list.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </article>
-              ))}
-            </Reveal>
-          </div>
-        </section>
+        <OfferLadder />
 
         <section className="ct-solo">
           <div className="wrap">
@@ -797,7 +744,6 @@ export function ContractorsPage() {
                 <ul className="ct-promises">
                   <li>No added costs after setup</li>
                   <li>100% ownership, one person</li>
-                  <li>Monthly support is optional</li>
                 </ul>
               </div>
             </Reveal>
@@ -855,11 +801,11 @@ export function ContractorsPage() {
                     </div>
                     <div>
                       <b>about 5×</b>
-                      <span>the 2021–2025 average</span>
+                      <span>the 2021 to 2025 average</span>
                     </div>
                     <div>
                       <b>about 26</b>
-                      <span>a year on the old template, 2021–2025</span>
+                      <span>a year on the old template, 2021 to 2025</span>
                     </div>
                   </div>
                 </div>
