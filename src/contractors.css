@@ -80,6 +80,16 @@
 .ct-promises li:first-child{background:var(--rust);border-color:var(--rust);color:var(--ink)}
 @media (max-width:860px){.ct-solo-grid{grid-template-columns:1fr}}
 
+/* About teaser, between the solo promise and the proof */
+.ct-about{background:var(--bg)}
+.ct-about-grid{display:grid;grid-template-columns:188px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ct-about-photo{width:188px;height:188px;border-radius:28px;object-fit:cover;object-position:center 25%;background:var(--bg2);box-shadow:0 14px 30px rgba(15,68,92,.12)}
+.ct-about h2{font-size:clamp(32px,3.8vw,56px);max-width:14em}
+.ct-about-body{margin-top:18px;max-width:40em;color:var(--ink2);font-size:clamp(17px,1.2vw,19px);line-height:1.7}
+.ct-about-more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;color:var(--rust-dk);text-decoration:none}
+.ct-about-more:hover{color:var(--ink)}
+@media (max-width:860px){.ct-about-grid{grid-template-columns:1fr}}
+
 /* proof */
 .ct-proof{background:var(--bg2)}
 .ct-stats{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px}

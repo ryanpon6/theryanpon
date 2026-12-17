@@ -1,0 +1,183 @@
+/* /about — same light palette and type as the contractors page. */
+
+.ab-hero {
+  padding: clamp(112px, 13vw, 156px) 0 clamp(64px, 8vw, 104px);
+}
+.ab-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.ab-hero h1 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  max-width: 12em;
+}
+.ab-portrait {
+  margin: 0;
+}
+.ab-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 28px;
+  background: var(--bg2);
+  box-shadow: 0 24px 50px rgba(15, 68, 92, 0.16);
+}
+.ab-portrait figcaption {
+  margin-top: 12px;
+  max-width: 28em;
+  color: var(--ink3);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ab-next {
+  margin-top: 1.1em;
+  max-width: 36em;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.65;
+}
+.ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.ab-actions .pill,
+.ab-actions .ghost {
+  min-height: 48px;
+}
+
+.ab-band {
+  background: var(--bg2);
+}
+.ab h2 {
+  max-width: 16em;
+  text-wrap: balance;
+}
+.ab-prose {
+  margin-top: 22px;
+  max-width: 40em;
+  color: var(--ink2);
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.75;
+}
+.ab-prose p + p {
+  margin-top: 1.1em;
+}
+
+.ab-cards {
+  list-style: none;
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ab-cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg2);
+  border-radius: var(--r);
+  padding: 22px 22px 26px;
+}
+.ab-cards h3 {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.ab-cards p {
+  color: var(--ink2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ab-stand {
+  margin-top: 28px;
+  max-width: 40em;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: clamp(17px, 1.2vw, 19px);
+  line-height: 1.65;
+}
+
+.ab-where {
+  padding-bottom: clamp(36px, 5vw, 64px);
+}
+.ab-off {
+  padding-top: clamp(8px, 2vw, 24px);
+}
+.ab-off .quote {
+  margin-top: 0;
+  max-width: 18em;
+}
+
+.ab .cta h2 {
+  font-size: clamp(36px, 4.2vw, 64px);
+  max-width: 9em;
+}
+.ab .cta .box > div:first-child {
+  flex: 1 1 32rem;
+  max-width: 40rem;
+}
+
+.ab-cta-body {
+  margin-top: 18px;
+  max-width: 34em;
+  color: rgba(247, 244, 239, 0.88);
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+.ab-cta-sub {
+  margin-top: 14px;
+  max-width: 32em;
+  color: rgba(247, 244, 239, 0.72);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.ab .cta .ab-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(247, 244, 239, 0.55);
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ab .cta .ab-mail:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+.ab footer a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .ab-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .ab-hero {
+    padding-top: 104px;
+  }
+  .ab-hero h1 {
+    font-size: 38px;
+  }
+  .ab-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .ab-portrait {
+    max-width: 420px;
+  }
+}

@@ -615,7 +615,7 @@ export function SmallBusinessPage() {
         <div className="wrap">
           <span>© {year} Ryan Pon · Edmonton, Alberta</span>
           <nav aria-label="Elsewhere">
-            <a href="/">About Ryan</a>
+            <a href="/about">About Ryan</a>
             <a href="/ai-for-small-business">AI for small business</a>
             <a href="/ai-for-contractors">AI for contractors</a>
             <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">

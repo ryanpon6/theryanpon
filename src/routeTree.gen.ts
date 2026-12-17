@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiForContractorsRouteImport } from './routes/ai-for-contractors'
 import { Route as AiForSmallBusinessRouteImport } from './routes/ai-for-small-business'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -17,6 +18,11 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiForContractorsRoute = AiForContractorsRouteImport.update({
@@ -37,12 +43,14 @@ const PrivacyRoute = PrivacyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
@@ -50,18 +58,30 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ai-for-contractors' | '/ai-for-small-business' | '/privacy'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/ai-for-contractors'
+    | '/ai-for-small-business'
+    | '/privacy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ai-for-contractors' | '/ai-for-small-business' | '/privacy'
+  to:
+    | '/'
+    | '/about'
+    | '/ai-for-contractors'
+    | '/ai-for-small-business'
+    | '/privacy'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/ai-for-contractors'
     | '/ai-for-small-business'
     | '/privacy'
@@ -69,6 +89,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AiForContractorsRoute: typeof AiForContractorsRoute
   AiForSmallBusinessRoute: typeof AiForSmallBusinessRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -81,6 +102,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-for-contractors': {
@@ -109,6 +137,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AiForContractorsRoute: AiForContractorsRoute,
   AiForSmallBusinessRoute: AiForSmallBusinessRoute,
   PrivacyRoute: PrivacyRoute,
