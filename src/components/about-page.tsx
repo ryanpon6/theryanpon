@@ -1,10 +1,74 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { EDMONTON_ADDRESS, PERSON_JOB_TITLE, SAME_AS, SITE } from "@/data/seo";
 import "@/fix.css";
 import "@/contractors.css";
 import "@/about.css";
 
 const HEADSHOT = "/img/ryan-pon-about-headshot.webp";
 const ALT = "Ryan Pon, owner of Landscape Specialists Ltd. in Edmonton";
+
+const PAGE = `${SITE}about`;
+
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${PAGE}#webpage`,
+      url: PAGE,
+      name: "About Ryan Pon | Edmonton Contractor Since 2009",
+      description:
+        "Ryan Pon has run Landscape Specialists in Edmonton since 2009. Now he helps contractors ready to scale fix their systems, starting with a Company Review.",
+      dateModified: "2026-12-16",
+      inLanguage: "en-CA",
+      isPartOf: { "@id": `${SITE}#website` },
+      about: { "@id": `${SITE}#ryan` },
+      mainEntity: { "@id": `${SITE}#ryan` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${SITE}img/ryan-pon-about-headshot.webp`,
+        width: 704,
+        height: 1387,
+        caption: "Ryan Pon, owner of Landscape Specialists Ltd. in Edmonton",
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE}#ryan`,
+      name: "Ryan Pon",
+      url: SITE,
+      jobTitle: PERSON_JOB_TITLE,
+      email: "mailto:hello@theryanpon.com",
+      address: EDMONTON_ADDRESS,
+      birthPlace: { "@type": "Country", name: "South Africa" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Northern Alberta Institute of Technology (NAIT)",
+        url: "https://www.nait.ca/",
+      },
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "Diploma",
+        name: "Landscape Architectural Technology",
+        recognizedBy: { "@type": "CollegeOrUniversity", name: "Northern Alberta Institute of Technology (NAIT)" },
+      },
+      worksFor: {
+        "@type": "Organization",
+        "@id": "https://landscapespecialists.ca/#organization",
+        name: "Landscape Specialists Ltd.",
+        url: "https://landscapespecialists.ca/",
+      },
+      sameAs: SAME_AS,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        { "@type": "ListItem", position: 2, name: "About Ryan", item: PAGE },
+      ],
+    },
+  ],
+};
 
 const WORK = [
   {
@@ -63,6 +127,7 @@ export function AboutPage() {
 
   return (
     <div className="fix ct ab">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       <header className={`top${scrolled ? " scrolled" : ""}`}>
         <div className="wrap">
           <a className="logo" href="/">

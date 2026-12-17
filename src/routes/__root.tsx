@@ -11,12 +11,12 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: SENTRY_ENVIRONMENT_META, content: sentryEnvironment() },
       {
-        title: "Ryan Pon | AI Automation & Websites for Edmonton Small Businesses",
+        title: "Ryan Pon | Edmonton Contractor & Business Systems Builder",
       },
       {
         name: "description",
         content:
-          "Edmonton business owner since 2009. I help small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on my own company first.",
+          "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
       },
       { name: "author", content: "Ryan Pon" },
       { name: "geo.region", content: "CA-AB" },

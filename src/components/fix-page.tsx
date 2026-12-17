@@ -3,6 +3,7 @@ import { GrowthRings } from "@/components/growth-rings";
 import { LiquidFx } from "@/components/LiquidFx";
 import { Section2 } from "@/components/section2/runway-stage";
 import { StartSmallStrip } from "@/components/start-small-strip";
+import { AREA_SERVED, EDMONTON_ADDRESS, PERSON_JOB_TITLE, PRACTICE_DESCRIPTION, SAME_AS } from "@/data/seo";
 import "@/fix.css";
 import "@/section2.css";
 import "@/styles/liquid-glass.css";
@@ -59,7 +60,7 @@ const SKILLS: [string, string, number][] = [
   ["Marketing", "Getting found, and making the work clear", 0],
   ["Sales", "Leads, estimates and closing the job", 1],
   ["Carpentry", "Furniture and builds, done properly", 0],
-  ["CRM", "Four years on HighLevel, custom CRMs for solar reps across the USA", 0],
+  ["CRM", "Four years of CRM work, custom CRMs for solar reps across the USA", 0],
 ];
 
 const SITE = "https://theryanpon.com/";
@@ -73,7 +74,7 @@ const SCHEMA = {
       url: SITE,
       name: "Ryan Pon",
       description:
-        "Edmonton business owner since 2009. Ryan Pon helps small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on his own company first.",
+        "Ryan Pon, Edmonton contractor since 2009. Websites that get found on Google and custom CRMs for trade, landscaping and service contractors in Edmonton, Calgary and across Alberta.",
       inLanguage: "en-CA",
       publisher: { "@id": `${SITE}#ryan` },
     },
@@ -81,14 +82,14 @@ const SCHEMA = {
       "@type": "ProfilePage",
       "@id": `${SITE}#profile`,
       url: SITE,
-      name: "Ryan Pon | AI Automation & Websites for Edmonton Small Businesses",
+      name: "Ryan Pon | Edmonton Contractor & Business Systems Builder",
       description:
-        "Edmonton business owner since 2009. I help small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on my own company first.",
+        "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
       isPartOf: { "@id": `${SITE}#website` },
       about: { "@id": `${SITE}#ryan` },
       mainEntity: { "@id": `${SITE}#ryan` },
       primaryImageOfPage: { "@id": `${SITE}#portrait` },
-      dateModified: "2026-12-12T12:00:00-07:00",
+      dateModified: "2026-12-16T12:00:00-07:00",
       inLanguage: "en-CA",
     },
     {
@@ -98,7 +99,7 @@ const SCHEMA = {
       contentUrl: `${SITE}img/ryan-pon-edmonton-entrepreneur.webp`,
       width: 1200,
       height: 1200,
-      caption: "Ryan Pon, Edmonton web designer, AI builder and owner of Landscape Specialists Ltd.",
+      caption: "Ryan Pon, Edmonton contractor, website and CRM builder, and owner of Landscape Specialists Ltd.",
     },
     {
       "@type": "Person",
@@ -106,16 +107,11 @@ const SCHEMA = {
       name: "Ryan Pon",
       url: SITE,
       image: { "@id": `${SITE}#portrait` },
-      jobTitle: "Web designer and AI automation consultant",
+      jobTitle: PERSON_JOB_TITLE,
       description:
-        "Edmonton business owner since 2009. Helps small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on his own company first. Also designs websites, quoting systems and live builder portals.",
+        "Edmonton contractor since 2009 and owner of Landscape Specialists Ltd. Builds trade, landscaping and service contractors a website that gets found on Google and their own custom CRM, starting with a Company Review.",
       email: "mailto:hello@theryanpon.com",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Edmonton",
-        addressRegion: "AB",
-        addressCountry: "CA",
-      },
+      address: EDMONTON_ADDRESS,
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Northern Alberta Institute of Technology (NAIT)",
@@ -136,16 +132,7 @@ const SCHEMA = {
           founder: { "@id": `${SITE}#ryan` },
         },
       ],
-      sameAs: [
-        "https://www.linkedin.com/in/theryanpon",
-        "https://www.instagram.com/ryan_keaton_pon/",
-        "https://www.facebook.com/ryan.pon.1",
-        "https://x.com/ryanpon",
-        "https://landscapespecialists.ca/",
-        "https://blabara.com/",
-        "https://nextaibreakout.com/",
-        "https://github.com/ryanpon6",
-      ],
+      sameAs: SAME_AS,
       knowsAbout: [
         "AI automation",
         "Business process automation",
@@ -157,6 +144,10 @@ const SCHEMA = {
         "Marketing",
         "Sales",
         "Estimating and quoting",
+        "Contractor websites",
+        "Custom CRM for contractors",
+        "Crew scheduling",
+        "Local SEO",
         "Rough grading",
         "Landscaping",
         "Carpentry",
@@ -165,18 +156,20 @@ const SCHEMA = {
         "Voice-to-text apps",
       ],
       makesOffer: [
-        "AI automation for repetitive business tasks",
-        "Website design and development",
-        "Quoting and estimating systems",
-        "Client and builder portals",
-        "Marketing and SEO reviews",
-        "App development",
+        "Company Review for contractors",
+        "Contractor website building",
+        "Custom CRM for contractors",
+        "Crew scheduling",
+        "Estimating and invoicing",
+        "Payroll and timesheets",
+        "Local SEO and marketing",
+        "Custom apps",
       ].map((name) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
           name,
-          areaServed: ["Edmonton", "Alberta", "Canada"],
+          areaServed: AREA_SERVED,
           provider: { "@id": `${SITE}#ryan` },
         },
       })),
@@ -188,24 +181,11 @@ const SCHEMA = {
       url: SITE,
       email: "hello@theryanpon.com",
       image: `${SITE}img/ryan-pon-edmonton-entrepreneur.webp`,
-      description:
-        "Edmonton business owner since 2009. I help small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on my own company first.",
+      description: PRACTICE_DESCRIPTION,
       founder: { "@id": `${SITE}#ryan` },
       provider: { "@id": `${SITE}#ryan` },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Edmonton",
-        addressRegion: "AB",
-        addressCountry: "CA",
-      },
-      areaServed: [
-        { "@type": "City", name: "Edmonton" },
-        { "@type": "City", name: "St. Albert" },
-        { "@type": "City", name: "Sherwood Park" },
-        { "@type": "City", name: "Spruce Grove" },
-        { "@type": "City", name: "Leduc" },
-        { "@type": "AdministrativeArea", name: "Alberta" },
-      ],
+      address: EDMONTON_ADDRESS,
+      areaServed: AREA_SERVED,
     },
   ],
 };

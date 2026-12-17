@@ -72,7 +72,7 @@ const DATA: Record<
       photos: ["Before", "Tear-off", "Underlay"],
       crew: ["MJ", "AS", "TR"],
       note: "Wind 18 km/h, safe to work. Bin swap booked 2 pm.",
-      next: ["Shingles", "Wed–Thu"],
+      next: ["Shingles", "Wed-Thu"],
     },
     quote: {
       client: "Sam Okafor",
@@ -556,7 +556,7 @@ function Paperwork() {
                         </div>
                         <div className="pw-ruled">
                           <span>Client</span>
-                          <span className="hw">Dave — deck redo??</span>
+                          <span className="hw">Dave: deck redo??</span>
                           <span>Boards</span>
                           <span>
                             <s className="hw">4,200</s> <span className="hw red">3,850?</span>
