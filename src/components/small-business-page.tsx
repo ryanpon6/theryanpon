@@ -381,6 +381,9 @@ export function SmallBusinessPage() {
             <li className="hide-m">
               <a href="#faq">FAQ</a>
             </li>
+            <li className="nav-about">
+              <a href="/about">About</a>
+            </li>
           </ul>
           <a className="pill" href="#ask">
             Ask if it fits

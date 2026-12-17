@@ -181,3 +181,7 @@
     max-width: 420px;
   }
 }
+
+/* header button matches the contractor page, so the About link fits beside it on phones */
+.ab .top .pill.book{font-size:14px;padding:10px 16px;white-space:nowrap}
+@media (max-width:860px){.ab .top .pill.book{font-size:13px;padding:10px 12px}}
