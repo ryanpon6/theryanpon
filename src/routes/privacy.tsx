@@ -36,7 +36,7 @@ function PrivacyPage() {
         <div className="wrap pv-body">
           <p className="kick">Privacy</p>
           <h1>How this site treats a visit.</h1>
-          <p className="pv-updated">Updated December 16, 2026.</p>
+          <p className="pv-updated">Updated December 17, 2026.</p>
 
           <h2>Who's responsible</h2>
           <p>
@@ -48,10 +48,11 @@ function PrivacyPage() {
 
           <h2>What gets collected</h2>
           <p>There are no accounts or shopping carts. The only things you type into this site are those two forms.</p>
-          <p>A normal visit can leave two kinds of records:</p>
+          <p>A normal visit can leave three kinds of records:</p>
           <ul>
             <li>Server logs from the host: the page requested, the time, your IP address, and the browser you used.</li>
             <li>Visit counts from Google Analytics 4, which uses cookies.</li>
+            <li>Error and speed reports from Sentry, described below.</li>
           </ul>
           <p>If you email me, I keep that email so I can reply. Both forms are stored in a private Google Sheet and my email, not on this site's host.</p>
 
@@ -67,7 +68,7 @@ function PrivacyPage() {
             , or block cookies for theryanpon.com in your browser. There is no separate cookie banner on this site.
           </p>
 
-          <h2>Fonts, hosting, and one extra script</h2>
+          <h2>Fonts, hosting, and extra scripts</h2>
           <p>
             The typefaces are loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser requests those files from Google, and that request can include your IP address.
           </p>
@@ -77,10 +78,13 @@ function PrivacyPage() {
           <p>
             Pages also load a script from grok.com, at https://grok.com/grok-app-builder/extensions.js. It is there because this site is published with the Grok app builder. Your browser requests that file from grok.com.
           </p>
+          <p>
+            The site also uses Sentry to tell me when a page breaks. If an error happens, and for about 1 in 10 page loads, your browser or the site's server sends Sentry a report with the error, the page address (with anything after a "?" removed), your browser and device type, how long the page took to load, and a rough location (country and city) that Sentry works out from your connection. We've set Sentry not to store your IP address, the report doesn't include what you type into the forms, and Sentry deletes reports automatically after 30 days.
+          </p>
 
           <h2>Outside Canada</h2>
           <p>
-            I am in Canada. Google (Analytics and Fonts), Vercel, and grok.com are not. They process that visit information in the United States. Google also processes both forms (the Sheet and email) in the United States.
+            I am in Canada. Google (Analytics and Fonts), Vercel, Sentry, and grok.com are not. They process that visit information in the United States. Google also processes both forms (the Sheet and email) in the United States.
           </p>
 
           <h2>Ask to see it, or fix it</h2>

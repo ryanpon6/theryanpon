@@ -55,6 +55,15 @@ export function scrubSentryEvent(event) {
  * Errors and a 10% trace sample. No replay, no feedback, no profiling.
  * `sendDefaultPii` is the v10 name; SDK 11 uses `dataCollection` instead,
  * and both are set so identity stays off either way.
+ *
+ * `@sentry/tanstackstart-react` 11.27 (Node request-data integration and the
+ * browser HttpContext integration) sends incoming headers and, on the server,
+ * request bodies unless told not to. `httpHeaders: false` drops header names
+ * and values, including X-Forwarded-For. `httpBodies: []` keeps the server
+ * SDK from reading POST bodies, so the two forms are not included.
+ * `cookies: false` is already honored there. This package does not set a
+ * cookie, and the browser defaults do not enable the HttpClient integration
+ * (the only browser integration that would read `document.cookie`).
  */
 export function sentryInitOptions() {
   return {
@@ -66,6 +75,8 @@ export function sentryInitOptions() {
       userInfo: false,
       cookies: false,
       urlQueryParams: false,
+      httpHeaders: false,
+      httpBodies: [],
     },
     ignoreErrors: SENTRY_IGNORE_ERRORS,
     beforeSend: scrubSentryEvent,
