@@ -19,8 +19,11 @@ https://theryanpon.com/og.jpg, and no x:game tags (they make X show a grey card)
   The brand-asset / og pass must not rewrite these.
 - Keep siteCanonicalUrl and twitter:image in scripts/grok-pwa-shared.mjs
   (grokOgHeadTags), even when platform scripts are refreshed.
-- npm run build runs scripts/check-share-card.mjs first and fails if any of
-  this breaks. Fix the files; never delete or skip the check.
+- npm run build runs scripts/heal-share-card.mjs, then scripts/check-share-card.mjs,
+  before Vite. The heal puts siteCanonicalUrl, og:url, and twitter:image back
+  when a platform refresh removed them (and limits x:game tags to real games).
+  The check then fails the build if the emitted tags are still wrong.
+  Never delete or skip either script.
 
 ---
 
