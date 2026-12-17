@@ -4,7 +4,7 @@ import { SmallBusinessPage } from "@/components/small-business-page";
 const URL = "https://theryanpon.com/ai-for-small-business";
 const TITLE = "AI for Small Business in Edmonton | Ryan Pon";
 const DESCRIPTION =
-  "Can AI actually help your business? A plain-English answer from an Edmonton owner who tested it on his own company. Ask a quick question or book a Fixed-price review.";
+  "Can AI help your business? A plain-English answer from an Edmonton owner who tested it on his own company. Ask a quick question or book a Company Review.";
 
 export const Route = createFileRoute("/ai-for-small-business")({
   head: () => ({

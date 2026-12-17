@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { BUSINESS_TYPES, sendFitQuestion } from "@/lib/review-mail";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
+import { AREA_SERVED, EDMONTON_ADDRESS, PERSON_JOB_TITLE, PRACTICE_DESCRIPTION, SAME_AS } from "@/data/seo";
 import "@/fix.css";
 import "@/contractors.css";
 import "@/small-business.css";
@@ -10,18 +11,6 @@ const SITE = "https://theryanpon.com/";
 const PAGE = `${SITE}ai-for-small-business`;
 const UPDATED = "December 11, 2026";
 
-const AREAS = ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Leduc", "Alberta"] as const;
-
-const SAME_AS = [
-  "https://www.linkedin.com/in/theryanpon",
-  "https://www.instagram.com/ryan_keaton_pon/",
-  "https://www.facebook.com/ryan.pon.1",
-  "https://x.com/ryanpon",
-  "https://landscapespecialists.ca/",
-  "https://blabara.com/",
-  "https://nextaibreakout.com/",
-  "https://github.com/ryanpon6",
-];
 
 const TASKS = [
   {
@@ -118,11 +107,11 @@ const FAQ = [
   ],
   [
     "What does it cost?",
-    "What you pay depends on the size of the task or project. The Fixed-price review gives you a clear price + GST up front, before anything bigger. Every price is quoted + GST. Once you are set up, my goal is that you are not paying me a new monthly bill.",
+    "The Company Review is a fixed $795 + GST. After it, anything bigger gets a clear price + GST up front, before you commit. Build with me within 30 days and half the review ($397.50 + GST) comes off. There is no monthly fee from me.",
   ],
   [
     "How long does it take?",
-    "One repeating task is usually running within a few weeks. A whole company is not a weekend job. I tell you the timing before you commit to a Fixed-price review or to any setup.",
+    "One repeating task is usually running within a few weeks. A whole company is not a weekend job. I tell you the timing before you commit to a Company Review or to any setup.",
   ],
   [
     "Will it replace my staff?",
@@ -138,7 +127,7 @@ const FAQ = [
   ],
   [
     "Do you only work in Edmonton?",
-    "One-on-one, in person, in Edmonton and the surrounding area: St. Albert, Sherwood Park, Spruce Grove, and Leduc. Anywhere else, we can meet over FaceTime if needed.",
+    "One-on-one, in person, in Edmonton and the surrounding area: St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. I also work with Calgary businesses. Anywhere else, we can meet over FaceTime if needed.",
   ],
 ] as const;
 
@@ -149,19 +138,11 @@ const PRACTICE = {
   url: SITE,
   email: "hello@theryanpon.com",
   image: `${SITE}img/ryan-pon-edmonton-entrepreneur.webp`,
-  description:
-    "Edmonton business owner since 2009. I help small businesses hand off quotes, follow-ups, booking and paperwork to AI, tested on my own company first.",
+  description: PRACTICE_DESCRIPTION,
   founder: { "@id": `${SITE}#ryan` },
   provider: { "@id": `${SITE}#ryan` },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Edmonton",
-    addressRegion: "AB",
-    addressCountry: "CA",
-  },
-  areaServed: AREAS.map((name) =>
-    name === "Alberta" ? { "@type": "AdministrativeArea", name } : { "@type": "City", name },
-  ),
+  address: EDMONTON_ADDRESS,
+  areaServed: AREA_SERVED,
 };
 
 const SCHEMA = {
@@ -173,8 +154,8 @@ const SCHEMA = {
       url: PAGE,
       name: "AI for Small Business in Edmonton | Ryan Pon",
       description:
-        "Can AI actually help your business? A plain-English answer from an Edmonton owner who tested it on his own company. Ask a quick question or book a Fixed-price review.",
-      dateModified: "2026-12-11",
+        "Can AI help your business? A plain-English answer from an Edmonton owner who tested it on his own company. Ask a quick question or book a Company Review.",
+      dateModified: "2026-12-16",
       inLanguage: "en-CA",
       isPartOf: { "@id": `${SITE}#website` },
       about: { "@id": `${SITE}#practice` },
@@ -187,13 +168,8 @@ const SCHEMA = {
       name: "Ryan Pon",
       url: SITE,
       email: "mailto:hello@theryanpon.com",
-      jobTitle: "Web designer and AI automation consultant",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Edmonton",
-        addressRegion: "AB",
-        addressCountry: "CA",
-      },
+      jobTitle: PERSON_JOB_TITLE,
+      address: EDMONTON_ADDRESS,
       sameAs: SAME_AS,
     },
     {
@@ -554,11 +530,11 @@ export function SmallBusinessPage() {
                   I have run an Edmonton business since 2009. I tested this on my own company before I offered it. Summers I build. Winters I rethink. Winter is when I take on setup work, so you can line it up with your own slow season.
                 </p>
                 <p>
-                  I’m Ryan Pon. I help owners who are still in the day-to-day. The first step is the question on this page. If you already want a look at the whole company, book a Fixed-price review. Email{" "}
+                  I’m Ryan Pon. I help owners who are still in the day-to-day. The first step is the question on this page. If you already want a look at the whole company, book a Company Review. Email{" "}
                   <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>.
                 </p>
                 <p>
-                  I work in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, and Alberta. One-on-one in person in Edmonton and the surrounding area, and over FaceTime anywhere else if needed.
+                  I work in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, Nisku and Calgary. One-on-one in person in Edmonton and the surrounding area, and over FaceTime anywhere else if needed.
                 </p>
                 <p>
                   The same name and the same city are on landscapespecialists.ca, blabara.com, LinkedIn, and X @ryanpon.
@@ -579,12 +555,12 @@ export function SmallBusinessPage() {
             <FitForm />
             <aside className="sb-step2">
               <p className="kick">Step 2</p>
-              <h2>Ready to dig in? Book a Fixed-price review</h2>
+              <h2>Ready to dig in? Book a Company Review</h2>
               <p>
-                The Fixed-price review includes a short questionnaire, a one-on-one meeting in person in Edmonton and the surrounding area (or over FaceTime if you are farther away), and a plain-English list of what to fix first, what it should save, and what to leave alone. All prices are + GST.
+                The Company Review ($795 + GST, fixed price) includes a short questionnaire, a one-on-one meeting in person in Edmonton and the surrounding area (or over FaceTime if you are farther away), and a plain-English list of what to fix first, what it should save, and what to leave alone. All prices are + GST.
               </p>
               <a className="pill" href="/ai-for-contractors#review">
-                Book a Fixed-price review <span aria-hidden="true">→</span>
+                Book a company review <span aria-hidden="true">→</span>
               </a>
               <a className="mail" href="mailto:hello@theryanpon.com">
                 hello@theryanpon.com

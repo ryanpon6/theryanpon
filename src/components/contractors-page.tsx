@@ -2,13 +2,13 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type Reac
 import { BUSINESS_TYPES, REVIEW_TRADES, sendReviewRequest } from "@/lib/review-mail";
 import { INQUIRIES, INQ_MAX } from "@/data/inquiries";
 import { OfferLadder } from "@/components/offer-ladder";
+import { AREA_SERVED, SITE } from "@/data/seo";
 import { PaperworkScenes } from "@/components/paperwork-scene";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
 import "@/fix.css";
 import "@/contractors.css";
 import "@/styles/liquid-glass.css";
 
-const SITE = "https://theryanpon.com/";
 const URL = `${SITE}ai-for-contractors`;
 const MAIL_HREF = "mailto:hello@theryanpon.com?subject=Help%20for%20my%20trades%20business";
 
@@ -36,17 +36,6 @@ const SCATTER = [
   [35, 58, -4],
   [67, 50, 5],
 ] as const;
-
-const BUILD = [
-  "Estimate and quote templates",
-  "Employee timesheets",
-  "Accounting automation",
-  "Crew scheduling",
-  "Client and builder portals",
-  "Custom CRM for leads, quotes, jobs and follow-ups",
-  "Full website builds that win clients",
-  "Branding that stays consistent",
-];
 
 // Real Google figures go here when you have them, e.g. { value: "1,240", label: "Google search impressions, first month" }.
 // The strip stays hidden while this list is empty.
@@ -102,11 +91,11 @@ const FAQ = [
   ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
   ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
   ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit, and website upkeep and local SEO are optional add-ons if you want them."],
-  ["What do I own?", "You own your website, your domain and your data. Your CRM is yours for life: a lifetime licence, no monthly fee."],
+  ["What do I own?", "You own your website, your domain and your data. You can use your CRM for life: a lifetime licence, no monthly fee."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
   ["How long does setup take?", "Most single systems, like estimate templates or timesheets, are running within a few weeks."],
-  ["Do you work outside Edmonton?", "Yes, remotely across Alberta and Canada. Edmonton-area clients get on-site visits."],
+  ["Do you work outside Edmonton?", "Yes. I meet in person across Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. I also work with contractors in Calgary, and the rest of Alberta and Canada, remotely."],
   ["What's a CRM, and do I need one?", "It's one app for your customers, schedule, quotes, invoices and crew pay. If you have recurring customers and anyone working besides you, you already run one; it's just spread across texts, spreadsheets and paper."],
   ["Will my crews actually use it?", "It's built for phones first, with big buttons, and it keeps working on weak signal: check-ins and photos save on the phone and send when signal comes back."],
   ["Can it handle subcontractors, not just employees?", "Yes, that's how I built it. Subs get their own app with their route and their pay. They never see your customer's phone number, email or your prices, and it tracks their WCB clearance and insurance dates."],
@@ -145,7 +134,17 @@ const LAWN_SCREENS = [
   },
 ] as const;
 
-const AREAS = ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Leduc"];
+// Ladder rungs as named on the page. Only the Company Review carries a price, anywhere.
+const LADDER_SERVICES = [
+  "Crew Scheduling",
+  "Estimating & Invoicing",
+  "Core: Website Building + Full Custom CRM",
+  "Payroll & Timesheets",
+  "Website Upkeep",
+  "Local SEO / Marketing",
+  "Custom Apps",
+  "On-site support visit",
+];
 
 const SCHEMA = {
   "@context": "https://schema.org",
@@ -153,17 +152,35 @@ const SCHEMA = {
     {
       "@type": "Service",
       "@id": `${URL}#service`,
-      name: "AI and automation for contractors and trades",
-      serviceType: "AI automation and website builds for trades businesses",
+      name: "Contractor websites and custom CRM",
+      serviceType: "Website building and custom CRM for trade, landscaping and service contractors",
+      description:
+        "A website that gets found on Google and a custom CRM for leads, quotes, jobs, scheduling, invoicing, a crew app and a client portal. Lifetime licence for the CRM, no monthly fee. Starts with a fixed-price Company Review; everything else is quoted after the review.",
       url: URL,
       provider: { "@id": `${SITE}#ryan` },
-      areaServed: [...AREAS.map((name) => ({ "@type": "City", name })), { "@type": "AdministrativeArea", name: "Alberta" }],
+      areaServed: AREA_SERVED,
       audience: { "@type": "BusinessAudience", audienceType: "Contractors, trades, home builders, and lawn maintenance and landscaping companies" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Services for trades",
+        name: "Start small: services for trades",
         itemListElement: [
-          ...["AI business review", ...BUILD, ...HVAC.map((item) => item.title), "Ongoing support retainer"].map((name) => ({
+          {
+            "@type": "Offer",
+            name: "Company Review",
+            description:
+              "About 5 hours with Ryan, a questionnaire, and a plain-English list of what to fix first. Half ($397.50 + GST) is credited once if you build with Ryan within 30 days.",
+            price: "795",
+            priceCurrency: "CAD",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              price: "795",
+              priceCurrency: "CAD",
+              valueAddedTaxIncluded: false,
+            },
+            url: `${URL}#review`,
+            itemOffered: { "@type": "Service", name: "Company Review", provider: { "@id": `${SITE}#ryan` } },
+          },
+          ...[...LADDER_SERVICES, ...HVAC.map((item) => item.title)].map((name) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name },
           })),
@@ -898,7 +915,7 @@ export function ContractorsPage() {
             <Reveal>
               <p className="kick">Who this is for</p>
               <p className="ct-who-text">
-                Landscapers, excavation and grading, concrete, framers, roofers, electricians, plumbers, <a href="#hvac">HVAC</a>, home builders and small developers in {AREAS.slice(0, -1).join(", ")} and {AREAS[AREAS.length - 1]}. Usually 2 to 50 people, with the owner still involved in the day-to-day.
+                Landscapers, excavation and grading, concrete, framers, roofers, electricians, plumbers, <a href="#hvac">HVAC</a>, home builders and small developers in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, Nisku and Calgary. Any size, from one crew up, with the owner still involved in the day-to-day.
               </p>
             </Reveal>
           </div>
