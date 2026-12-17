@@ -98,8 +98,8 @@ const HVAC = [
 
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
-  ["Can you build my website too?", "Yes. Full website builds are part of the Build step: designed for your trade, written to explain your work, and set up to show on Google."],
-  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of the Build step: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
+  ["Can you build my website too?", "Yes. A website is part of Core: designed for your trade, written to explain your work, and set up to show on Google."],
+  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
   ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
   ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit, and website upkeep and local SEO are optional add-ons if you want them."],
   ["What do I own?", "You own your website, your domain and your data. Your CRM is yours for life: a lifetime licence, no monthly fee."],
