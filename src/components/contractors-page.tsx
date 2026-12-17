@@ -91,7 +91,7 @@ const FAQ = [
   ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
   ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
   ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit, and website upkeep and local SEO are optional add-ons if you want them."],
-  ["What do I own?", "You own your website, your domain and your data. Your CRM is yours for life: a lifetime licence, no monthly fee."],
+  ["What do I own?", "You own your website, your domain and your data. You can use your CRM for life: a lifetime licence, no monthly fee."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
   ["How long does setup take?", "Most single systems, like estimate templates or timesheets, are running within a few weeks."],
@@ -915,7 +915,7 @@ export function ContractorsPage() {
             <Reveal>
               <p className="kick">Who this is for</p>
               <p className="ct-who-text">
-                Landscapers, excavation and grading, concrete, framers, roofers, electricians, plumbers, <a href="#hvac">HVAC</a>, home builders and small developers in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, Nisku and Calgary. Usually 2 to 50 people, with the owner still involved in the day-to-day.
+                Landscapers, excavation and grading, concrete, framers, roofers, electricians, plumbers, <a href="#hvac">HVAC</a>, home builders and small developers in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, Nisku and Calgary. Any size, from one crew up, with the owner still involved in the day-to-day.
               </p>
             </Reveal>
           </div>

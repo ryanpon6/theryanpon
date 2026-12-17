@@ -10,7 +10,7 @@ export type HourPick = (typeof HOUR_PILLS)[number]["value"];
 
 export const WORK_WEEKS = 50;
 
-export const FINAL_SAY = "You keep final say — nothing goes out without your OK.";
+export const FINAL_SAY = "You keep final say. Nothing goes out without your OK.";
 
 export const CHAPTERS = [
   {
