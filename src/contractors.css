@@ -68,17 +68,6 @@
 .ct .fp-marquee span:nth-child(even){color:var(--cream)}
 .ct .fp-marquee em{font-style:normal;color:var(--rust);margin-left:18px}
 
-/* how I help */
-.ct-help{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px)}
-.ct-step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:28px 0;border-top:2px solid var(--ink)}
-.ct-step:last-child{border-bottom:2px solid var(--ink)}
-.ct-step p{margin-top:8px;color:var(--ink2)}
-.ct-num{font-family:var(--head);font-weight:800;font-size:28px;color:var(--rust-dk)}
-.ct-chips{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.ct-chips li{padding:8px 14px;border-radius:999px;background:var(--bg2);font-size:15px;font-weight:600;color:var(--ink)}
-.ct-chips li:last-child{background:var(--rust)}
-@media (max-width:860px){.ct-help{grid-template-columns:1fr}}
-
 .ct-solo{background:var(--dark);color:var(--cream)}
 .ct-solo .kick{color:#F0A57D}
 .ct-solo .mark{color:var(--rust)}
