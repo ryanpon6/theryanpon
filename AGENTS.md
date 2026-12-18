@@ -24,6 +24,28 @@ https://theryanpon.com/og.jpg, and no x:game tags (they make X show a grey card)
   when a platform refresh removed them (and limits x:game tags to real games).
   The check then fails the build if the emitted tags are still wrong.
   Never delete or skip either script.
+- The same tags are in `src/routes/__root.tsx` so Cloudflare Workers SSR still
+  emits them. `src/server.ts` also runs the shared head injector
+  (`scripts/grok-pwa-shared.mjs`) on HTML responses. Do not delete either.
+
+## Deploy: Cloudflare Workers
+
+Production target is **Workers with Static Assets**, not Vercel and not
+Cloudflare Pages. `npm run build` does not run `db:migrate`.
+
+Workers Builds (production branch `main`), set in the Cloudflare dashboard:
+
+- Build command: `npm ci && npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Worker name is `theryanpon` (`wrangler.jsonc`). Do not attach the live domain
+or change DNS from this repo. After the Worker exists, set the runtime secret
+`REVIEW_FORM_WEB_APP_URL` (Google Apps Script web app). `SENTRY_AUTH_TOKEN` is
+optional and is a **build** secret for source-map upload only.
+
+Squarespace 301s live in `public/_redirects` (57 rules) and in
+`src/lib/legacy-redirects.ts`. `www.theryanpon.com` 301s to
+`https://theryanpon.com` in the Worker, keeping the path and query.
 
 ---
 
@@ -209,8 +231,12 @@ don't scaffold from stale priors — and keep each contract:
 
 **Hard rules for the shell:**
 
-1. **Never put `og:*` / `twitter:card` in `__root.tsx`** — the PWA injector
-   overwrites them on every HTML response.
+1. **Keep the theryanpon.com share-card tags in `__root.tsx`** — og:url
+   `https://theryanpon.com/`, og:image and twitter:image
+   `https://theryanpon.com/og.jpg`, `twitter:card` `summary_large_image`, no
+   `x:game`. Vite dev rewrites them from `scripts/grok-pwa-shared.mjs`. The
+   Worker repeats that inject in `src/server.ts`. Do not point them at a
+   `*.grok.me` host.
 2. **Keep the branding injector** — `grokPwaPlugin()` and
    `server/middleware/grok-pwa.ts` inject
    `https://grok.com/grok-app-builder/extensions.js`, the "Created with Grok /

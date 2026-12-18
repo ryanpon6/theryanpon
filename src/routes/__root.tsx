@@ -26,8 +26,27 @@ export const Route = createRootRoute({
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { name: "theme-color", content: "#0F445C" },
-      // og:* and twitter:card/title/image/description are injected by the platform
-      // (scripts/grok-pwa-shared.mjs, fed by src/lib/og/site.json). These two are not.
+      // Share card. Cloudflare Workers SSR emits these here. Vite dev still
+      // rewrites them from scripts/grok-pwa-shared.mjs + src/lib/og/site.json.
+      // Keep them identical to that file: custom domain, og.jpg, no x:game.
+      { property: "og:title", content: "Ryan Pon | Edmonton Contractor & Business Systems Builder" },
+      {
+        property: "og:description",
+        content:
+          "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
+      },
+      { property: "og:url", content: "https://theryanpon.com/" },
+      { property: "og:image", content: "https://theryanpon.com/og.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Ryan Pon | Edmonton Contractor & Business Systems Builder" },
+      {
+        name: "twitter:description",
+        content:
+          "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
+      },
+      { name: "twitter:image", content: "https://theryanpon.com/og.jpg" },
       { name: "twitter:site", content: "@ryanpon" },
       { name: "twitter:creator", content: "@ryanpon" },
     ],

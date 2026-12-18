@@ -1,12 +1,13 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { nitro } from "nitro/vite";
 import { sentryTanstackStart } from "@sentry/tanstackstart-react/vite";
+import { resolveSentryEnvironment, sentryReleaseName } from "./src/lib/sentry-public.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
 import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
@@ -143,75 +144,56 @@ function authPopupPlugin(): Plugin {
   };
 }
 
-/**
- * Old Squarespace URLs -> new anchors. vercel.json is the single source; the
- * same list is fed to Nitro routeRules so the redirects land in the Build
- * Output (.vercel/output/config.json) even when the deploy uses prebuilt output.
- */
-function vercelJsonRedirectRules(): Record<string, { redirect: { to: string; status: number } }> {
-  try {
-    const config = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8")) as {
-      redirects?: { source: string; destination: string; statusCode?: number; permanent?: boolean }[];
-    };
-    return Object.fromEntries(
-      (config.redirects ?? []).map((r) => [
-        r.source,
-        { redirect: { to: r.destination, status: r.statusCode ?? (r.permanent ? 308 : 307) } },
-      ]),
-    );
-  } catch {
-    return {};
-  }
-}
-
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
-export default defineConfig(({ command, isPreview }) => ({
-  server: {
-    host: "0.0.0.0",
-    port: 8080,
-    strictPort: true,
-  },
-  preview: {
-    host: "127.0.0.1",
-    port: 8081,
-    strictPort: true,
-  },
-  resolve: { tsconfigPaths: true },
-  plugins: [
-    pgliteBootstrapPlugin(),
-    // Before tanstackStart so /auth/popup never falls through to the SPA.
-    authPopupPlugin(),
-    // Dev-only /__app-env, read by scripts/check-auth-invariant.mjs.
-    appEnvPlugin(),
-    // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
-    grokPwaPlugin(),
-    tailwindcss(),
-    tanstackStart(),
-    ...(command === "build" || isPreview
-      ? [
-          nitro({
-            preset: "vercel",
-            // Auto-registers server/middleware/* (the PWA install page +
-            // manifest + head-tag middleware). Nitro v3 defaults serverDir to
-            // false, so removing this silently unwires /?install=1 on deploys.
-            serverDir: "./server",
-            routeRules: vercelJsonRedirectRules(),
-          }),
-        ]
-      : []),
-    viteReact(),
-    // Last. Source-map upload runs only when SENTRY_AUTH_TOKEN is set; without
-    // it the plugin warns and the build continues. On Vercel the release is
-    // VERCEL_GIT_COMMIT_SHA, written into the HTML instead of the client chunks.
-    ...sentryTanstackStart({
-      org: "landscape-specialists-ltd",
-      project: "theryanpon-web",
-      authToken: process.env.SENTRY_AUTH_TOKEN,
-      bundleSizeOptimizations: {
-        excludeDebugStatements: true,
-      },
-    }),
-  ],
-}));
+export default defineConfig(({ command }) => {
+  const release = sentryReleaseName(process.env);
+  const sentryEnvironment = resolveSentryEnvironment({
+    ...process.env,
+    NODE_ENV: process.env.NODE_ENV || (command === "build" ? "production" : "development"),
+  });
+  return {
+    server: {
+      host: "0.0.0.0",
+      port: 8080,
+      strictPort: true,
+    },
+    preview: {
+      host: "127.0.0.1",
+      port: 8081,
+      strictPort: true,
+    },
+    // Baked into the client and the Worker so runtime does not need CI env.
+    define: {
+      "process.env.SENTRY_ENVIRONMENT": JSON.stringify(sentryEnvironment),
+    },
+    resolve: { tsconfigPaths: true },
+    plugins: [
+      // First. Builds the SSR environment as a Worker with static assets.
+      cloudflare({ viteEnvironment: { name: "ssr" } }),
+      pgliteBootstrapPlugin(),
+      // Before tanstackStart so /auth/popup never falls through to the SPA.
+      authPopupPlugin(),
+      // Dev-only /__app-env, read by scripts/check-auth-invariant.mjs.
+      appEnvPlugin(),
+      // PWA head + ?install=1 tutorial page in Vite dev/preview.
+      grokPwaPlugin(),
+      tailwindcss(),
+      tanstackStart(),
+      viteReact(),
+      // Last. Source-map upload runs only when SENTRY_AUTH_TOKEN is set; without
+      // it the plugin warns and the build continues. Release name prefers an
+      // explicit SHA from Vercel, Pages, or Workers Builds.
+      ...sentryTanstackStart({
+        org: "landscape-specialists-ltd",
+        project: "theryanpon-web",
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        ...(release ? { release: { name: release } } : {}),
+        bundleSizeOptimizations: {
+          excludeDebugStatements: true,
+        },
+      }),
+    ],
+  };
+});

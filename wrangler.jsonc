@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "theryanpon",
+  // The package server-entry is TanStack's default fetch. This file wraps it
+  // so www redirects, Squarespace 301s, and the share-card injector run.
+  "main": "./src/server.ts",
+  // Workers with Static Assets. The Cloudflare Vite plugin fills `directory`
+  // in the build output; do not point it at `public/` here.
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    // The Worker has to see www requests for static files too. It redirects
+    // that host, then fetches everything else from this binding.
+    "run_worker_first": true
+  }
+}

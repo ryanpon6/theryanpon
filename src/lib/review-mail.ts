@@ -63,10 +63,14 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-async function deliver(fields: Record<string, string>): Promise<ReviewResult> {
-  const { env } = await import("./env.server");
+async function reviewFormUrl(): Promise<string | undefined> {
+  const { workerEnv } = await import("./env.server");
   const { reviewFormWebAppUrl } = await import("./review-web-app.server");
-  const url = env("REVIEW_FORM_WEB_APP_URL") || reviewFormWebAppUrl;
+  return (await workerEnv("REVIEW_FORM_WEB_APP_URL")) || reviewFormWebAppUrl || undefined;
+}
+
+async function deliver(fields: Record<string, string>): Promise<ReviewResult> {
+  const url = await reviewFormUrl();
   if (!url) {
     console.error("REVIEW_FORM_WEB_APP_URL is not set");
     return { ok: false, error: "send_failed" };
