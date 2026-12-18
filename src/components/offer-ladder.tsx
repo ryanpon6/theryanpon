@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { INQUIRIES, INQ_MAX } from "@/data/inquiries";
+import { useEffect, useRef, type ReactNode } from "react";
 import "@/offer-ladder.css";
 
 const STEPS = [
@@ -57,32 +56,8 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
-function useCountUp(active: boolean) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (!active) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setValue(INQ_MAX);
-      return;
-    }
-    let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / 1400);
-      setValue(Math.round(INQ_MAX * (1 - (1 - progress) ** 3)));
-      if (progress < 1) frame = window.requestAnimationFrame(tick);
-    };
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
-  }, [active]);
-  return value;
-}
-
 export function OfferLadder() {
   const gridRef = useRef<HTMLDivElement>(null);
-  const proofRef = useRef<HTMLDivElement>(null);
-  const [proofOn, setProofOn] = useState(false);
-  const count = useCountUp(proofOn);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -138,25 +113,6 @@ export function OfferLadder() {
       if (raf) window.cancelAnimationFrame(raf);
       cleanups.forEach((fn) => fn());
     };
-  }, []);
-
-  useEffect(() => {
-    const node = proofRef.current;
-    if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setProofOn(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        setProofOn(true);
-        io.disconnect();
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(node);
-    return () => io.disconnect();
   }, []);
 
   return (
@@ -218,32 +174,6 @@ export function OfferLadder() {
               </article>
             </div>
           ))}
-        </div>
-
-        <div className={`ladder-proof${proofOn ? " is-on" : ""}`} id="ladder-proof" ref={proofRef}>
-          <div className="ladder-big">
-            <span>{count}</span>
-            <sup>2026</sup>
-          </div>
-          <p>
-            139 website inquiries in 2026 on my own company, about 5x the old average.
-            <span>Counted from my landscaping company, 2021 to 2026.</span>
-          </p>
-          <div className="ladder-bars" aria-hidden="true">
-            {INQUIRIES.map((row, index) => (
-              <div
-                key={row.year}
-                className={row.year === "2026" ? "is-hi" : undefined}
-                style={{ ["--v" as string]: `${(row.count / INQ_MAX) * 100}%`, ["--d" as string]: `${index * 0.06}s` }}
-              >
-                <em>{row.short}</em>
-              </div>
-            ))}
-          </div>
-          <p className="vh">
-            New website inquiries by year.{" "}
-            {INQUIRIES.map((row) => `${row.year}: ${row.count}${row.note ? ` (${row.note})` : ""}`).join(". ")}.
-          </p>
         </div>
 
         <div className="ladder-close">

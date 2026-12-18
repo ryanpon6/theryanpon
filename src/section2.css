@@ -15,6 +15,7 @@
   transition: background 0.7s ease;
 }
 .s2-pin {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   height: 100svh;
@@ -124,7 +125,10 @@
   right: 16px;
   top: 68px;
   height: 176px;
-  transform: translateY(calc((1 - var(--copy)) * 22vh));
+  /* The photo stays put so the bands reveal it as they split, same as desktop.
+     A downward offset hid the picture until the cards faded in, which on a
+     phone read as no opening at all. */
+  transform: none;
 }
 .s2-story {
   margin-top: 180px;
@@ -493,7 +497,6 @@
     top: auto;
     left: auto;
     right: auto;
-    transform: none;
   }
   .s2-story {
     grid-area: 1 / 2;
@@ -615,6 +618,17 @@
 }
 
 @media (max-width: 899px) {
+  /* 100dvh follows the URL bar so the closed bands keep covering the screen
+     while the finger moves. overflow:clip does not become a scrollport, so a
+     touch on the section still scrolls the page and the split can play.
+     overflow:hidden on a too-tall pin was swallowing that gesture on phones. */
+  .s2-pin {
+    height: 100svh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: clip;
+    touch-action: pan-y;
+  }
   .s2-article h3 {
     font-size: 22px;
   }
@@ -649,8 +663,10 @@
   .s2-pin {
     position: relative;
     height: auto;
+    max-height: none;
     min-height: 100svh;
     overflow: visible;
+    touch-action: auto;
   }
   .s2-bands {
     display: none;
@@ -691,7 +707,6 @@
     right: auto;
     height: 280px;
     margin: 16px 16px 0;
-    transform: none;
   }
   .s2-stage {
     height: auto;
