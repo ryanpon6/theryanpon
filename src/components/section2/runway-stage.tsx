@@ -15,7 +15,37 @@ import {
 } from "./chapters";
 import { Odometer } from "./odometer";
 import { PhotoScenes } from "./photo-scenes";
-import { bindRunway, chapterAt, driftFor, progressForChapter, smoothstep } from "./runway";
+import { bindRunway, chapterAt, driftFor, progressForChapter, runwayIsMobile, smoothstep } from "./runway";
+
+function clearRevealPaint(el: HTMLElement) {
+  el.querySelectorAll<HTMLElement>(".s2-band, .s2-story, .s2-hours").forEach((node) => {
+    node.style.transform = "";
+    node.style.opacity = "";
+  });
+}
+
+/** Write the band split directly so a phone repaints during the touch, not after it. */
+function paintMobileReveal(el: HTMLElement, split: number, copy: number, painted: { current: boolean }) {
+  if (!runwayIsMobile()) {
+    if (painted.current) {
+      clearRevealPaint(el);
+      painted.current = false;
+    }
+    return;
+  }
+  painted.current = true;
+  const top = el.querySelector<HTMLElement>(".s2-band.top");
+  const bot = el.querySelector<HTMLElement>(".s2-band.bot");
+  const story = el.querySelector<HTMLElement>(".s2-story");
+  const hours = el.querySelector<HTMLElement>(".s2-hours");
+  if (top) top.style.transform = `translate3d(${(-split * 110).toFixed(3)}%, 0, 0)`;
+  if (bot) bot.style.transform = `translate3d(${(split * 110).toFixed(3)}%, 0, 0)`;
+  if (story) {
+    story.style.opacity = copy.toFixed(4);
+    story.style.transform = `translateY(${((1 - copy) * 12).toFixed(2)}px)`;
+  }
+  if (hours) hours.style.opacity = copy.toFixed(4);
+}
 
 /** Live homepage Section 2. Photorealistic scenes, no preview chrome. */
 export function Section2() {
@@ -39,7 +69,9 @@ export function Section2() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
+    const painted = { current: false };
     if (reduced) {
+      clearRevealPaint(el);
       el.style.setProperty("--split", "1");
       el.style.setProperty("--open", "1");
       el.style.setProperty("--copy", "1");
@@ -55,6 +87,7 @@ export function Section2() {
       el.style.setProperty("--open", split.toFixed(4));
       el.style.setProperty("--copy", copy.toFixed(4));
       el.style.setProperty("--drift", driftFor(progress).toFixed(4));
+      paintMobileReveal(el, split, copy, painted);
       el.classList.toggle("is-open", copy > 0.92);
       setFocus((current) => (current === next ? current : next));
     });
