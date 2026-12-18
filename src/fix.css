@@ -64,7 +64,11 @@ section.hero-scroll{--p:0;--w:0;position:relative;z-index:0;height:200vh;padding
   .hero-bg img,.hero-ryan img{object-position:62% 18%}
   .hero-type{width:100%;padding:96px 18px 0}
   .hero-type h1{font-size:46px}
-  .hero-sign{width:118px;bottom:16px;left:14px}
+}
+/* Thumb dock covers the bottom of the hero through 860px. Lift the signature
+   into the open wall beside the crossed arms, clear of that dock. */
+@media (max-width:860px){
+  .hero-sign{width:118px;left:14px;bottom:calc(clamp(140px, 24vh, 204px) + env(safe-area-inset-bottom, 0px))}
 }
 @media (min-width:761px){
   .hero-type{padding-left:clamp(120px,18vw,320px)}
@@ -249,7 +253,6 @@ html:has(.fix){scroll-padding-top:88px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba .lab{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:var(--cream);font-size:13px;font-weight:600;pointer-events:none}
 .ba .l{left:16px}.ba .r{right:16px}
-.ba-pop{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;max-width:34em;pointer-events:none;padding:14px 16px;border-radius:16px;background:rgba(10,46,63,.92);color:var(--cream);font-size:15px;line-height:1.45}
 .ba-foot{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:16px;color:var(--ink3);font-size:14px}
 .ba-note{max-width:40em;color:var(--ink2);font-size:17px;line-height:1.6}
 .cta-sub{max-width:22em;margin-top:12px;color:rgba(247,244,239,.82);font-size:18px;line-height:1.5}

@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
 import { CHAPTERS } from "./chapters";
 
-export function PhotoScenes({ focus }: { focus: number }) {
+export function PhotoScenes({ focus, readout }: { focus: number; readout?: ReactNode }) {
   const chapter = CHAPTERS[focus];
 
   return (
@@ -21,6 +22,7 @@ export function PhotoScenes({ focus }: { focus: number }) {
       <p className="scene-badge" key={chapter.badge}>
         {chapter.badge}
       </p>
+      {readout}
     </div>
   );
 }

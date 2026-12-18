@@ -47,6 +47,29 @@ function paintMobileReveal(el: HTMLElement, split: number, copy: number, painted
   if (hours) hours.style.opacity = copy.toFixed(4);
 }
 
+function SeasonToggle({ weeks, onWeeks }: { weeks: number; onWeeks: (weeks: number) => void }) {
+  return (
+    <div className="s2-season" role="group" aria-label="Work weeks in the year">
+      <button
+        type="button"
+        aria-pressed={weeks === SEASONAL_WEEKS}
+        className={weeks === SEASONAL_WEEKS ? "is-on" : ""}
+        onClick={() => onWeeks(SEASONAL_WEEKS)}
+      >
+        Seasonal
+      </button>
+      <button
+        type="button"
+        aria-pressed={weeks === YEAR_ROUND_WEEKS}
+        className={weeks === YEAR_ROUND_WEEKS ? "is-on" : ""}
+        onClick={() => onWeeks(YEAR_ROUND_WEEKS)}
+      >
+        Year-round
+      </button>
+    </div>
+  );
+}
+
 /** Live homepage Section 2. Photorealistic scenes, no preview chrome. */
 export function Section2() {
   const root = useRef<HTMLElement>(null);
@@ -142,7 +165,22 @@ export function Section2() {
 
         <div className="s2-stage">
           <div className="s2-visual">
-            <PhotoScenes focus={focus} />
+            <PhotoScenes
+              focus={focus}
+              readout={
+                <p className="s2-photo-hours" aria-hidden="true">
+                  <strong>
+                    <Odometer value={week} places={2} />
+                  </strong>
+                  <span>{hourUnit(week)}/wk</span>
+                  <span className="s2-photo-dot">·</span>
+                  <strong>
+                    <Odometer value={year} places={3} />
+                  </strong>
+                  <span>{hourUnit(year)}/yr</span>
+                </p>
+              }
+            />
           </div>
 
           <div className="s2-story">
@@ -187,6 +225,10 @@ export function Section2() {
                   <p className="s2-pick-note">4h+ counts as 4 in your estimate.</p>
                 ) : null}
               </fieldset>
+              <div className="s2-season-mobile">
+                <SeasonToggle weeks={weeks} onWeeks={setWeeks} />
+                <p className="s2-readout-note">Your estimate · {weeks} work weeks</p>
+              </div>
             </article>
           </div>
 
@@ -208,30 +250,9 @@ export function Section2() {
                 </p>
               </div>
               <div className="s2-readout-meta">
-                <div className="s2-season" role="group" aria-label="Work weeks in the year">
-                  <button
-                    type="button"
-                    aria-pressed={weeks === SEASONAL_WEEKS}
-                    className={weeks === SEASONAL_WEEKS ? "is-on" : ""}
-                    onClick={() => setWeeks(SEASONAL_WEEKS)}
-                  >
-                    Seasonal
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={weeks === YEAR_ROUND_WEEKS}
-                    className={weeks === YEAR_ROUND_WEEKS ? "is-on" : ""}
-                    onClick={() => setWeeks(YEAR_ROUND_WEEKS)}
-                  >
-                    Year-round
-                  </button>
-                </div>
+                <SeasonToggle weeks={weeks} onWeeks={setWeeks} />
                 <p className="s2-readout-note">Your estimate · {weeks} work weeks</p>
               </div>
-              <p className="vh" aria-live="polite">
-                {week} {week === 1 ? "hour" : "hours"} per week. {year}{" "}
-                {year === 1 ? "hour" : "hours"} per year. Your estimate, over {weeks} work weeks.
-              </p>
             </div>
             <div className="s2-cta">
               <a className="pill" href="#contact">
@@ -243,6 +264,10 @@ export function Section2() {
             </div>
             <p className="s2-say">{FINAL_SAY}</p>
           </div>
+          <p className="vh" aria-live="polite">
+            {week} {week === 1 ? "hour" : "hours"} per week. {year} {year === 1 ? "hour" : "hours"}{" "}
+            per year. Your estimate, over {weeks} work weeks.
+          </p>
         </div>
       </div>
     </section>
