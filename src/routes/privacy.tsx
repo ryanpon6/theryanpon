@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import "@/fix.css";
 
@@ -20,7 +21,6 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function PrivacyPage() {
-  const year = new Date().getFullYear();
   return (
     <div className="fix pv">
       <SiteNav
@@ -108,17 +108,7 @@ function PrivacyPage() {
           </div>
         </div>
       </section>
-      <footer>
-        <div className="wrap">
-          <span>© {year} Ryan Pon · Edmonton, Alberta</span>
-          <nav aria-label="Elsewhere">
-            <Link to="/">Home</Link>
-            <Link to="/ai-for-small-business">AI for small business</Link>
-            <Link to="/ai-for-contractors">AI for contractors</Link>
-            <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { INQUIRIES, INQ_MAX } from "@/data/inquiries";
 import { OfferLadder } from "@/components/offer-ladder";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { ReviewForm } from "@/components/review-form";
 import { AREA_SERVED, SITE } from "@/data/seo";
@@ -614,7 +615,6 @@ function BuilderPortal() {
 }
 
 export function ContractorsPage() {
-  const year = new Date().getFullYear();
   const [scrolled, setScrolled] = useState(false);
   const [mailFx, setMailFx] = useState<FxState>("idle");
   const mailTimers = useRef<number[]>([]);
@@ -890,25 +890,7 @@ export function ContractorsPage() {
         <ReviewForm lead="I look at how your office runs and hand you a list of what to fix first. The review is a paid, fixed price: $795 + GST. Half ($397.50 + GST) is credited once if you build with me within 30 days." />
       </main>
 
-      <footer>
-        <div className="wrap">
-          <span>© {year} Ryan Pon · Edmonton, Alberta</span>
-          <nav aria-label="Elsewhere">
-            <a href="/about">About Ryan</a>
-            <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
-            <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
-              Landscape Specialists
-            </a>
-            <a href="https://blabara.com/" target="_blank" rel="noreferrer">
-              Blabara
-            </a>
-            <a href="/privacy">Privacy</a>
-            <a href="https://www.linkedin.com/in/theryanpon" target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

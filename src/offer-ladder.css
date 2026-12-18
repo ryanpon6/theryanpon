@@ -6,10 +6,10 @@ section.strip-sec {
 
 .offer-strip {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: clamp(16px, 2.4vw, 32px);
-  padding: 16px 16px 16px 26px;
+  padding: 18px 22px 18px 26px;
   border-radius: 30px;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.52));
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -136,15 +136,17 @@ section.strip-sec {
   font-weight: 700;
 }
 
-.strip-go {
-  justify-self: start;
-  white-space: nowrap;
-}
-
 @media (max-width: 1100px) {
   .offer-strip {
     grid-template-columns: 1fr;
-    padding: 20px;
+    padding: 22px 20px 24px;
+  }
+}
+
+@media (max-width: 899px) {
+  section.strip-sec {
+    padding-top: 12px;
+    padding-bottom: 36px;
   }
 }
 

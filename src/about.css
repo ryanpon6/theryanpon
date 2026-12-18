@@ -157,10 +157,6 @@
   background: var(--cream);
   color: var(--ink);
 }
-.ab footer a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 700;
-}
 
 @media (max-width: 900px) {
   .ab-cards {
