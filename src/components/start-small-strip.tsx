@@ -3,7 +3,7 @@ import "@/offer-ladder.css";
 
 const STEPS = [
   { title: "Company Review", detail: "$795 + GST", price: true },
-  { title: "Try one piece", detail: "Quoted after review", price: false },
+  { title: "Website or CRM", detail: "Quoted after review", price: false },
   { title: "Your own system (Core)", detail: "Quoted after review", price: false },
   { title: "Add what you need", detail: "Quoted after review", price: false },
 ] as const;

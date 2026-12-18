@@ -3,7 +3,8 @@ import {
   CHAPTERS,
   FINAL_SAY,
   HOUR_PILLS,
-  WORK_WEEKS,
+  SEASONAL_WEEKS,
+  YEAR_ROUND_WEEKS,
   emptyHours,
   hourUnit,
   weekHours,
@@ -22,8 +23,9 @@ export function Section2() {
   const [focus, setFocus] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [hours, setHours] = useState<HourMap>(emptyHours);
+  const [weeks, setWeeks] = useState(YEAR_ROUND_WEEKS);
   const week = weekHours(hours);
-  const year = yearHours(week);
+  const year = yearHours(week, weeks);
   const chapter = CHAPTERS[focus];
 
   useEffect(() => {
@@ -172,10 +174,30 @@ export function Section2() {
                   <span className="s2-unit">{hourUnit(year)} / year</span>
                 </p>
               </div>
-              <p className="s2-readout-note">Your estimate · {WORK_WEEKS} work weeks</p>
+              <div className="s2-readout-meta">
+                <div className="s2-season" role="group" aria-label="Work weeks in the year">
+                  <button
+                    type="button"
+                    aria-pressed={weeks === SEASONAL_WEEKS}
+                    className={weeks === SEASONAL_WEEKS ? "is-on" : ""}
+                    onClick={() => setWeeks(SEASONAL_WEEKS)}
+                  >
+                    Seasonal
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={weeks === YEAR_ROUND_WEEKS}
+                    className={weeks === YEAR_ROUND_WEEKS ? "is-on" : ""}
+                    onClick={() => setWeeks(YEAR_ROUND_WEEKS)}
+                  >
+                    Year-round
+                  </button>
+                </div>
+                <p className="s2-readout-note">Your estimate · {weeks} work weeks</p>
+              </div>
               <p className="vh" aria-live="polite">
                 {week} {week === 1 ? "hour" : "hours"} per week. {year}{" "}
-                {year === 1 ? "hour" : "hours"} per year. Your estimate, over 50 work weeks.
+                {year === 1 ? "hour" : "hours"} per year. Your estimate, over {weeks} work weeks.
               </p>
             </div>
             {week > 0 ? (

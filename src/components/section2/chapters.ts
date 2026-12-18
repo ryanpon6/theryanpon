@@ -8,7 +8,8 @@ export const HOUR_PILLS = [
 
 export type HourPick = (typeof HOUR_PILLS)[number]["value"];
 
-export const WORK_WEEKS = 50;
+export const SEASONAL_WEEKS = 26;
+export const YEAR_ROUND_WEEKS = 50;
 
 export const FINAL_SAY = "You keep final say. Nothing goes out without your OK.";
 
@@ -75,8 +76,8 @@ export function weekHours(hours: HourMap) {
   return CHAPTERS.reduce((sum, chapter) => sum + hours[chapter.id], 0);
 }
 
-export function yearHours(week: number) {
-  return week * WORK_WEEKS;
+export function yearHours(week: number, weeks: number = YEAR_ROUND_WEEKS) {
+  return week * weeks;
 }
 
 export function hourUnit(value: number) {

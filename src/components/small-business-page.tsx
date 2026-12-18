@@ -107,7 +107,7 @@ const FAQ = [
   ],
   [
     "What does it cost?",
-    "The Company Review is a fixed $795 + GST. After it, anything bigger gets a clear price + GST up front, before you commit. Build with me within 30 days and half the review ($397.50 + GST) comes off. There is no monthly fee from me.",
+    "The Company Review is a fixed $795 + GST: about 2.5 hours on site, plus a written plan. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. After it, anything bigger is quoted before you commit. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits. There is no monthly fee from me.",
   ],
   [
     "How long does it take?",
@@ -127,7 +127,7 @@ const FAQ = [
   ],
   [
     "Do you only work in Edmonton?",
-    "One-on-one, in person, in Edmonton and the surrounding area: St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. I also work with Calgary businesses. Anywhere else, we can meet over FaceTime if needed.",
+    "One-on-one, in person, in Edmonton and the surrounding area: St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. The Company Review includes travel across Edmonton and the Henday ring. Outside it, travel is $1.00/km + GST. I also work with Calgary businesses. Anywhere else, we can meet over FaceTime if needed.",
   ],
 ] as const;
 
@@ -560,7 +560,7 @@ export function SmallBusinessPage() {
               <p className="kick">Step 2</p>
               <h2>Ready to dig in? Book a Company Review</h2>
               <p>
-                The Company Review ($795 + GST, fixed price) includes a short questionnaire, a one-on-one meeting in person in Edmonton and the surrounding area (or over FaceTime if you are farther away), and a plain-English list of what to fix first, what it should save, and what to leave alone. All prices are + GST.
+                The Company Review ($795 + GST, fixed price) is about 2.5 hours on site, plus a written plan of what to fix first, what it should save, and what to leave alone. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. Farther away, we can meet over FaceTime. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits.
               </p>
               <a className="pill" href="/ai-for-contractors#review">
                 Book a company review <span aria-hidden="true">→</span>

@@ -6,25 +6,25 @@ const STEPS = [
   {
     id: "01",
     title: "Company Review",
-    body: "I look at how your office runs and hand you a list of what to fix first.",
+    body: "About 2.5 hours on site, plus a written plan of what to fix first. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST.",
     price: true,
   },
   {
     id: "02",
-    title: "Try one piece",
-    body: "Just crew scheduling, or just estimates and invoices, set up around your company. Both are included automatically if you go with Core.",
+    title: "Website or CRM",
+    body: "After the review, pick a Website Rebuild or an Entry-Level CRM, or go straight to Core.",
   },
   {
     id: "03",
     title: "Your own system (Core)",
-    body: "A website that gets found on Google, plus your own CRM. Scheduling and Estimates & Invoicing are included automatically.",
+    body: "A Website Rebuild plus a full custom CRM. Scheduling, estimates and invoicing come with it.",
     core: true,
   },
   {
     id: "04",
     title: "Add what you need",
-    body: "Payroll and timesheets (Alberta 8/44 overtime rule), website upkeep, local SEO, custom apps, and on-site support visits.",
-    chips: ["Payroll", "Upkeep", "Local SEO", "Custom apps", "On-site visits"],
+    body: "Timesheets with Alberta overtime and a bookkeeper export, not full CRA payroll. Website upkeep and SEO, AI and automations, and an optional Care Plan renewal after year 1.",
+    chips: ["Timesheets", "Alberta overtime", "Bookkeeper export", "Upkeep & SEO", "AI"],
   },
 ] as const;
 
@@ -192,7 +192,7 @@ export function OfferLadder() {
                 <p>{step.body}</p>
                 {"core" in step && step.core ? (
                   <div className="ladder-own">
-                    You own your website, your domain and your data. <b>Your CRM is yours for life: a lifetime licence, no monthly fee.</b>
+                    You own your website, your domain and your data. <b>Lifetime licence, no monthly fee from me. I keep the underlying code.</b> Year-1 Care Plan is included. Renewal after year 1 is optional.
                   </div>
                 ) : null}
                 {"chips" in step ? (
@@ -209,10 +209,10 @@ export function OfferLadder() {
                       <span className="ladder-price">
                         $795<small>+ GST</small>
                       </span>
-                      <span className="ladder-credit">Half ($397.50 + GST) is credited once if you build with me within 30 days.</span>
+                      <span className="ladder-credit">One-time credit of half the review ($397.50 + GST) toward a build within 30 days. It never stacks, and it never applies to support visits.</span>
                     </>
                   ) : (
-                    <span className="ladder-quoted">Quoted after Company Review</span>
+                    <span className="ladder-quoted">Quoted after review</span>
                   )}
                 </div>
               </article>
@@ -250,7 +250,7 @@ export function OfferLadder() {
           <div>
             <p className="kick">One clear first step</p>
             <h2>See what to fix first.</h2>
-            <p>The Company Review is a paid, fixed-price review: $795 + GST. You get a plain-English list of what to fix first, and you decide what happens next.</p>
+            <p>The Company Review is a paid, fixed-price review: $795 + GST. About 2.5 hours on site, plus a written plan. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. You decide what happens next.</p>
           </div>
           <div className="ladder-close-act">
             <a className="pill" href="#review">

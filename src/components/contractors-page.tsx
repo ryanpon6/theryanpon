@@ -20,7 +20,7 @@ const WORDS = ["estimates.", "timesheets.", "bookkeeping.", "scheduling.", "webs
 // Before → now. Each card flips on scroll (desktop), on hover, or on tap.
 const CARDS = [
   ["A quote that takes three hours.", "Estimate templates that go out the same day."],
-  ["Timesheets texted in, added up by hand.", "Hours logged by the crew, totalled for payroll."],
+  ["Timesheets texted in, added up by hand.", "Hours logged by the crew, totalled for your bookkeeper."],
   ["A shoebox of receipts every month-end.", "Invoices and receipts sorted into your books."],
   ["Scheduling by phone call at 9 p.m.", "The crew gets tomorrow's schedule automatically."],
   ['"Where\'s my lot at?" ten times a day.', "Builders check a live portal themselves."],
@@ -87,15 +87,15 @@ const HVAC = [
 
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
-  ["Can you build my website too?", "Yes. A website is part of Core: designed for your trade, written to explain your work, and set up to show on Google."],
-  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
-  ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
-  ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit, and website upkeep and local SEO are optional add-ons if you want them."],
-  ["What do I own?", "You own your website, your domain and your data. You can use your CRM for life: a lifetime licence, no monthly fee."],
+  ["Can you build my website too?", "Yes. After the review you can pick a Website Rebuild on its own, or include it in Core with a full custom CRM. Either way it is designed for your trade, written to explain your work, and set up to show on Google."],
+  ["Can you build a CRM for my company?", "Yes. After the review you can pick an Entry-Level CRM, or go to Core for a full custom CRM: one place for leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
+  ["What does it cost?", "The Company Review is a fixed $795 + GST: about 2.5 hours on site, plus a written plan. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. After the review, I quote the rest around what your company actually needs, so you see the full price before you commit. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits."],
+  ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. Year-1 Care Plan is included with Core, and renewal after year 1 is optional. On-site support is booked per visit. Website upkeep, SEO and AI are optional add-ons if you want them."],
+  ["What do I own?", "You own your website, your domain and your data. The CRM is a lifetime licence, with no monthly fee from me. I keep the underlying code. Year-1 Care Plan is included with Core. Renewal after year 1 is optional."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
-  ["How long does setup take?", "Most single systems, like estimate templates or timesheets, are running within a few weeks."],
-  ["Do you work outside Edmonton?", "Yes. I meet in person across Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. I also work with contractors in Calgary, and the rest of Alberta and Canada, remotely."],
+  ["How long does setup take?", "A Website Rebuild or an Entry-Level CRM is usually running within a few weeks. Core takes longer. I tell you the timing before you commit."],
+  ["Do you work outside Edmonton?", "Yes. I meet in person across Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. The Company Review includes travel across Edmonton and the Henday ring. Outside it, travel is $1.00/km + GST. I also work with contractors in Calgary, and the rest of Alberta and Canada, remotely."],
   ["What's a CRM, and do I need one?", "It's one app for your customers, schedule, quotes, invoices and crew pay. If you have recurring customers and anyone working besides you, you already run one; it's just spread across texts, spreadsheets and paper."],
   ["Will my crews actually use it?", "It's built for phones first, with big buttons, and it keeps working on weak signal: check-ins and photos save on the phone and send when signal comes back."],
   ["Can it handle subcontractors, not just employees?", "Yes, that's how I built it. Subs get their own app with their route and their pay. They never see your customer's phone number, email or your prices, and it tracks their WCB clearance and insurance dates."],
@@ -136,14 +136,13 @@ const LAWN_SCREENS = [
 
 // Ladder rungs as named on the page. Only the Company Review carries a price, anywhere.
 const LADDER_SERVICES = [
-  "Crew Scheduling",
-  "Estimating & Invoicing",
-  "Core: Website Building + Full Custom CRM",
-  "Payroll & Timesheets",
-  "Website Upkeep",
-  "Local SEO / Marketing",
-  "Custom Apps",
-  "On-site support visit",
+  "Website Rebuild",
+  "Entry-Level CRM",
+  "Core: Website Rebuild + Full Custom CRM",
+  "Timesheets, Alberta overtime and bookkeeper export",
+  "Website Upkeep and SEO",
+  "AI and automations",
+  "Care Plan renewal",
 ];
 
 const SCHEMA = {
@@ -155,7 +154,7 @@ const SCHEMA = {
       name: "Contractor websites and custom CRM",
       serviceType: "Website building and custom CRM for trade, landscaping and service contractors",
       description:
-        "A website that gets found on Google and a custom CRM for leads, quotes, jobs, scheduling, invoicing, a crew app and a client portal. Lifetime licence for the CRM, no monthly fee. Starts with a fixed-price Company Review; everything else is quoted after the review.",
+        "A website that gets found on Google and a custom CRM for leads, quotes, jobs, scheduling, invoicing, a crew app and a client portal. Lifetime licence for the CRM, no monthly fee from Ryan. The client owns the website, domain and data. Ryan keeps the underlying code. Year-1 Care Plan is included with Core. Starts with a fixed-price Company Review; everything else is quoted after the review.",
       url: URL,
       provider: { "@id": `${SITE}#ryan` },
       areaServed: AREA_SERVED,
@@ -168,7 +167,7 @@ const SCHEMA = {
             "@type": "Offer",
             name: "Company Review",
             description:
-              "About 5 hours with Ryan, a questionnaire, and a plain-English list of what to fix first. Half ($397.50 + GST) is credited once if you build with Ryan within 30 days.",
+              "About 2.5 hours on site, plus a written plan of what to fix first. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits.",
             price: "795",
             priceCurrency: "CAD",
             priceSpecification: {
@@ -518,7 +517,7 @@ function ReviewForm() {
               <h2>
                 Book a company review. <span>$795 + GST.</span>
               </h2>
-              <p className="review-lead">I look at how your office runs and hand you a list of what to fix first. The review is a paid, fixed price: $795 + GST. Half ($397.50 + GST) is credited once if you build with me within 30 days.</p>
+              <p className="review-lead">About 2.5 hours on site, plus a written plan of what to fix first. The review is a paid, fixed price: $795 + GST. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits.</p>
               <p className="review-mail">
                 Or email <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>
               </p>
