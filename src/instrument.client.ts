@@ -3,5 +3,5 @@ import { sentryInitOptions } from "./lib/sentry-public.mjs";
 
 // Runs when this module is evaluated. client.tsx imports it first.
 // Release is omitted so the browser SDK reads the `sentry-release` meta tag
-// the Vite plugin injects from VERCEL_GIT_COMMIT_SHA.
+// the Vite plugin injects from the commit SHA.
 Sentry.init(sentryInitOptions());

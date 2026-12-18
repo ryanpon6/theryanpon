@@ -515,13 +515,15 @@ test("renders the manifest with the per-app name", () => {
   assert.equal(manifest.icons[0].src, "/__grok/icon-180.png");
 });
 
-// Tripwires: the deployed-app path only works if Nitro scans server/ — an
-// accidental edit that drops serverDir or the middleware file would otherwise
-// fail silently (published apps would just render the app for ?install=1).
-test("vite config keeps the nitro serverDir wiring", () => {
+// Tripwire: production is a Cloudflare Worker. The Vite dev plugin still
+// injects the PWA head, and the Nitro middleware file stays so the shared
+// install-page import is not deleted by accident.
+test("vite config builds for Cloudflare Workers and keeps the PWA plugin", () => {
   const viteConfig = readFileSync(join(TEMPLATE_ROOT, "vite.config.ts"), "utf8");
-  assert.match(viteConfig, /serverDir:\s*"\.\/server"/);
+  assert.match(viteConfig, /from "@cloudflare\/vite-plugin"/);
+  assert.match(viteConfig, /cloudflare\(\{\s*viteEnvironment:\s*\{\s*name:\s*"ssr"\s*\}\s*\}\)/);
   assert.match(viteConfig, /grokPwaPlugin\(\)/);
+  assert.equal(viteConfig.includes('preset: "vercel"'), false);
 });
 
 test("nitro middleware and its bundled assets exist", () => {

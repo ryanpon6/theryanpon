@@ -1,7 +1,8 @@
 /**
- * Deployed-app (Nitro) half of the platform PWA chrome. Auto-registered as
- * global h3 middleware because vite.config.ts sets `serverDir: "./server"` —
- * without that option Nitro v3 never scans this directory.
+ * Vite-dev / legacy Nitro half of the platform PWA chrome. Production
+ * Cloudflare Workers do not scan this directory: `src/server.ts` serves the
+ * manifest and runs the same head injector. This file stays so the install
+ * page import is not dropped.
  *
  * - `?install=1&platform=ios` on a document path → the Home Screen tutorial,
  *   bundled into the server build via `?raw` (the public/ directory is CDN

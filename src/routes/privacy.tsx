@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "How theryanpon.com handles visits. Two forms email Ryan Pon. Google Analytics, Google Fonts, Vercel hosting, and how to ask about your information.",
+          "How theryanpon.com handles visits. Two forms email Ryan Pon. Google Analytics, Google Fonts, Cloudflare hosting, and how to ask about your information.",
       },
     ],
     links: [{ rel: "canonical", href: URL }],
@@ -36,7 +36,7 @@ function PrivacyPage() {
         <div className="wrap pv-body">
           <p className="kick">Privacy</p>
           <h1>How this site treats a visit.</h1>
-          <p className="pv-updated">Updated December 17, 2026.</p>
+          <p className="pv-updated">Updated December 18, 2026.</p>
 
           <h2>Who's responsible</h2>
           <p>
@@ -73,7 +73,7 @@ function PrivacyPage() {
             The typefaces are loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser requests those files from Google, and that request can include your IP address.
           </p>
           <p>
-            The site is hosted by Vercel. The server logs stay on Vercel's servers. I do not download them or keep a copy on my own computer. Vercel deletes them on a short schedule: about an hour on its free plan, and longer only on a paid plan. I do not ask them to keep the logs any longer than that.
+            The site is hosted by Cloudflare. The server logs stay on Cloudflare's servers. I do not download them or keep a copy on my own computer. I do not ask Cloudflare to keep them longer than its normal schedule.
           </p>
           <p>
             Pages also load a script from grok.com, at https://grok.com/grok-app-builder/extensions.js. It is there because this site is published with the Grok app builder. Your browser requests that file from grok.com.
@@ -84,7 +84,7 @@ function PrivacyPage() {
 
           <h2>Outside Canada</h2>
           <p>
-            I am in Canada. Google (Analytics and Fonts), Vercel, Sentry, and grok.com are not. They process that visit information in the United States. Google also processes both forms (the Sheet and email) in the United States.
+            I am in Canada. Google (Analytics and Fonts), Cloudflare, Sentry, and grok.com are not. They process that visit information in the United States. Google also processes both forms (the Sheet and email) in the United States.
           </p>
 
           <h2>Ask to see it, or fix it</h2>

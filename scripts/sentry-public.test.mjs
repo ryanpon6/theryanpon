@@ -5,7 +5,11 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { getDefaultIntegrations as getBrowserDefaultIntegrations } from "@sentry/browser";
 import * as Sentry from "@sentry/tanstackstart-react";
-import { sentryInitOptions } from "../src/lib/sentry-public.mjs";
+import {
+  resolveSentryEnvironment,
+  sentryInitOptions,
+  sentryReleaseName,
+} from "../src/lib/sentry-public.mjs";
 
 const require = createRequire(import.meta.url);
 const sentryPackage = require("@sentry/tanstackstart-react/package.json");
@@ -107,10 +111,40 @@ test("a posted form and its headers are not sent to Sentry", async () => {
   }
 });
 
+test("sentry release and environment follow Workers Builds as well as Vercel", () => {
+  assert.equal(
+    sentryReleaseName({
+      VERCEL_GIT_COMMIT_SHA: "vercel-sha",
+      WORKERS_CI_COMMIT_SHA: "workers-sha",
+    }),
+    "vercel-sha",
+  );
+  assert.equal(
+    sentryReleaseName({ CF_PAGES_COMMIT_SHA: "pages-sha", WORKERS_CI_COMMIT_SHA: "workers-sha" }),
+    "pages-sha",
+  );
+  assert.equal(sentryReleaseName({ WORKERS_CI_COMMIT_SHA: "workers-sha" }), "workers-sha");
+  assert.equal(sentryReleaseName({ WORKERS_CI_COMMIT_SHA: "WORKERS_CI_COMMIT_SHA" }), undefined);
+  assert.equal(resolveSentryEnvironment({ VERCEL_ENV: "preview", NODE_ENV: "production" }), "preview");
+  assert.equal(
+    resolveSentryEnvironment({ WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }),
+    "production",
+  );
+  assert.equal(
+    resolveSentryEnvironment({ WORKERS_CI: "1", WORKERS_CI_BRANCH: "cursor/cloudflare-workers" }),
+    "preview",
+  );
+  assert.equal(resolveSentryEnvironment({ CF_PAGES: "1", CF_PAGES_BRANCH: "main" }), "production");
+  assert.equal(resolveSentryEnvironment({ WORKERS_CI_COMMIT_SHA: "abc" }), "production");
+  assert.equal(resolveSentryEnvironment({ NODE_ENV: "production" }), "production");
+  assert.equal(resolveSentryEnvironment({ NODE_ENV: "development" }), "development");
+  assert.equal(resolveSentryEnvironment({}), "development");
+});
+
 test("privacy page uses the approved Sentry wording", () => {
   const privacy = readFileSync(new URL("../src/routes/privacy.tsx", import.meta.url), "utf8");
-  assert.match(privacy, /Updated December 17, 2026\./);
-  assert.equal(privacy.includes("Updated December 16, 2026."), false);
+  assert.match(privacy, /Updated December 18, 2026\./);
+  assert.equal(privacy.includes("Updated December 17, 2026."), false);
   assert.match(privacy, /Fonts, hosting, and extra scripts/);
   assert.equal(privacy.includes("Fonts, hosting, and one extra script"), false);
   assert.match(privacy, /A normal visit can leave three kinds of records:/);
@@ -120,7 +154,9 @@ test("privacy page uses the approved Sentry wording", () => {
     privacy,
     /The site also uses Sentry to tell me when a page breaks\. If an error happens, and for about 1 in 10 page loads, your browser or the site's server sends Sentry a report with the error, the page address \(with anything after a "\?" removed\), your browser and device type, how long the page took to load, and a rough location \(country and city\) that Sentry works out from your connection\. We've set Sentry not to store your IP address, the report doesn't include what you type into the forms, and Sentry deletes reports automatically after 30 days\./,
   );
-  assert.match(privacy, /Google \(Analytics and Fonts\), Vercel, Sentry, and grok\.com are not\./);
+  assert.match(privacy, /Google \(Analytics and Fonts\), Cloudflare, Sentry, and grok\.com are not\./);
+  assert.match(privacy, /The site is hosted by Cloudflare\./);
+  assert.equal(privacy.includes("hosted by Vercel"), false);
 });
 
 function postForm(port, path) {

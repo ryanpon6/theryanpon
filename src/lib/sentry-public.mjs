@@ -16,20 +16,65 @@ export const SENTRY_IGNORE_ERRORS = [
 ];
 
 /**
- * production and preview come from Vercel. Everything else, including local
- * dev, is development so those events stay out of the production environment.
+ * production and preview come from the host that built the app. Vercel sets
+ * `VERCEL_ENV`. Workers Builds sets `WORKERS_CI` / `WORKERS_CI_BRANCH`, and
+ * Pages sets `CF_PAGES` / `CF_PAGES_BRANCH`. Anything else uses `NODE_ENV`,
+ * and a production build with no branch name is `"production"`.
  *
- * On the client this reads the meta tag rendered by the server. The release
- * is separate: the Sentry Vite plugin writes a `sentry-release` meta tag
- * from `VERCEL_GIT_COMMIT_SHA` without putting the SHA in the client chunks.
+ * On the client this reads the meta tag rendered by the server. Vite replaces
+ * `process.env.SENTRY_ENVIRONMENT` at build time so the Worker runtime does
+ * not need the CI variables. The release is separate: the Sentry Vite plugin
+ * writes a `sentry-release` meta tag from the commit SHA.
  *
  * @returns {"production" | "preview" | "development"}
  */
 export function sentryEnvironment() {
   const fromDom = readEnvironmentMeta();
   if (fromDom) return fromDom;
-  const vercel = readVercelEnv();
-  if (vercel === "production" || vercel === "preview") return vercel;
+  const baked = readBakedEnvironment();
+  if (baked) return baked;
+  return resolveSentryEnvironment(readProcessEnv());
+}
+
+/**
+ * Commit SHA for the Sentry release, in the order the host might set it.
+ * Empty when none are set so the Vite plugin can still use the local git SHA.
+ *
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {string | undefined}
+ */
+export function sentryReleaseName(env = readProcessEnv()) {
+  for (const key of [
+    "SENTRY_RELEASE",
+    "VERCEL_GIT_COMMIT_SHA",
+    "CF_PAGES_COMMIT_SHA",
+    "WORKERS_CI_COMMIT_SHA",
+  ]) {
+    const value = String(env[key] ?? "").trim();
+    if (value && value !== key) return value;
+  }
+  return undefined;
+}
+
+/**
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {"production" | "preview" | "development"}
+ */
+export function resolveSentryEnvironment(env = readProcessEnv()) {
+  const named = String(env.SENTRY_ENVIRONMENT || env.VERCEL_ENV || "").trim();
+  if (named === "production" || named === "preview" || named === "development") return named;
+  const onCi = Boolean(
+    env.WORKERS_CI === "1" ||
+      env.CF_PAGES === "1" ||
+      env.WORKERS_CI_COMMIT_SHA ||
+      env.CF_PAGES_COMMIT_SHA,
+  );
+  if (onCi) {
+    const branch = String(env.WORKERS_CI_BRANCH || env.CF_PAGES_BRANCH || "").trim();
+    if (!branch) return "production";
+    return branch === "main" || branch === "master" ? "production" : "preview";
+  }
+  if (env.NODE_ENV === "production") return "production";
   return "development";
 }
 
@@ -93,7 +138,14 @@ function readEnvironmentMeta() {
     return content;
 }
 
-function readVercelEnv() {
+function readProcessEnv() {
+  if (typeof process === "undefined" || typeof process.env === "undefined") return {};
+  return process.env;
+}
+
+/** Vite `define` replaces this access in the built client and server. */
+function readBakedEnvironment() {
   if (typeof process === "undefined" || typeof process.env === "undefined") return;
-  return process.env.VERCEL_ENV;
+  const value = process.env.SENTRY_ENVIRONMENT;
+  if (value === "production" || value === "preview" || value === "development") return value;
 }
