@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SiteNav } from "@/components/site-nav";
 import { EDMONTON_ADDRESS, PERSON_JOB_TITLE, SAME_AS, SITE } from "@/data/seo";
 import "@/fix.css";
 import "@/contractors.css";
@@ -128,32 +129,17 @@ export function AboutPage() {
   return (
     <div className="fix ct ab">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
-      <header className={`top${scrolled ? " scrolled" : ""}`}>
-        <div className="wrap">
-          <a className="logo" href="/">
-            ryan pon
-          </a>
-          <ul className="nav">
-            <li className="hide-m">
-              <a href="/ai-for-contractors#ladder">How I help</a>
-            </li>
-            <li className="hide-m">
-              <a href="/ai-for-contractors#proof">Proof</a>
-            </li>
-            <li className="hide-m">
-              <a href="/ai-for-contractors#faq">FAQ</a>
-            </li>
-            <li className="nav-about">
-              <a href="/about" aria-current="page">
-                About
-              </a>
-            </li>
-          </ul>
-          <a className="pill book" href="/ai-for-contractors#review">
-            Book a company review
-          </a>
-        </div>
-      </header>
+      <SiteNav
+        scrolled={scrolled}
+        links={[
+          { href: "/ai-for-contractors#ladder", label: "How I help" },
+          { href: "/ai-for-contractors#proof", label: "Proof" },
+          { href: "/ai-for-contractors#faq", label: "FAQ" },
+          { href: "/about", label: "About", current: true },
+        ]}
+        cta={{ href: "/ai-for-contractors#review", label: "Book a company review", className: "book" }}
+        hireHref="/ai-for-contractors#review"
+      />
 
       <main>
         <section className="ab-hero">

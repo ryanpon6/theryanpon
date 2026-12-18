@@ -9,6 +9,8 @@ export function getRouter() {
     routeTree,
     rewrite: previewPathRewrite(),
     defaultErrorComponent: AppErrorComponent,
+    // Hash targets are scrolled by HashScroll so the fixed header offset stays exact.
+    defaultHashScrollIntoView: false,
   });
 
   if (!router.isServer) {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { BUSINESS_TYPES, sendFitQuestion } from "@/lib/review-mail";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
 import { ReviewThanks } from "@/components/review-thanks";
+import { SiteNav } from "@/components/site-nav";
 import { AREA_SERVED, EDMONTON_ADDRESS, PERSON_JOB_TITLE, PRACTICE_DESCRIPTION, SAME_AS } from "@/data/seo";
 import "@/fix.css";
 import "@/contractors.css";
@@ -247,12 +248,10 @@ function FitForm() {
     const businessType = String(data.get("businessType") ?? "").trim();
     const timeSink = String(data.get("timeSink") ?? "").trim();
     const companyFax = String(data.get("companyFax") ?? "");
-    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    const contactPhone = contact.replace(/\D/g, "").length >= 7;
     const next: Record<string, string> = {};
     if (!name) next.name = "Add your name.";
     if (!company) next.company = "Add your company.";
-    if (!email && !contactPhone) next.contact = "Add an email or a phone number.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) next.contact = "That email doesn't look right.";
     if (!businessType) next.businessType = "Pick a type of business.";
     if (!timeSink) next.timeSink = "Tell me what eats most of your time.";
     setErrors(next);
@@ -318,8 +317,14 @@ function FitForm() {
         </span>
       </label>
       <label>
-        Email or phone
-        <input name="contact" autoComplete="email" required aria-invalid={errors.contact ? true : undefined} />
+        Email
+        <input
+          name="contact"
+          type="email"
+          autoComplete="email"
+          required
+          aria-invalid={errors.contact ? true : undefined}
+        />
         {errors.contact ? <small>{errors.contact}</small> : null}
       </label>
       <label>
@@ -393,33 +398,18 @@ export function SmallBusinessPage() {
     <div className="fix sb">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
 
-      <header className={`top${scrolled ? " scrolled" : ""}`}>
-        <div className="wrap">
-          <a className="logo" href="/">
-            ryan pon
-          </a>
-          <ul className="nav">
-            <li className="hide-m">
-              <a href="#plate">What it takes on</a>
-            </li>
-            <li className="hide-m">
-              <a href="#yours">Your business</a>
-            </li>
-            <li className="hide-m">
-              <a href="#company">My company</a>
-            </li>
-            <li className="hide-m">
-              <a href="#faq">FAQ</a>
-            </li>
-            <li className="nav-about">
-              <a href="/about">About</a>
-            </li>
-          </ul>
-          <a className="pill" href="#ask">
-            Ask if it fits
-          </a>
-        </div>
-      </header>
+      <SiteNav
+        scrolled={scrolled}
+        links={[
+          { href: "#plate", label: "What it takes on" },
+          { href: "#yours", label: "Your business" },
+          { href: "#company", label: "My company" },
+          { href: "#faq", label: "FAQ" },
+          { href: "/about", label: "About" },
+        ]}
+        cta={{ href: "#ask", label: "Ask if it fits" }}
+        hireHref="#ask"
+      />
 
       <main>
         <section className="sb-hero" aria-labelledby="sb-title">

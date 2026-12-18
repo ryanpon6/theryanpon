@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { INQUIRIES, INQ_MAX } from "@/data/inquiries";
 import { OfferLadder } from "@/components/offer-ladder";
+import { SiteNav } from "@/components/site-nav";
 import { ReviewForm } from "@/components/review-form";
 import { AREA_SERVED, SITE } from "@/data/seo";
 import { PaperworkScenes } from "@/components/paperwork-scene";
@@ -643,30 +644,17 @@ export function ContractorsPage() {
     <div className="fix ct">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
 
-      <header className={`top${scrolled ? " scrolled" : ""}`}>
-        <div className="wrap">
-          <a className="logo" href="/">
-            ryan pon
-          </a>
-          <ul className="nav">
-            <li className="hide-m">
-              <a href="#ladder">How I help</a>
-            </li>
-            <li className="hide-m">
-              <a href="#proof">Proof</a>
-            </li>
-            <li className="hide-m">
-              <a href="#faq">FAQ</a>
-            </li>
-            <li className="nav-about">
-              <a href="/about">About</a>
-            </li>
-          </ul>
-          <a className="pill book" href="#review">
-            Book a company review
-          </a>
-        </div>
-      </header>
+      <SiteNav
+        scrolled={scrolled}
+        links={[
+          { href: "#ladder", label: "How I help" },
+          { href: "#proof", label: "Proof" },
+          { href: "#faq", label: "FAQ" },
+          { href: "/about", label: "About" },
+        ]}
+        cta={{ href: "#review", label: "Book a company review", className: "book" }}
+        hireHref="#review"
+      />
 
       <main>
         <QuestionHero />
