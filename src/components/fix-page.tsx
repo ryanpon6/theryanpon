@@ -342,17 +342,6 @@ export function FixPage() {
                 <span className="lab l">Before</span>
                 <span className="lab r">After</span>
                 <span className="handle" aria-hidden="true" />
-                <p className="ba-pop">
-                  <span className={x >= 58 ? undefined : "vh"}>
-                    More than 15 years on a Squarespace template. About 26 inquiries a year. Google ads on top of that still didn't bring the work in.
-                  </span>
-                  <span className={x <= 42 ? undefined : "vh"}>
-                    Built so the right people find it on Google. 139 inquiries in 2026, about five times the old yearly average. The marketing followed who was actually hiring us.
-                  </span>
-                  <span className={x > 42 && x < 58 ? undefined : "vh"}>
-                    Slide it. Left is the years that barely got found. Right is the site that started bringing the work in.
-                  </span>
-                </p>
                 <input
                   type="range"
                   min={0}
