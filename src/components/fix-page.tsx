@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GrowthRings } from "@/components/growth-rings";
-import { LiquidFx } from "@/components/LiquidFx";
+import { ReviewForm } from "@/components/review-form";
 import { Section2 } from "@/components/section2/runway-stage";
 import { StartSmallStrip } from "@/components/start-small-strip";
 import { AREA_SERVED, EDMONTON_ADDRESS, PERSON_JOB_TITLE, PRACTICE_DESCRIPTION, SAME_AS } from "@/data/seo";
@@ -10,57 +10,18 @@ import "@/styles/liquid-glass.css";
 
 const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
 
-const PROBLEMS = [
-  ["A quote that takes three hours.", "Quotes that take minutes.", "Templates and automation"],
-  ["A website that never brings in a call.", "A site that explains the work.", "Hand-built, not a template"],
-  ["A builder or client phoning for an ETA.", "A portal with the live schedule.", "Live schedule access"],
-  ["Chasing my own crews for an ETA.", "Scheduling that runs itself.", "Custom scheduling portal"],
-] as const;
 
-const LOTS = [
-  {
-    address: "76 Keswick Drive",
-    cost: "$412k",
-    margin: "18%",
-    steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"],
-  },
-  {
-    address: "88 Keswick Drive",
-    cost: "$398k",
-    margin: "16%",
-    steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"],
-  },
-  {
-    address: "14 Keswick Way",
-    cost: "$455k",
-    margin: "12%",
-    steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"],
-  },
-  {
-    address: "22 Keswick Close",
-    cost: "$470k",
-    margin: "19%",
-    steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"],
-  },
-  {
-    address: "141 Keswick Boulevard",
-    cost: "$510k",
-    margin: "21%",
-    steps: ["Excavation", "Foundation", "Framing", "Mechanical", "Occupancy"],
-  },
-] as const;
 
-const DELAYS = ["Trade", "Supplier", "Weather", "Permit"] as const;
 
-const SKILLS: [string, string, number][] = [
-  ["Entrepreneur", "Seventeen years running every job in my own company", 1],
-  ["Website design", "Hand-built sites that bring in calls", 0],
-  ["App building", "A dictation app that beat the paid one", 0],
-  ["AI and automation", "Portals, CRMs and tools that cut the busywork", 0],
-  ["Marketing", "Getting found, and making the work clear", 0],
-  ["Sales", "Leads, estimates and closing the job", 1],
-  ["Carpentry", "Furniture and builds, done properly", 0],
-  ["CRM", "Four years of CRM work, custom CRMs for solar reps across the USA", 0],
+const SKILLS = [
+  "Entrepreneur",
+  "Website design",
+  "App building",
+  "AI and automation",
+  "Marketing",
+  "Sales",
+  "Carpentry",
+  "CRM",
 ];
 
 const SITE = "https://theryanpon.com/";
@@ -224,510 +185,10 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
-function PortalCompare() {
-  const [x, setX] = useState(50);
-  const rows = [
-    ["18", "12", "14", "$9.4M"],
-    ["24", "11", "16", "$12.8M"],
-    ["15", "10", "12", "$7.6M"],
-    ["21", "13", "18", "$11.2M"],
-    ["16", "11", "15", "$8.1M"],
-  ];
-  return (
-    <div className="pba" style={{ ["--x" as string]: `${x}%` }}>
-      <div className="pba-before">
-        <div className="pba-thread" aria-hidden="true">
-          <p className="them">Any update on 76 Keswick?</p>
-          <p className="me">Checking with the super</p>
-          <p className="them">Is rough grade done?</p>
-          <p className="them">Need it for the walkthrough Fri</p>
-          <p className="me">Let me call you back</p>
-          <p className="them huh">???</p>
-        </div>
-        <span className="pba-sample">Sample texts</span>
-      </div>
-      <div className="pba-after">
-        <div className="pba-dash">
-          <p className="pba-tag">Sample data</p>
-          <div className="pba-filters">
-            <span>City <b>Edmonton</b></span>
-            <span>Supervisor <b>All supervisors</b></span>
-          </div>
-          <div className="pba-stats">
-            <article>
-              <span>Sold · 30 days</span>
-              <b>75</b>
-              <small>Closed this month</small>
-            </article>
-            <article>
-              <span>Waiting on permit</span>
-              <b>57</b>
-              <small>Needs a city sign-off</small>
-            </article>
-          </div>
-          <ul>
-            {rows.map((row, index) => (
-              <li key={row.join("-")} className={index === 1 ? "on" : ""}>
-                {row.map((cell, cellIndex) => (
-                  <span key={cell}>
-                    <b>{cell}</b>
-                    <small>{["In build", "Permits", "Sold 30D", "Cost"][cellIndex]}</small>
-                  </span>
-                ))}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <span className="pba-pill l">Before</span>
-      <span className="pba-pill r">After</span>
-      <span className="pba-line" aria-hidden="true" />
-      <span className="pba-handle" aria-hidden="true">
-        ‹ ›
-      </span>
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={x}
-        aria-label="Compare before and after"
-        onChange={(event) => setX(Number(event.target.value))}
-      />
-    </div>
-  );
-}
-
-function PortalDemo({
-  lot,
-  setLot,
-  done,
-  setDone,
-  hold,
-  setHold,
-}: {
-  lot: number;
-  setLot: (index: number) => void;
-  done: Record<string, boolean>;
-  setDone: (value: Record<string, boolean>) => void;
-  hold: (string | null)[];
-  setHold: (value: (string | null)[]) => void;
-}) {
-  const [tone, setTone] = useState<"tangerine" | "mint">("tangerine");
-  const [onlyHeld, setOnlyHeld] = useState(false);
-  const visible = LOTS.map((item, index) => ({ item, index })).filter(({ index }) => !onlyHeld || hold[index]);
-  const current = LOTS[lot];
-  const checked = current.steps.map((_, index) => Boolean(done[`${lot}-${index}`]));
-  const doneCount = checked.filter(Boolean).length;
-  const nextIndex = checked.findIndex((on) => !on);
-  const next = nextIndex === -1 ? "Clear to close" : current.steps[nextIndex];
-  const reason = hold[lot];
-  const ring = 2 * Math.PI * 34;
-  const ringOffset = ring * (1 - doneCount / current.steps.length);
-
-  function toggle(index: number) {
-    const key = `${lot}-${index}`;
-    setDone({ ...done, [key]: !done[key] });
-  }
-
-  function setReason(reasonName: string) {
-    setHold(hold.map((value, index) => (index === lot ? (value === reasonName ? null : reasonName) : value)));
-  }
-
-  function toggleFilter() {
-    const nextOn = !onlyHeld;
-    setOnlyHeld(nextOn);
-    if (nextOn && !hold[lot]) {
-      const first = hold.findIndex(Boolean);
-      if (first >= 0) setLot(first);
-    }
-  }
-
-  return (
-    <div className={`dash tone-${tone}`}>
-      <div className="dash-top">
-        <p className="dash-brand">Keswick</p>
-        <div className="dash-tools">
-          <label>
-            <span className="vh">Address</span>
-            <select
-              value={visible.some(({ index }) => index === lot) ? lot : ""}
-              onChange={(event) => {
-                if (event.target.value !== "") setLot(Number(event.target.value));
-              }}
-            >
-              {visible.length === 0 && <option value="">No houses held up</option>}
-              {visible.map(({ item, index }) => (
-                <option key={item.address} value={index}>
-                  {item.address}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="button" className={onlyHeld ? "filter on" : "filter"} aria-pressed={onlyHeld} onClick={toggleFilter}>
-            Filter
-          </button>
-        </div>
-        <div className="tones" role="group" aria-label="Panel color">
-          <button type="button" className={tone === "tangerine" ? "on" : ""} onClick={() => setTone("tangerine")}>
-            Tangerine
-          </button>
-          <button type="button" className={tone === "mint" ? "on" : ""} onClick={() => setTone("mint")}>
-            Mint
-          </button>
-        </div>
-        <span className="live">
-          <i /> Live
-        </span>
-      </div>
-
-      <div className="dash-grid">
-        <div className="dash-side">
-          <article>
-            <span>Houses open</span>
-            <b>{LOTS.length}</b>
-            <small>In Keswick</small>
-          </article>
-          <article>
-            <span>This lot</span>
-            <div className="ring-wrap">
-              <svg viewBox="0 0 84 84" aria-hidden="true">
-                <circle cx="42" cy="42" r="34" />
-                <circle cx="42" cy="42" r="34" style={{ strokeDasharray: ring, strokeDashoffset: ringOffset }} />
-              </svg>
-              <b>
-                {doneCount}
-                <small>/{current.steps.length}</small>
-              </b>
-            </div>
-          </article>
-          <article>
-            <span>Held up by</span>
-            <div className="reasons">
-              {DELAYS.map((reasonName) => (
-                <button key={reasonName} type="button" className={reason === reasonName ? "on" : ""} onClick={() => setReason(reasonName)}>
-                  {reasonName}
-                </button>
-              ))}
-            </div>
-          </article>
-        </div>
-
-        <article className="hero-card">
-          <span>Address</span>
-          <h3>{current.address}</h3>
-          <p className={reason ? "late" : ""}>{reason ? `Delayed · ${reason}` : "On schedule"}</p>
-          <p className="next">
-            Next <b>{next}</b>
-          </p>
-          <div className="money">
-            <div>
-              <span>Cost of build</span>
-              <b>{current.cost}</b>
-            </div>
-            <div>
-              <span>Profit margin</span>
-              <b>{current.margin}</b>
-            </div>
-          </div>
-          <div className="meter" aria-hidden="true">
-            <i style={{ width: `${(doneCount / current.steps.length) * 100}%` }} />
-          </div>
-        </article>
-
-        <article className="checks">
-          <span>Site supervisor</span>
-          <ul>
-            {current.steps.map((label, index) => (
-              <li key={label}>
-                <button type="button" className={checked[index] ? "on" : ""} aria-pressed={checked[index]} onClick={() => toggle(index)}>
-                  <i aria-hidden="true">{checked[index] ? "✓" : ""}</i>
-                  {label}
-                </button>
-                <em style={{ width: checked[index] ? "100%" : "14%" }} />
-              </li>
-            ))}
-          </ul>
-        </article>
-      </div>
-    </div>
-  );
-}
-
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n));
-}
-
-function rowProgress(p: number, index: number) {
-  return clamp((p - index * 0.25) / 0.25, 0, 1);
-}
-
-function reducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function SlideToFix() {
-  const [p, setP] = useState(0);
-  const [strokes, setStrokes] = useState<{ d: string; len: number }[]>(() => PROBLEMS.map(() => ({ d: "", len: 1 })));
-  const [pop, setPop] = useState(false);
-  const textRefs = useRef<(HTMLParagraphElement | null)[]>([]);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
-  const tween = useRef(0);
-  const pRef = useRef(0);
-  const prevFixed = useRef(0);
-  pRef.current = p;
-
-  const fixedCount = PROBLEMS.filter((_, index) => rowProgress(p, index) >= 0.999).length;
-  const done = fixedCount === 4;
-
-  useEffect(() => {
-    const measure = () => {
-      setStrokes(
-        PROBLEMS.map((_, index) => {
-          const el = textRefs.current[index];
-          const host = el?.parentElement;
-          if (!el || !host) return { d: "", len: 1 };
-          const box = host.getBoundingClientRect();
-          const d = [...el.getClientRects()]
-            .map((rect) => {
-              const x0 = rect.left - box.left + 1;
-              const x1 = rect.right - box.left - 1;
-              const y = rect.top - box.top + rect.height * 0.62;
-              const mid = (x0 + x1) / 2;
-              return `M ${x0.toFixed(1)} ${(y + 2.4).toFixed(1)} Q ${mid.toFixed(1)} ${(y - 3.4).toFixed(1)} ${x1.toFixed(1)} ${(y + 1.1).toFixed(1)}`;
-            })
-            .join(" ");
-          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("d", d);
-          svg.appendChild(path);
-          svg.style.position = "absolute";
-          svg.style.visibility = "hidden";
-          document.body.appendChild(svg);
-          const len = path.getTotalLength() || 1;
-          svg.remove();
-          return { d, len };
-        }),
-      );
-    };
-    let dead = false;
-    const run = () => {
-      if (!dead) measure();
-    };
-    run();
-    document.fonts?.ready.then(run);
-    window.addEventListener("resize", run);
-    return () => {
-      dead = true;
-      window.removeEventListener("resize", run);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (fixedCount > prevFixed.current && "vibrate" in navigator && typeof navigator.vibrate === "function") navigator.vibrate(8);
-    if (fixedCount > prevFixed.current) {
-      setPop(true);
-      const id = window.setTimeout(() => setPop(false), 360);
-      prevFixed.current = fixedCount;
-      return () => window.clearTimeout(id);
-    }
-    prevFixed.current = fixedCount;
-  }, [fixedCount]);
-
-  function cancelTween() {
-    if (tween.current) cancelAnimationFrame(tween.current);
-    tween.current = 0;
-  }
-
-  function animateTo(target: number, duration: number) {
-    cancelTween();
-    if (reducedMotion()) {
-      setP(target);
-      return;
-    }
-    const from = pRef.current;
-    const start = performance.now();
-    const frame = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = duration > 400 ? (t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2) : 1 - (1 - t) ** 3;
-      const next = from + (target - from) * eased;
-      pRef.current = next;
-      setP(next);
-      if (t < 1) tween.current = requestAnimationFrame(frame);
-      else tween.current = 0;
-    };
-    tween.current = requestAnimationFrame(frame);
-  }
-
-  function pFromPointer(event: PointerEvent<HTMLDivElement>) {
-    const rect = trackRef.current?.getBoundingClientRect();
-    if (!rect) return pRef.current;
-    const travel = rect.width - 64;
-    return clamp((event.clientX - rect.left - 4 - 28) / travel, 0, 1);
-  }
-
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    cancelTween();
-    dragging.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    const next = pFromPointer(event);
-    pRef.current = next;
-    setP(next);
-  }
-
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!dragging.current) return;
-    const next = pFromPointer(event);
-    pRef.current = next;
-    setP(next);
-  }
-
-  function onPointerUp() {
-    if (!dragging.current) return;
-    dragging.current = false;
-    const target = Math.round(pRef.current * 4) / 4;
-    animateTo(target, 260);
-  }
-
-  function onKey(event: KeyboardEvent<HTMLButtonElement>) {
-    const step = event.key === "ArrowRight" || event.key === "ArrowUp" ? 0.25 : event.key === "ArrowLeft" || event.key === "ArrowDown" ? -0.25 : 0;
-    if (step) {
-      event.preventDefault();
-      animateTo(clamp(Math.round(pRef.current * 4) / 4 + step, 0, 1), 260);
-      return;
-    }
-    if (event.key === "Home" || event.key === "End") {
-      event.preventDefault();
-      animateTo(event.key === "Home" ? 0 : 1, 260);
-    }
-  }
-
-  return (
-    <>
-      <Reveal className="broken-head">
-        <div>
-          <h2>Something is always <span className="mark">broken.</span></h2>
-          <p className="deck">Four problems that kept showing up, and what they look like once they are fixed.</p>
-        </div>
-        <div className="bk-meter">
-          <span className="bar" aria-hidden="true">
-            <i style={{ width: `${fixedCount * 25}%` }} />
-          </span>
-          <span aria-live="polite">
-            <b className={pop ? "bk-pop" : ""}>{fixedCount}</b> of 4 fixed
-          </span>
-          <button type="button" className="fixall" onClick={() => animateTo(done ? 0 : 1, 1600)}>
-            {done ? "Break them again" : "Fix them all"}
-          </button>
-        </div>
-      </Reveal>
-      <div className={`bk-panel${done ? " is-done" : ""}`}>
-        {PROBLEMS.map((problem, index) => {
-          const q = rowProgress(p, index);
-          const rowDone = q >= 0.999;
-          const fade = q <= 0.55 ? 1 : q >= 0.75 ? 0 : 1 - (q - 0.55) / 0.2;
-          const lift = q <= 0.55 ? 0 : q >= 0.75 ? -10 : -10 * ((q - 0.55) / 0.2);
-          const wipe = q <= 0.7 ? 100 : q >= 1 ? 0 : 100 * (1 - (q - 0.7) / 0.3);
-          const stroke = strokes[index];
-          return (
-            <div className="bk-row" key={problem[0]}>
-              <span className={`bk-kicker${rowDone ? " is-fixed bk-pop" : ""}`} aria-hidden="true">
-                {rowDone ? (
-                  <>
-                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                      <path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    Fixed · {problem[2]}
-                  </>
-                ) : (
-                  "Broken"
-                )}
-              </span>
-              <div className="bk-slot">
-                <p
-                  className="bk-broken"
-                  ref={(node) => {
-                    textRefs.current[index] = node;
-                  }}
-                  style={{ opacity: fade, transform: `translateY(${lift}px)` }}
-                  aria-hidden={rowDone}
-                >
-                  {problem[0]}
-                </p>
-                <p className="bk-fixed" style={{ clipPath: `inset(0 ${wipe}% 0 0)` }} aria-hidden={!rowDone}>
-                  {problem[1]}
-                  <span className="vh"> {problem[2]}</span>
-                </p>
-                <svg className="bk-strike" aria-hidden="true">
-                  <path
-                    d={stroke.d}
-                    pathLength={stroke.len}
-                    strokeDasharray={stroke.len}
-                    strokeDashoffset={stroke.len * (1 - q)}
-                  />
-                </svg>
-              </div>
-            </div>
-          );
-        })}
-        <div
-          className={`bk-slide${done ? " is-done" : ""}`}
-          ref={trackRef}
-          style={{ ["--p" as string]: p }}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-        >
-          <span className="bk-fill" aria-hidden="true" />
-          <span className="bk-slide-label">{done ? "All four. Fixed." : "Slide to fix everything"}</span>
-          <button
-            type="button"
-            className="bk-knob"
-            role="slider"
-            tabIndex={0}
-            aria-label="Slide to fix"
-            aria-valuemin={0}
-            aria-valuemax={4}
-            aria-valuenow={fixedCount}
-            aria-valuetext={`${fixedCount} of 4 fixed`}
-            onKeyDown={onKey}
-          >
-            {done ? (
-              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-                <path d="M5 12l5 5L20 7" fill="none" stroke="#FF8449" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-                <path
-                  d="M14.7 6.3a4.5 4.5 0 0 0-6.2 6.2L3 18l3 3 5.5-5.5a4.5 4.5 0 0 0 6.2-6.2l-2.8 2.8-2.2-2.2 2.8-2.8z"
-                  fill="none"
-                  stroke="#0F445C"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
-          </button>
-        </div>
-      </div>
-    </>
-  );
-}
-
 export function FixPage() {
   const year = new Date().getFullYear();
   const [scrolled, setScrolled] = useState(false);
-  const [skill, setSkill] = useState(3);
   const [x, setX] = useState(50);
-  const [lot, setLot] = useState(0);
-  const [done, setDone] = useState<Record<string, boolean>>({
-    "0-0": true,
-    "0-1": true,
-    "0-2": true,
-  });
-  const [hold, setHold] = useState<(string | null)[]>([null, null, "Permit", null, null]);
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -792,16 +253,13 @@ export function FixPage() {
           </a>
           <ul className="nav">
             <li className="hide-m">
-              <a href="#broken">Fixes</a>
+              <a href="#work">Proof</a>
             </li>
             <li className="hide-m">
               <a href="#story">Story</a>
             </li>
             <li className="hide-m">
-              <a href="#portal">Portal</a>
-            </li>
-            <li className="hide-m">
-              <a href="#skills">Skills</a>
+              <a href="#builds">Builds</a>
             </li>
             <li className="nav-about">
               <a href="/about">About</a>
@@ -812,7 +270,7 @@ export function FixPage() {
               <span className="hide-m">For contractors</span>
               <span className="show-m">For trades</span>
             </a>
-            <a className="pill" href="/ai-for-contractors#contact">
+            <a className="pill" href="#contact">
               Hire me
             </a>
           </div>
@@ -863,7 +321,7 @@ export function FixPage() {
                 The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.
               </p>
               <div className="hero-actions">
-                <a className="pill" href="#broken">
+                <a className="pill" href="#work">
                   See what I fix
                 </a>
                 <a className="ghost" href="#story">
@@ -877,121 +335,6 @@ export function FixPage() {
         <Section2 />
 
         <StartSmallStrip />
-
-        <GrowthRings />
-
-        <section id="broken">
-          <div className="wrap">
-            <SlideToFix />
-          </div>
-        </section>
-
-        <section className="story" id="story">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">My story</p>
-              <h2>
-                Do it right the <span className="mark">first time.</span>
-              </h2>
-              <p className="deck">How seventeen years of running my own company taught me what to fix.</p>
-              <p className="quote">"I can't sell something I haven't done myself."</p>
-            </Reveal>
-            <Reveal className="prose">
-              <p className="lead">
-                A quote that takes three hours. A website that never brings in a call. A client phoning for an ETA. For seventeen years those were my problems, and nobody was coming to fix them.
-              </p>
-              <p>
-                So I learned how to fix them myself. Since 2009,{" "}
-                <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
-                  Landscape Specialists Ltd.
-                </a>{" "}
-                has taught me how to write accurate estimates, send invoices, hire, market, sell, and do the physical work that gets a job done on time. I can't sell something I haven't done myself, so everything I quote has real work behind it.
-              </p>
-              <p>
-                We often get called in to fix other contractors' work, when they should have called us from the start. I learn a lot from other people's mistakes. I make my own too, but I stand behind my work. If my name is on it, I warranty it and I own it.
-              </p>
-              <p>
-                Same goes off site. When our template website wasn't bringing in work, I built a better one. When builders kept calling for updates, I built them a portal. When my brother was about to keep paying for a dictation app he wasn't happy with, I built him one instead.{" "}
-                <a href="https://blabara.com/" target="_blank" rel="noreferrer">
-                  Blabara
-                </a>{" "}
-                works better than the one he was paying for.
-              </p>
-              <p>
-                Now I do the same for other trades. <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.
-              </p>
-              <p className="last">I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
-            </Reveal>
-          </div>
-        </section>
-
-        <div className="marquee" aria-hidden="true">
-          <div className="track">
-            {[...SKILLS, ...SKILLS].map((item, index) => (
-              <span key={`${item[0]}-${index}`}>{item[0]} ·</span>
-            ))}
-          </div>
-        </div>
-
-        <section id="portal">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">For home builders</p>
-              <h2>
-                Stop chasing your crew. <span className="mark">See the details.</span>
-              </h2>
-              <p className="deck">A live view of each house, so you can stop phoning your own people for an update.</p>
-              <p className="portal-lead">
-                Owners and project managers shouldn't have to call their own people for an answer. The supervisor checks the work off and that house updates live. If a trade, a supplier, the weather, or a permit holds it up, the lot shows what got missed and why.
-              </p>
-            </Reveal>
-            <figure className="mock-shot">
-              <img src="/img/lotbook-company-mock.png" alt="Mockup of the company dashboard: cities, supervisors, permits, sales, and cost of builds." width={1360} height={820} />
-              <figcaption>Mockup only. The live dashboard and house portal are private. The real one is more detailed, and I don't share a client's information.</figcaption>
-            </figure>
-            <a className="ghost portal-ask" href="/ai-for-contractors#review">
-              Ask about a portal <span aria-hidden="true">→</span>
-            </a>
-            <PortalCompare />
-            <PortalDemo
-              lot={lot}
-              setLot={setLot}
-              done={done}
-              setDone={setDone}
-              hold={hold}
-              setHold={setHold}
-            />
-          </div>
-        </section>
-
-        <section id="skills">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">What I can do</p>
-              <h2>
-                Everything I've had to fix <span className="mark">myself.</span>
-              </h2>
-              <p className="deck">The work I had to learn while running the company.</p>
-            </Reveal>
-            <Reveal className="bento">
-              {SKILLS.map((item, index) => (
-                <button
-                  key={item[0]}
-                  type="button"
-                  className={`tile${item[2] ? " w2" : ""}${skill === index ? " on" : ""}`}
-                  aria-pressed={skill === index}
-                  onClick={() => setSkill(index)}
-                >
-                  <span className="n">{String(index + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className="t">{item[0]}</span>
-                  </span>
-                  <span className="d">{item[1]}</span>
-                </button>
-              ))}
-            </Reveal>
-          </div>
-        </section>
 
         <section id="work" style={{ paddingTop: 0 }}>
           <div className="wrap">
@@ -1052,88 +395,102 @@ export function FixPage() {
           </div>
         </section>
 
-        <section id="blabara" style={{ paddingTop: 0 }}>
+        <GrowthRings />
+
+        <section className="story" id="story">
           <div className="wrap">
-            <Reveal className="blab">
-              <div>
-                <p className="kick">Blabara</p>
-                <h2>
-                  Stop typing. <span className="mark">Just talk.</span>
-                </h2>
-                <p className="deck">A voice-typing app I built for my brother, and the site that goes with it.</p>
-                <p>
-                  My brother was about to keep paying for a dictation app. I built him one instead, then the site to go with it. It works better than the one he was paying for.
-                </p>
+            <Reveal>
+              <p className="kick">My story</p>
+              <h2>
+                Do it right the <span className="mark">first time.</span>
+              </h2>
+              <p className="deck">How seventeen years of running my own company taught me what to fix.</p>
+              <p className="quote">"I can't sell something I haven't done myself."</p>
+            </Reveal>
+            <Reveal className="prose">
+              <p className="lead">
+                A quote that takes three hours. A website that never brings in a call. A client phoning for an ETA. For seventeen years those were my problems, and nobody was coming to fix them.
+              </p>
+              <p>
+                So I learned how to fix them myself. Since 2009,{" "}
+                <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
+                  Landscape Specialists Ltd.
+                </a>{" "}
+                has taught me how to write accurate estimates, send invoices, hire, market, sell, and do the physical work that gets a job done on time. I can't sell something I haven't done myself, so everything I quote has real work behind it.
+              </p>
+              <p>
+                We often get called in to fix other contractors' work, when they should have called us from the start. I learn a lot from other people's mistakes. I make my own too, but I stand behind my work. If my name is on it, I warranty it and I own it.
+              </p>
+              <p>
+                Same goes off site. When our template website wasn't bringing in work, I built a better one. When builders kept calling for updates, I built them a portal. When my brother was about to keep paying for a dictation app he wasn't happy with, I built him one instead.{" "}
+                <a href="https://blabara.com/" target="_blank" rel="noreferrer">
+                  Blabara
+                </a>{" "}
+                works better than the one he was paying for.
+              </p>
+              <p>
+                Now I do the same for other trades. <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.
+              </p>
+              <p className="last">I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="track">
+            {[...SKILLS, ...SKILLS].map((item, index) => (
+              <span key={`${item}-${index}`}>{item} ·</span>
+            ))}
+          </div>
+        </div>
+
+        <section id="builds">
+          <div className="wrap">
+            <Reveal>
+              <p className="kick">Other things I've built</p>
+              <h2>I build what I need, then share it.</h2>
+            </Reveal>
+            <div className="builds">
+              <article>
+                <a className="blab-shot" href="https://blabara.com/" target="_blank" rel="noreferrer">
+                  <img
+                    src="/img/blabara-ai-voice-typing-website.webp"
+                    alt="Blabara AI voice typing app website built by Ryan Pon, headline Stop typing. Just talk."
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <h3>Stop typing. Just talk.</h3>
+                <p>A voice-typing app I built after my brother got tired of paying for one that didn't work.</p>
                 <a className="pill" href="https://blabara.com/" target="_blank" rel="noreferrer">
                   Visit blabara.com <span aria-hidden="true">→</span>
                 </a>
-              </div>
-              <a className="blab-shot" href="https://blabara.com/" target="_blank" rel="noreferrer">
-                <img
-                  src="/img/blabara-ai-voice-typing-website.webp"
-                  alt="Blabara AI voice typing app website built by Ryan Pon, headline Stop typing. Just talk."
-                  width={1440}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="nextai" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <Reveal className="blab">
-              <div>
-                <p className="kick">NextAiBreakout</p>
-                <h2>
-                  I test it on <span className="mark">real work.</span>
-                </h2>
-                <p className="deck">Plain-language notes on what held up on a real job.</p>
-                <p>
-                  AI is new, and a lot of people are nervous about it. I get it, nobody likes change. NextAiBreakout is where I teach what I've learned: how I actually use AI on real jobs, explained in plain language, so you can get started without feeling lost. If it didn't hold up on a real job, I don't post it.
-                </p>
+              </article>
+              <article>
+                <a className="blab-shot" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
+                  <img
+                    src="/media/nextai-site.jpg"
+                    alt="The NextAiBreakout website, Grok Bot tips from real work."
+                    width={1170}
+                    height={1560}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <h3>I test it on real work.</h3>
+                <p>Plain-English lessons from real jobs, not hype.</p>
                 <a className="pill" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
                   Visit nextaibreakout.com <span aria-hidden="true">→</span>
                 </a>
-              </div>
-              <a className="blab-shot bots" href="https://nextaibreakout.com/" target="_blank" rel="noreferrer">
-                <img
-                  src="/media/nextai-site.jpg"
-                  alt="The NextAiBreakout website, Grok Bot tips from real work."
-                  width={1170}
-                  height={1560}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </Reveal>
+              </article>
+            </div>
           </div>
         </section>
 
-        <section className="cta" id="contact">
-          <div className="wrap">
-            <Reveal className="box">
-              <div>
-                <h2>Want a quick look at your company?</h2>
-                <p className="cta-sub">I'll look at what's leaking time or leads, and tell you straight if I can fix it.</p>
-              </div>
-              <div className="links">
-                <a className="pill lg-btn" href="/ai-for-contractors#review" data-state="idle">
-                  <LiquidFx />
-                  <span className="lg-label">Book a company review</span>
-                  <span className="lg-ico" aria-hidden="true">
-                    <span className="lg-arr">→</span>
-                  </span>
-                </a>
-                <a className="tel" href="mailto:hello@theryanpon.com?subject=Something%20needs%20fixing">
-                  hello@theryanpon.com
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <ReviewForm id="contact" sectionClassName="cta" />
+
       </main>
 
       <footer>

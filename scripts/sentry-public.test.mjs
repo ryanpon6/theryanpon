@@ -143,8 +143,8 @@ test("sentry release and environment follow Workers Builds as well as Vercel", (
 
 test("privacy page uses the approved Sentry wording", () => {
   const privacy = readFileSync(new URL("../src/routes/privacy.tsx", import.meta.url), "utf8");
-  assert.match(privacy, /Updated December 18, 2026\./);
-  assert.equal(privacy.includes("Updated December 17, 2026."), false);
+  assert.match(privacy, /Updated December 17, 2026\./);
+  assert.equal(privacy.includes("Updated December 18, 2026."), false);
   assert.match(privacy, /Fonts, hosting, and extra scripts/);
   assert.equal(privacy.includes("Fonts, hosting, and one extra script"), false);
   assert.match(privacy, /A normal visit can leave three kinds of records:/);

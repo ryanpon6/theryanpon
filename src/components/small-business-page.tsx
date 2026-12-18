@@ -4,6 +4,7 @@ import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/Li
 import { AREA_SERVED, EDMONTON_ADDRESS, PERSON_JOB_TITLE, PRACTICE_DESCRIPTION, SAME_AS } from "@/data/seo";
 import "@/fix.css";
 import "@/contractors.css";
+import "@/review-form.css";
 import "@/small-business.css";
 import "@/styles/liquid-glass.css";
 

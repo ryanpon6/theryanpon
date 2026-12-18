@@ -36,7 +36,7 @@ function PrivacyPage() {
         <div className="wrap pv-body">
           <p className="kick">Privacy</p>
           <h1>How this site treats a visit.</h1>
-          <p className="pv-updated">Updated December 18, 2026.</p>
+          <p className="pv-updated">Updated December 17, 2026.</p>
 
           <h2>Who's responsible</h2>
           <p>
