@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { BUSINESS_TYPES, sendFitQuestion } from "@/lib/review-mail";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
+import { ReviewThanks } from "@/components/review-thanks";
 import { AREA_SERVED, EDMONTON_ADDRESS, PERSON_JOB_TITLE, PRACTICE_DESCRIPTION, SAME_AS } from "@/data/seo";
 import "@/fix.css";
 import "@/contractors.css";
@@ -239,15 +240,19 @@ function FitForm() {
     const form = event.currentTarget;
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
+    const company = String(data.get("company") ?? "").trim();
+    const website = String(data.get("website") ?? "").trim();
     const contact = String(data.get("contact") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
     const businessType = String(data.get("businessType") ?? "").trim();
     const timeSink = String(data.get("timeSink") ?? "").trim();
     const companyFax = String(data.get("companyFax") ?? "");
     const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    const phone = contact.replace(/\D/g, "").length >= 7;
+    const contactPhone = contact.replace(/\D/g, "").length >= 7;
     const next: Record<string, string> = {};
     if (!name) next.name = "Add your name.";
-    if (!email && !phone) next.contact = "Add an email or a phone number.";
+    if (!company) next.company = "Add your company.";
+    if (!email && !contactPhone) next.contact = "Add an email or a phone number.";
     if (!businessType) next.businessType = "Pick a type of business.";
     if (!timeSink) next.timeSink = "Tell me what eats most of your time.";
     setErrors(next);
@@ -257,7 +262,9 @@ function FitForm() {
     setFx("sending");
     const t0 = performance.now();
     try {
-      const result = await sendFitQuestion({ data: { name, contact, businessType, timeSink, companyFax } });
+      const result = await sendFitQuestion({
+        data: { name, contact, businessType, timeSink, companyFax, company, website, phone },
+      });
       const left = 1200 - (performance.now() - t0);
       if (left > 0) await new Promise((resolve) => setTimeout(resolve, left));
       if (result.ok) {
@@ -283,6 +290,10 @@ function FitForm() {
 
   return (
     <form className="review sb-fit" id="ask-form" onSubmit={onSubmit} noValidate>
+      {sent ? (
+        <ReviewThanks />
+      ) : (
+        <>
       <p className="review-pill">Step 1</p>
       <h2>Not sure yet? Ask if AI fits your business.</h2>
       <p className="review-lead">No meeting. I read it myself and tell you straight whether it fits.</p>
@@ -295,9 +306,28 @@ function FitForm() {
         {errors.name ? <small>{errors.name}</small> : null}
       </label>
       <label>
+        Company
+        <input name="company" autoComplete="organization" required aria-invalid={errors.company ? true : undefined} />
+        {errors.company ? <small>{errors.company}</small> : null}
+      </label>
+      <label>
+        Company website
+        <input name="website" inputMode="url" autoComplete="url" aria-describedby="ask-website-hint" />
+        <span className="review-hint" id="ask-website-hint">
+          Optional, leave blank if you don't have one yet
+        </span>
+      </label>
+      <label>
         Email or phone
         <input name="contact" autoComplete="email" required aria-invalid={errors.contact ? true : undefined} />
         {errors.contact ? <small>{errors.contact}</small> : null}
+      </label>
+      <label>
+        Phone
+        <input name="phone" type="tel" autoComplete="tel" aria-describedby="ask-phone-hint" />
+        <span className="review-hint" id="ask-phone-hint">
+          Optional
+        </span>
       </label>
       <label>
         Type of business
@@ -336,12 +366,11 @@ function FitForm() {
           <LiquidCheck />
         </span>
       </button>
+        </>
+      )}
       <span className="lg-sr" role="status" aria-live="polite">
         {fx === "sent" ? "Sent" : ""}
       </span>
-      <p className="review-note" role="status">
-        Thanks. I'll reply personally within 48 hours.
-      </p>
       <p className="review-note">
         I'll only use this to reply to you. <a href="/privacy">See the privacy page.</a>
       </p>
