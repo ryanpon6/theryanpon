@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
+import { ReviewThanks } from "@/components/review-thanks";
 import { BUSINESS_TYPES, REVIEW_TRADES, sendReviewRequest } from "@/lib/review-mail";
 import "@/review-form.css";
 import "@/styles/liquid-glass.css";
@@ -75,11 +76,16 @@ export function ReviewForm({
   }
 
   const label = sent ? "Sent" : pending ? "Sending" : "Book a company review";
+  const websiteHintId = `${id}-website-hint`;
 
   return (
     <section className={sectionClassName} id={id}>
       <div className="wrap">
         <form className="review" onSubmit={onSubmit} noValidate>
+          {sent ? (
+            <ReviewThanks />
+          ) : (
+            <>
           <p className="review-pill">Paid, fixed price: $795 + GST</p>
           <h2>
             Book a company review. <span>$795 + GST.</span>
@@ -100,7 +106,10 @@ export function ReviewForm({
           </label>
           <label>
             Company website
-            <input name="website" inputMode="url" autoComplete="url" placeholder="yourcompany.ca" />
+            <input name="website" inputMode="url" autoComplete="url" aria-describedby={websiteHintId} />
+            <span className="review-hint" id={websiteHintId}>
+              Optional, leave blank if you don't have one yet
+            </span>
           </label>
           <label>
             Email
@@ -167,10 +176,11 @@ export function ReviewForm({
               <LiquidCheck />
             </span>
           </button>
+            </>
+          )}
           <span className="lg-sr" role="status" aria-live="polite">
             {fx === "sent" ? "Sent" : ""}
           </span>
-          {sent ? <p className="review-note">Thanks, got it.</p> : null}
           <p className="review-note">
             I'll only use this to reply about your review. <a href="/privacy">See the privacy page.</a>
           </p>
