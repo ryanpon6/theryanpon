@@ -416,20 +416,12 @@ export function FixPage() {
                 <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
                   Landscape Specialists Ltd.
                 </a>{" "}
-                has taught me how to write accurate estimates, send invoices, hire, market, sell, and do the physical work that gets a job done on time. I can't sell something I haven't done myself, so everything I quote has real work behind it.
+                taught me estimates, invoices, hiring, marketing, and the work on site. I can't sell something I haven't done myself.
               </p>
               <p>
-                We often get called in to fix other contractors' work, when they should have called us from the start. I learn a lot from other people's mistakes. I make my own too, but I stand behind my work. If my name is on it, I warranty it and I own it.
-              </p>
-              <p>
-                Same goes off site. When our template website wasn't bringing in work, I built a better one. When builders kept calling for updates, I built them a portal. When my brother was about to keep paying for a dictation app he wasn't happy with, I built him one instead.{" "}
-                <a href="https://blabara.com/" target="_blank" rel="noreferrer">
-                  Blabara
-                </a>{" "}
-                works better than the one he was paying for.
-              </p>
-              <p>
-                Now I do the same for other trades. <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.
+                When the template site wasn't bringing work in, I built a better one. When my brother was stuck paying for a dictation app, I built{" "}
+                <a href="https://blabara.com/" target="_blank" rel="noreferrer">Blabara</a>. Now I do the same for other trades.{" "}
+                <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.
               </p>
               <p className="last">I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
             </Reveal>

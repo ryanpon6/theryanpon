@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { INQUIRIES, INQ_MAX } from "@/data/inquiries";
 import { OfferLadder } from "@/components/offer-ladder";
 import { ReviewForm } from "@/components/review-form";
@@ -12,30 +12,6 @@ import "@/styles/liquid-glass.css";
 const URL = `${SITE}ai-for-contractors`;
 const MAIL_HREF = "mailto:hello@theryanpon.com?subject=Help%20for%20my%20trades%20business";
 
-// Hero headline endings: paperwork for the buried, the rest for owners who need more work.
-const H_WORDS = ["paperwork", "follow-up", "marketing", "next job", "paperwork"];
-
-const WORDS = ["estimates.", "timesheets.", "bookkeeping.", "scheduling.", "website.", "estimates."];
-
-// Before → now. Each card flips on scroll (desktop), on hover, or on tap.
-const CARDS = [
-  ["A quote that takes three hours.", "Estimate templates that go out the same day."],
-  ["Timesheets texted in, added up by hand.", "Hours logged by the crew, totalled for your bookkeeper."],
-  ["A shoebox of receipts every month-end.", "Invoices and receipts sorted into your books."],
-  ["Scheduling by phone call at 9 p.m.", "The crew gets tomorrow's schedule automatically."],
-  ['"Where\'s my lot at?" ten times a day.', "Builders check a live portal themselves."],
-  ["A website that never brings in a call.", "A full site build that ranks and brings in work."],
-] as const;
-
-// Scatter positions in the card field (% of field), and tilt.
-const SCATTER = [
-  [0, 2, -5],
-  [34, 8, 3],
-  [68, 0, -2],
-  [2, 52, 3],
-  [35, 58, -4],
-  [67, 50, 5],
-] as const;
 
 // Real Google figures go here when you have them, e.g. { value: "1,240", label: "Google search impressions, first month" }.
 // The strip stays hidden while this list is empty.
@@ -54,7 +30,7 @@ const PROOF = [
   },
   {
     name: "Builder portal",
-    href: `${SITE}#contact`,
+    href: "#portal",
     body: "Live job tracking my builders check instead of phoning me.",
   },
   {
@@ -66,40 +42,43 @@ const PROOF = [
 
 const TRADES = ["Landscaping", "Excavation", "Concrete", "Framing", "Roofing", "Electrical", "Plumbing", "HVAC", "Home builders"];
 
-// Practical HVAC outcomes. No prices, no tool names, no claimed client results.
-const HVAC = [
-  {
-    kicker: "Reminders",
-    title: "Filter and tune\u2011up follow\u2011ups",
-    body: "Filter size and unit info stay on each customer's file. Filter-change reminders go out when they're due, and spring A/C and fall furnace tune-ups get a nudge to book.",
-  },
-  {
-    kicker: "Commercial",
-    title: "Maintenance across buildings",
-    body: "Unit lists, filter specs and the recurring maintenance dates for every building sit in one place, instead of a spreadsheet someone has to keep current by hand.",
-  },
-  {
-    kicker: "Office",
-    title: "Parts, quotes and portals",
-    body: "Part numbers go on the work order. Maintenance quotes and work orders get written from the visit. Invoices get built and uploaded to the commercial customer's portal.",
-  },
-] as const;
 
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
-  ["Can you build my website too?", "Yes. After the review you can pick a Website Rebuild on its own, or include it in Core with a full custom CRM. Either way it is designed for your trade, written to explain your work, and set up to show on Google."],
-  ["Can you build a CRM for my company?", "Yes. After the review you can pick an Entry-Level CRM, or go to Core for a full custom CRM: one place for leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
-  ["What does it cost?", "The Company Review is a fixed $795 + GST: about 2.5 hours on site, plus a written plan. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. After the review, I quote the rest around what your company actually needs, so you see the full price before you commit. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits."],
-  ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. Year-1 Care Plan is included with Core, and renewal after year 1 is optional. On-site support is booked per visit. Website upkeep, SEO and AI are optional add-ons if you want them."],
-  ["What do I own?", "You own your website, your domain and your data. The CRM is a lifetime licence, with no monthly fee from me. I keep the underlying code. Year-1 Care Plan is included with Core. Renewal after year 1 is optional."],
+  ["Can you build my website too?", "Yes. A website is part of Core: designed for your trade, written to explain your work, and set up to show on Google."],
+  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours."],
+  ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
+  ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit, and website upkeep and local SEO are optional add-ons if you want them."],
+  ["What do I own?", "You own your website, your domain and your data. You can use your CRM for life: a lifetime licence, no monthly fee."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
-  ["How long does setup take?", "A Website Rebuild or an Entry-Level CRM is usually running within a few weeks. Core takes longer. I tell you the timing before you commit."],
-  ["Do you work outside Edmonton?", "Yes. I meet in person across Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. The Company Review includes travel across Edmonton and the Henday ring. Outside it, travel is $1.00/km + GST. I also work with contractors in Calgary, and the rest of Alberta and Canada, remotely."],
+  ["How long does setup take?", "Most single systems, like estimate templates or timesheets, are running within a few weeks."],
+  ["Do you work outside Edmonton?", "Yes. I meet in person across Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc and Nisku. I also work with contractors in Calgary, and the rest of Alberta and Canada, remotely."],
   ["What's a CRM, and do I need one?", "It's one app for your customers, schedule, quotes, invoices and crew pay. If you have recurring customers and anyone working besides you, you already run one; it's just spread across texts, spreadsheets and paper."],
   ["Will my crews actually use it?", "It's built for phones first, with big buttons, and it keeps working on weak signal: check-ins and photos save on the phone and send when signal comes back."],
   ["Can it handle subcontractors, not just employees?", "Yes, that's how I built it. Subs get their own app with their route and their pay. They never see your customer's phone number, email or your prices, and it tracks their WCB clearance and insurance dates."],
 ] as const;
+
+const QUESTIONS: { q: string; a: string; tags?: string[] }[] = [
+  { q: "Business not growing?", a: "The work's good. The phone just isn't ringing enough." },
+  {
+    q: "Stuck on the boring stuff that still has to get done?",
+    a: "The jobs nobody wants, every single week:",
+    tags: ["Estimating", "Scheduling", "Inventory checks", "Accounting", "Invoicing", "Payroll", "And more"],
+  },
+  { q: "Need more hours in the day?", a: "Office work after the crew goes home." },
+  { q: "Feeling burnt out?", a: "Running the crew and the office is two full-time jobs." },
+];
+
+const LOTS = [
+  { address: "76 Keswick Drive", cost: "$412k", margin: "18%", steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"] },
+  { address: "88 Keswick Drive", cost: "$398k", margin: "16%", steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"] },
+  { address: "14 Keswick Way", cost: "$455k", margin: "12%", steps: ["Excavation", "Forms set", "Concrete poured", "Rough grade", "Final walk"] },
+  { address: "22 Keswick Close", cost: "$470k", margin: "19%", steps: ["Permits", "Foundation", "Framing", "Mechanical", "Occupancy"] },
+  { address: "141 Keswick Boulevard", cost: "$510k", margin: "21%", steps: ["Excavation", "Foundation", "Framing", "Mechanical", "Occupancy"] },
+] as const;
+
+const DELAYS = ["Trade", "Supplier", "Weather", "Permit"] as const;
 
 const LAWN_SCREENS = [
   {
@@ -179,7 +158,7 @@ const SCHEMA = {
             url: `${URL}#review`,
             itemOffered: { "@type": "Service", name: "Company Review", provider: { "@id": `${SITE}#ryan` } },
           },
-          ...[...LADDER_SERVICES, ...HVAC.map((item) => item.title)].map((name) => ({
+          ...LADDER_SERVICES.map((name) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name },
           })),
@@ -250,146 +229,6 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
-/** Scroll progress (0–1) through a tall section whose child is sticky. */
-function useStageProgress(ref: RefObject<HTMLElement | null>, active: boolean) {
-  const [p, setP] = useState(0);
-  useEffect(() => {
-    if (!active) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const el = ref.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const run = el.offsetHeight - window.innerHeight;
-      setP(run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [ref, active]);
-  return p;
-}
-
-function CardField() {
-  const reduce = useReducedMotion();
-  const [wide, setWide] = useState(false);
-  const [tapped, setTapped] = useState<Record<number, boolean>>({});
-  const stage = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 861px)");
-    setWide(mq.matches);
-    const on = () => setWide(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-
-  const animated = wide && !reduce;
-  const p = useStageProgress(stage, animated);
-  const n = CARDS.length;
-  const stacked = animated && p > 0.82;
-  const flippedCount = CARDS.filter((_, i) => tapped[i] || (animated && p > 0.08 + (i / n) * 0.66)).length;
-
-  return (
-    <section ref={stage} className={`fp-stage${animated ? " is-animated" : ""}`} aria-label="Before and after">
-      <div className="fp-sticky">
-        <div className="wrap fp-grid">
-          <div className="fp-copy">
-            <p className="kick">Edmonton · Contractor since 2009</p>
-            <h1>
-              <span className="vh">The job's done. The paperwork, the follow-up, the marketing and the next job aren't.</span>
-              <span aria-hidden="true">
-                The job's done.{" "}
-                <span className="fp-accent">
-                  The{" "}
-                  <span className="fp-h-rot">
-                    <span className="fp-h-track">
-                      {H_WORDS.map((w, i) => (
-                        <span key={`${w}-${i}`}>{w}</span>
-                      ))}
-                    </span>
-                  </span>
-                </span>{" "}
-                isn't.
-              </span>
-            </h1>
-            <p className="fp-rot-line">
-              I automate your{" "}
-              <span className="fp-rot" aria-hidden="true">
-                <span className="fp-rot-track">
-                  {WORDS.map((w, i) => (
-                    <span key={`${w}-${i}`}>{w}</span>
-                  ))}
-                </span>
-              </span>
-              <span className="vh">estimates, timesheets, bookkeeping, scheduling and website.</span>
-            </p>
-            <p className="fp-sub">
-              Buried in paperwork, or need more work coming in? Every card is a problem I had running my own landscaping crew.{" "}
-              <span className={animated ? undefined : "vh"}>Scroll and watch them flip.</span>
-              <span className={animated ? "vh" : undefined}>Tap one to see what it looks like now.</span> I'll do the same for your trade.
-            </p>
-            <p className="fp-alt">
-              <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
-            </p>
-            <div className="fp-meter" aria-hidden="true">
-              <span className="fp-meter-bar">
-                <i style={{ width: `${(flippedCount / n) * 100}%` }} />
-              </span>
-              <b>
-                {flippedCount} of {n} fixed
-              </b>
-            </div>
-          </div>
-
-          <div className={`fp-field${stacked ? " is-stacked" : ""}`}>
-            {CARDS.map(([before, now], i) => {
-              const flipped = !!tapped[i] || (animated && p > 0.08 + (i / n) * 0.66);
-              const [x, y, r] = SCATTER[i];
-              const style = animated
-                ? stacked
-                  ? { left: "34%", top: `${24 + i * 2.2}%`, rotate: `${(i % 2 ? 1 : -1) * (i * 0.8)}deg`, zIndex: i + 1 }
-                  : { left: `${x}%`, top: `${y}%`, rotate: `${r}deg`, zIndex: i + 1 }
-                : undefined;
-              return (
-                <button
-                  key={before}
-                  type="button"
-                  className={`fp-card${flipped ? " is-flipped" : ""}`}
-                  style={style}
-                  aria-pressed={flipped}
-                  aria-label={`Before: ${before} Now: ${now}`}
-                  onClick={() => setTapped((t) => ({ ...t, [i]: !t[i] }))}
-                >
-                  <span className="fp-in">
-                    <span className={`fp-face fp-front${i % 2 ? " alt" : ""}`}>
-                      <span className="fp-tag bad">Before</span>
-                      <span className="fp-text">{before}</span>
-                    </span>
-                    <span className={`fp-face fp-back${i % 2 ? " alt" : ""}`}>
-                      <span className="fp-tag">Now</span>
-                      <span className="fp-text">{now}</span>
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function BeforeAfter() {
   const [x, setX] = useState(50);
   return (
@@ -445,6 +284,331 @@ function Terrain() {
     <div className="ct-terrain" aria-hidden="true">
       {Canvas ? <Canvas /> : null}
     </div>
+  );
+}
+
+function QuestionHero() {
+  const reduce = useReducedMotion();
+  const [on, setOn] = useState([false, false, false, false]);
+  const count = on.filter(Boolean).length;
+  return (
+    <section className="qh" aria-labelledby="qh-title">
+      <div className="wrap">
+        <p className="kick">Edmonton · Contractor since 2009</p>
+        <h1 id="qh-title">
+          Running a trade? <span className="qh-accent">Sound familiar?</span>
+        </h1>
+        <p className="fp-sub">Tap any that sound like you. No sign-up, nothing to download.</p>
+        <p className="fp-alt">
+          <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
+        </p>
+        <div className="qh-grid">
+          {QUESTIONS.map((item, index) => (
+            <button
+              key={item.q}
+              type="button"
+              className={on[index] ? "is-on" : ""}
+              aria-pressed={on[index]}
+              onClick={() => setOn((current) => current.map((value, i) => (i === index ? !value : value)))}
+            >
+              <span className="qh-top">
+                <span className="qh-n">{String(index + 1).padStart(2, "0")}</span>
+                <span className="qh-pill">{on[index] ? "✓ That's me" : "Tap if this is you"}</span>
+              </span>
+              <span className="qh-q">{item.q}</span>
+              <span className="qh-a">{item.a}</span>
+              {item.tags ? (
+                <span className="qh-tags">
+                  {item.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </span>
+              ) : null}
+            </button>
+          ))}
+        </div>
+        {count === 0 ? (
+          <p className="qh-empty">Tap one above and the fix shows up here.</p>
+        ) : (
+          <div className={`qh-fix${reduce ? "" : " is-in"}`}>
+            <p className="qh-count">{count === 4 ? "All four. Here's the fix." : `${count} of 4 sound like you. Here's the fix.`}</p>
+            <h2>Now it can all run together.</h2>
+            <p>
+              Whether you own the company or run its projects: keep the work you've got with less effort, or take on more without adding hours. Fewer mistakes, the same result every time, and money saved.
+            </p>
+            <div className="qh-actions">
+              <a className="pill" href="#review">
+                Book a fixed-price review <span aria-hidden="true">→</span>
+              </a>
+              <a className="ghost" href="#flip-paper">
+                See how it works ↓
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function PortalCompare() {
+  const [x, setX] = useState(50);
+  const rows = [
+    ["18", "12", "14", "$9.4M"],
+    ["24", "11", "16", "$12.8M"],
+    ["15", "10", "12", "$7.6M"],
+    ["21", "13", "18", "$11.2M"],
+    ["16", "11", "15", "$8.1M"],
+  ];
+  return (
+    <div className="pba" style={{ ["--x" as string]: `${x}%` }}>
+      <div className="pba-before">
+        <div className="pba-thread" aria-hidden="true">
+          <p className="them">Any update on 76 Keswick?</p>
+          <p className="me">Checking with the super</p>
+          <p className="them">Is rough grade done?</p>
+          <p className="them">Need it for the walkthrough Fri</p>
+          <p className="me">Let me call you back</p>
+          <p className="them huh">???</p>
+        </div>
+        <span className="pba-sample">Sample texts</span>
+      </div>
+      <div className="pba-after">
+        <div className="pba-dash">
+          <p className="pba-tag">Sample data</p>
+          <div className="pba-filters">
+            <span>
+              City <b>Edmonton</b>
+            </span>
+            <span>
+              Supervisor <b>All supervisors</b>
+            </span>
+          </div>
+          <div className="pba-stats">
+            <article>
+              <span>Sold · 30 days</span>
+              <b>75</b>
+              <small>Closed this month</small>
+            </article>
+            <article>
+              <span>Waiting on permit</span>
+              <b>57</b>
+              <small>Needs a city sign-off</small>
+            </article>
+          </div>
+          <ul>
+            {rows.map((row, index) => (
+              <li key={row.join("-")} className={index === 1 ? "on" : ""}>
+                {row.map((cell, cellIndex) => (
+                  <span key={cell}>
+                    <b>{cell}</b>
+                    <small>{["In build", "Permits", "Sold 30D", "Cost"][cellIndex]}</small>
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <span className="pba-pill l">Before</span>
+      <span className="pba-pill r">After</span>
+      <span className="pba-line" aria-hidden="true" />
+      <span className="pba-handle" aria-hidden="true">
+        ‹ ›
+      </span>
+      <input type="range" min={0} max={100} value={x} aria-label="Compare before and after" onChange={(event) => setX(Number(event.target.value))} />
+    </div>
+  );
+}
+
+function PortalDemo({
+  lot,
+  setLot,
+  done,
+  setDone,
+  hold,
+  setHold,
+}: {
+  lot: number;
+  setLot: (index: number) => void;
+  done: Record<string, boolean>;
+  setDone: (value: Record<string, boolean>) => void;
+  hold: (string | null)[];
+  setHold: (value: (string | null)[]) => void;
+}) {
+  const [tone, setTone] = useState<"tangerine" | "mint">("tangerine");
+  const [onlyHeld, setOnlyHeld] = useState(false);
+  const visible = LOTS.map((item, index) => ({ item, index })).filter(({ index }) => !onlyHeld || hold[index]);
+  const current = LOTS[lot];
+  const checked = current.steps.map((_, index) => Boolean(done[`${lot}-${index}`]));
+  const doneCount = checked.filter(Boolean).length;
+  const nextIndex = checked.findIndex((on) => !on);
+  const next = nextIndex === -1 ? "Clear to close" : current.steps[nextIndex];
+  const reason = hold[lot];
+  const ring = 2 * Math.PI * 34;
+  const ringOffset = ring * (1 - doneCount / current.steps.length);
+
+  function toggle(index: number) {
+    const key = `${lot}-${index}`;
+    setDone({ ...done, [key]: !done[key] });
+  }
+
+  function setReason(reasonName: string) {
+    setHold(hold.map((value, index) => (index === lot ? (value === reasonName ? null : reasonName) : value)));
+  }
+
+  function toggleFilter() {
+    const nextOn = !onlyHeld;
+    setOnlyHeld(nextOn);
+    if (nextOn && !hold[lot]) {
+      const first = hold.findIndex(Boolean);
+      if (first >= 0) setLot(first);
+    }
+  }
+
+  return (
+    <div className={`dash tone-${tone}`}>
+      <div className="dash-top">
+        <p className="dash-brand">Keswick</p>
+        <div className="dash-tools">
+          <label>
+            <span className="vh">Address</span>
+            <select
+              value={visible.some(({ index }) => index === lot) ? lot : ""}
+              onChange={(event) => {
+                if (event.target.value !== "") setLot(Number(event.target.value));
+              }}
+            >
+              {visible.length === 0 && <option value="">No houses held up</option>}
+              {visible.map(({ item, index }) => (
+                <option key={item.address} value={index}>
+                  {item.address}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="button" className={onlyHeld ? "filter on" : "filter"} aria-pressed={onlyHeld} onClick={toggleFilter}>
+            Filter
+          </button>
+        </div>
+        <div className="tones" role="group" aria-label="Panel color">
+          <button type="button" className={tone === "tangerine" ? "on" : ""} onClick={() => setTone("tangerine")}>
+            Tangerine
+          </button>
+          <button type="button" className={tone === "mint" ? "on" : ""} onClick={() => setTone("mint")}>
+            Mint
+          </button>
+        </div>
+        <span className="live">
+          <i /> Live
+        </span>
+      </div>
+      <div className="dash-grid">
+        <div className="dash-side">
+          <article>
+            <span>Houses open</span>
+            <b>{LOTS.length}</b>
+            <small>In Keswick</small>
+          </article>
+          <article>
+            <span>This lot</span>
+            <div className="ring-wrap">
+              <svg viewBox="0 0 84 84" aria-hidden="true">
+                <circle cx="42" cy="42" r="34" />
+                <circle cx="42" cy="42" r="34" style={{ strokeDasharray: ring, strokeDashoffset: ringOffset }} />
+              </svg>
+              <b>
+                {doneCount}
+                <small>/{current.steps.length}</small>
+              </b>
+            </div>
+          </article>
+          <article>
+            <span>Held up by</span>
+            <div className="reasons">
+              {DELAYS.map((reasonName) => (
+                <button key={reasonName} type="button" className={reason === reasonName ? "on" : ""} onClick={() => setReason(reasonName)}>
+                  {reasonName}
+                </button>
+              ))}
+            </div>
+          </article>
+        </div>
+        <article className="hero-card">
+          <span>Address</span>
+          <h3>{current.address}</h3>
+          <p className={reason ? "late" : ""}>{reason ? `Delayed · ${reason}` : "On schedule"}</p>
+          <p className="next">
+            Next <b>{next}</b>
+          </p>
+          <div className="money">
+            <div>
+              <span>Cost of build</span>
+              <b>{current.cost}</b>
+            </div>
+            <div>
+              <span>Profit margin</span>
+              <b>{current.margin}</b>
+            </div>
+          </div>
+          <div className="meter" aria-hidden="true">
+            <i style={{ width: `${(doneCount / current.steps.length) * 100}%` }} />
+          </div>
+        </article>
+        <article className="checks">
+          <span>Site supervisor</span>
+          <ul>
+            {current.steps.map((label, index) => (
+              <li key={label}>
+                <button type="button" className={checked[index] ? "on" : ""} aria-pressed={checked[index]} onClick={() => toggle(index)}>
+                  <i aria-hidden="true">{checked[index] ? "✓" : ""}</i>
+                  {label}
+                </button>
+                <em style={{ width: checked[index] ? "100%" : "14%" }} />
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  );
+}
+
+function BuilderPortal() {
+  const [open, setOpen] = useState(false);
+  const [lot, setLot] = useState(0);
+  const [done, setDone] = useState<Record<string, boolean>>({});
+  const [hold, setHold] = useState<(string | null)[]>([null, null, "Permit", null, null]);
+  return (
+    <section id="portal">
+      <div className="wrap">
+        <p className="kick">For home builders</p>
+        <h2>
+          Stop chasing your crew. <span className="mark">See the details.</span>
+        </h2>
+        <p className="portal-lead">
+          Owners and project managers shouldn't have to call their own people for an answer. The supervisor checks the work off and that house updates live. If a trade, a supplier, the weather, or a permit holds it up, the lot shows what got missed and why.
+        </p>
+        <figure className="mock-shot">
+          <img src="/img/lotbook-company-mock.png" alt="Mockup of the company dashboard: cities, supervisors, permits, sales, and cost of builds." width={1360} height={820} />
+          <figcaption>Mockup only. The live dashboard and house portal are private. The real one is more detailed, and I don't share a client's information.</figcaption>
+        </figure>
+        <div className="portal-actions">
+          <a className="ghost portal-ask" href="#review">
+            Ask about a portal <span aria-hidden="true">→</span>
+          </a>
+          <button type="button" className="ghost" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+            {open ? "Hide the live demo" : "See the live demo"}
+          </button>
+        </div>
+        {open ? (
+          <>
+            <PortalCompare />
+            <PortalDemo lot={lot} setLot={setLot} done={done} setDone={setDone} hold={hold} setHold={setHold} />
+          </>
+        ) : null}
+      </div>
+    </section>
   );
 }
 
@@ -505,7 +669,7 @@ export function ContractorsPage() {
       </header>
 
       <main>
-        <CardField />
+        <QuestionHero />
 
         <div className="marquee fp-marquee" aria-hidden="true">
           <div className="track">
@@ -580,31 +744,6 @@ export function ContractorsPage() {
 
         <OfferLadder />
 
-        <section className="ct-solo">
-          <div className="wrap">
-            <Reveal className="ct-solo-grid">
-              <div>
-                <p className="kick">No team. No sales pitch.</p>
-                <h2>
-                  Just me, <span className="mark" style={{ whiteSpace: "nowrap" }}>one-on-one.</span>
-                </h2>
-              </div>
-              <div className="ct-solo-copy">
-                <p className="lead">
-                  I work by myself, so I take 100% ownership of everything I set up. There's no sales team and no hand-off to someone you've never met.
-                </p>
-                <p>
-                  Think of it as one-on-one mentorship. I want your business to succeed, because your results become my portfolio and your referrals bring me my next client. It's the same way I built my landscaping business.
-                </p>
-                <ul className="ct-promises">
-                  <li>No added costs after setup</li>
-                  <li>100% ownership, one person</li>
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
         <section className="ct-about" id="about-ryan">
           <div className="wrap">
             <Reveal className="ct-about-grid">
@@ -658,7 +797,7 @@ export function ContractorsPage() {
 
             <Reveal className="ct-links">
               {PROOF.map((item) => (
-                <a key={item.name} className="ct-link" href={item.href} target={item.href.startsWith(SITE) ? undefined : "_blank"} rel="noreferrer">
+                <a key={item.name} className="ct-link" href={item.href} target={item.href.startsWith("http") && !item.href.startsWith(SITE) ? "_blank" : undefined} rel="noreferrer">
                   <b>
                     {item.name} <span aria-hidden="true">↗</span>
                   </b>
@@ -684,11 +823,11 @@ export function ContractorsPage() {
                     </div>
                     <div>
                       <b>about 5×</b>
-                      <span>the 2021 to 2025 average</span>
+                      <span>the 2021–2025 average</span>
                     </div>
                     <div>
                       <b>about 26</b>
-                      <span>a year on the old template, 2021 to 2025</span>
+                      <span>a year on the old template, 2021–2025</span>
                     </div>
                   </div>
                 </div>
@@ -718,66 +857,7 @@ export function ContractorsPage() {
               <p className="ct-ba-foot">Not just a new look. The old template averaged about 26 inquiries a year. The new site has 139 inquiries in 2026, and that count does not include phone calls.</p>
             </Reveal>
           </div>
-        </section>
-
-        <section id="crm" className="ct-solo">
-          <div className="wrap">
-            <Reveal className="ct-solo-grid">
-              <div>
-                <p className="kick">Who needs a CRM?</p>
-                <h2>
-                  One place for every <span className="mark" style={{ whiteSpace: "nowrap" }}>customer.</span>
-                </h2>
-              </div>
-              <div className="ct-solo-copy">
-                <p className="lead">
-                  A CRM keeps each customer's details, quotes and notes together. You need one when that info gets lost between people. Sales promised it, but it wasn't in the quote. The crew never got the notes.
-                </p>
-                <p>
-                  When I sold solar, I used a big all-in-one CRM for two years. I only needed part of it, and the extra features got in the way. So I build yours around how your company already works. Already using a job app you like? I'll build around it instead of replacing it.
-                </p>
-                <p>Working solo on quick one-off jobs? You probably don't need one. Signs you do:</p>
-                <ul className="ct-promises">
-                  <li>More than one person deals with each customer</li>
-                  <li>Weeks between first call and signed quote</li>
-                  <li>Leads and follow-ups slip</li>
-                  <li>Repeat or seasonal customers who need reminders</li>
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="ct-who">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">Who this is for</p>
-              <p className="ct-who-text">
-                Landscapers, excavation and grading, concrete, framers, roofers, electricians, plumbers, <a href="#hvac">HVAC</a>, home builders and small developers in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, Nisku and Calgary. Any size, from one crew up, with the owner still involved in the day-to-day.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="hvac" aria-labelledby="hvac-title">
-          <div className="wrap">
-            <Reveal>
-              <p className="kick">For HVAC shops</p>
-              <h2 id="hvac-title">The service file, the season, the paperwork.</h2>
-              <p className="ct-lede">
-                Three jobs for a heating and cooling company: who is due for a filter or a tune-up, which units are due at which building, and the paperwork after the truck is back.
-              </p>
-            </Reveal>
-            <Reveal className="ct-hvac-grid">
-              {HVAC.map((item) => (
-                <article key={item.title} className="ct-hvac-card">
-                  <span className="ct-hvac-kicker">{item.kicker}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </article>
-              ))}
-            </Reveal>
-          </div>
+          <BuilderPortal />
         </section>
 
         <section id="faq">
@@ -803,7 +883,7 @@ export function ContractorsPage() {
               <Terrain />
               <div className="ct-box-copy">
                 <h2>
-                  Hand me <span className="mark">your worst card.</span>
+                  Which one is costing you <span className="mark">the most?</span>
                 </h2>
                 <p className="ct-cta-sub">Tell me the one thing that eats the most time every week. I'll tell you honestly whether I can fix it.</p>
               </div>
@@ -819,7 +899,7 @@ export function ContractorsPage() {
           </div>
         </section>
 
-        <ReviewForm />
+        <ReviewForm lead="I look at how your office runs and hand you a list of what to fix first. The review is a paid, fixed price: $795 + GST. Half ($397.50 + GST) is credited once if you build with me within 30 days." />
       </main>
 
       <footer>
