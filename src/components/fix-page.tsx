@@ -8,7 +8,7 @@ import "@/fix.css";
 import "@/section2.css";
 import "@/styles/liquid-glass.css";
 
-const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "busywork."];
+const WORDS = ["websites.", "quotes.", "projects.", "marketing.", "sales.", "apps.", "scaling businesses."];
 
 
 
@@ -215,11 +215,17 @@ export function FixPage() {
       frame = 0;
       if (media.matches) {
         hero.style.setProperty("--p", "0");
+        hero.style.setProperty("--w", "0");
+        hero.classList.remove("is-tall");
         return;
       }
       const max = hero.offsetHeight - window.innerHeight;
-      const next = max <= 0 ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / max));
-      hero.style.setProperty("--p", next.toFixed(4));
+      const progress = max <= 0 ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / max));
+      hero.style.setProperty("--p", progress.toFixed(4));
+      const wordProgress = Math.min(1, Math.max(0, (progress - 0.06) / 0.62));
+      const wordIndex = Math.min(WORDS.length - 1, Math.floor(wordProgress * WORDS.length));
+      hero.style.setProperty("--w", String(wordIndex));
+      hero.classList.toggle("is-tall", wordIndex === WORDS.length - 1);
     };
     const onScroll = () => {
       if (frame) return;
@@ -236,11 +242,6 @@ export function FixPage() {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
-
-  // Full word track renders after mount, so crawlers read one clean H1 instead of the repeated word list.
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
 
   return (
     <div className="fix home">
@@ -295,12 +296,20 @@ export function FixPage() {
               <h1>
                 <span className="vh">Ryan Pon · Edmonton · Entrepreneur since 2009. </span>
                 <span className="hero-fix">I fix</span>{" "}
-                <span className="vh">websites, quotes, projects, marketing, sales, apps and busywork.</span>
+                <span className="vh">websites, quotes, projects, marketing, sales, apps and scaling businesses.</span>
                 <span className="rot" aria-hidden="true">
-                  <span className={`rot-track${mounted ? "" : " still"}`}>
-                    {(mounted ? [...WORDS, WORDS[0]] : [WORDS[0]]).map((item, index) => (
-                      <span key={`${item}-${index}`}>{item}</span>
-                    ))}
+                  <span className="rot-track">
+                    {WORDS.map((word) =>
+                      word === "scaling businesses." ? (
+                        <span key={word} className="tall">
+                          scaling
+                          <br />
+                          businesses.
+                        </span>
+                      ) : (
+                        <span key={word}>{word}</span>
+                      ),
+                    )}
                   </span>
                 </span>
               </h1>
@@ -315,20 +324,7 @@ export function FixPage() {
                 decoding="async"
               />
             </div>
-            <div className="hero-ui">
-              <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} />
-              <p className="sub">
-                The small, overlooked things that quietly slow a business down. They add up, and a lot of them can be automated now.
-              </p>
-              <div className="hero-actions">
-                <a className="pill" href="#work">
-                  See what I fix
-                </a>
-                <a className="ghost" href="#story">
-                  My story
-                </a>
-              </div>
-            </div>
+            <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} />
           </div>
         </section>
 

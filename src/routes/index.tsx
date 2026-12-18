@@ -12,6 +12,7 @@ export const Route = createFileRoute("/")({
       { rel: "canonical", href: "https://theryanpon.com/" },
       { rel: "preload", as: "image", href: "/img/hero-background-crisp.webp" },
       { rel: "preload", as: "image", href: "/img/hero-foreground-crisp.webp" },
+      { rel: "preload", as: "image", href: "/img/ryan-pon-signature.webp" },
     ],
   }),
   component: Home,
