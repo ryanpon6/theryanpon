@@ -279,7 +279,7 @@ export function AboutPage() {
                   Start with a <span className="mark">Company Review.</span>
                 </h2>
                 <p className="ab-cta-body">
-                  A fixed-price look at how your company runs today, and a plain-English list of what to fix first. $795 + GST. Half ($397.50 + GST) is credited once if you build with me within 30 days.
+                  A fixed-price look at how your company runs today: about 2.5 hours on site, plus a written plan of what to fix first. $795 + GST. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits.
                 </p>
                 <p className="ab-cta-sub">Tell me the one thing that eats the most time every week. I'll tell you honestly whether I can fix it.</p>
               </div>

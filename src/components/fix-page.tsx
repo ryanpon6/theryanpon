@@ -161,7 +161,7 @@ const SCHEMA = {
         "Custom CRM for contractors",
         "Crew scheduling",
         "Estimating and invoicing",
-        "Payroll and timesheets",
+        "Timesheets, Alberta overtime and bookkeeper export",
         "Local SEO and marketing",
         "Custom apps",
       ].map((name) => ({
