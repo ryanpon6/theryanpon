@@ -846,7 +846,9 @@ function TradeCrm() {
         <h2 id="tc-title">
           A CRM built around <em>your trade.</em>
         </h2>
-        <p className="ct-lede">Not another one-size app. Leads, jobs, quotes and clients set up the way your crew already works.</p>
+        <p className="ct-lede">
+          Not another one-size app. A CRM keeps each customer's details, quotes and notes together, so sales and the crew aren't working from two different stories. Leads, jobs, quotes and clients are set up the way your crew already works.
+        </p>
         <p className="lawn-jump">
           <a href="#lawn-crew-app">See the version I built for my own lawn crews ↓</a>
         </p>

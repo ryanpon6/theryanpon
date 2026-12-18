@@ -355,3 +355,40 @@
   .lawn-cols{grid-template-columns:1fr;gap:28px}
 }
 
+/* Tap-to-reveal hero, matching the live contractors page. */
+.qh{padding:clamp(112px,14vw,160px) 0 24px}
+.qh h1{max-width:14em;font-size:clamp(40px,6vw,76px);line-height:.98}
+.qh-accent{color:var(--rust)}
+.qh-grid{display:grid;gap:12px;margin-top:28px}
+.qh-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:48px;padding:18px;text-align:left;color:var(--ink);background:#fff;border:1px solid #0f445c1f;border-radius:20px}
+.qh-grid button.is-on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.qh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
+.qh-n{font-family:var(--head);font-weight:800;letter-spacing:.04em}
+.qh-pill{background:var(--bg2);color:var(--ink2);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}
+.qh-grid button.is-on .qh-pill{color:var(--rust);background:transparent}
+.qh-q{font-family:var(--head);font-weight:800;letter-spacing:-.03em;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.qh-a{color:var(--ink2);line-height:1.45}
+.qh-grid button.is-on .qh-a{color:#f7f4efd1}
+.qh-tags{display:flex;flex-wrap:wrap;gap:6px}
+.qh-tags span{background:var(--bg2);border-radius:999px;padding:5px 8px;font-size:12px;font-weight:650}
+.qh-grid button.is-on .qh-tags span{color:var(--cream);background:#ffffff1f}
+.qh-empty{color:var(--ink2);border:1.5px dashed #0f445c4d;border-radius:20px;margin-top:18px;padding:22px}
+.qh-fix{background:var(--ink);color:var(--cream);border-radius:24px;margin-top:18px;padding:28px}
+.qh-fix.is-in{animation:qh-in .35s ease}
+.qh-fix h2{color:#fff;font-size:clamp(28px,4vw,44px)}
+.qh-count{letter-spacing:.04em;text-transform:uppercase;color:var(--rust);font-size:13px;font-weight:700}
+.qh-fix p{color:#f7f4efdb;max-width:40em;margin-top:12px;line-height:1.55}
+.qh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.qh-fix .ghost{color:var(--cream);border-color:#f7f4ef73;min-height:48px}
+@keyframes qh-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:800px){.qh-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .qh-actions{flex-direction:column;align-items:stretch}
+  .qh-actions .pill,.qh-actions .ghost{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.qh-fix.is-in{animation:none}}
+#proof{padding-top:40px}
+#proof #portal{padding-top:12px;padding-bottom:0}
+.portal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.portal-actions .ghost,.portal-actions button{min-height:48px}
+

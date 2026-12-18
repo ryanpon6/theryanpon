@@ -4,12 +4,17 @@ import { BUSINESS_TYPES, REVIEW_TRADES, sendReviewRequest } from "@/lib/review-m
 import "@/review-form.css";
 import "@/styles/liquid-glass.css";
 
+const DEFAULT_LEAD =
+  "About 2.5 hours on site, plus a written plan of what to fix first. The review is a paid, fixed price: $795 + GST. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits.";
+
 export function ReviewForm({
   id = "review",
   sectionClassName = "review-wrap",
+  lead = DEFAULT_LEAD,
 }: {
   id?: string;
   sectionClassName?: string;
+  lead?: string;
 }) {
   const [sent, setSent] = useState(false);
   const [pending, setPending] = useState(false);
@@ -79,9 +84,7 @@ export function ReviewForm({
           <h2>
             Book a company review. <span>$795 + GST.</span>
           </h2>
-          <p className="review-lead">
-            About 2.5 hours on site, plus a written plan of what to fix first. The review is a paid, fixed price: $795 + GST. Travel across Edmonton and the Henday ring is included. Outside it, travel is $1.00/km + GST. A one-time credit of half the review ($397.50 + GST) applies toward a build within 30 days. It never stacks, and it never applies to support visits.
-          </p>
+          <p className="review-lead">{lead}</p>
           <p className="review-mail">
             Or email <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>
           </p>
