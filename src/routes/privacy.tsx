@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteNav } from "@/components/site-nav";
 import "@/fix.css";
 
 const URL = "https://theryanpon.com/privacy";
@@ -22,16 +23,15 @@ function PrivacyPage() {
   const year = new Date().getFullYear();
   return (
     <div className="fix pv">
-      <header className="top scrolled">
-        <div className="wrap">
-          <a className="logo" href="/">
-            ryan pon
-          </a>
-          <a className="pill" href="mailto:hello@theryanpon.com">
-            Email me
-          </a>
-        </div>
-      </header>
+      <SiteNav
+        scrolled
+        links={[
+          { href: "/about", label: "About" },
+          { href: "/privacy", label: "Privacy", current: true },
+        ]}
+        cta={{ href: "mailto:hello@theryanpon.com", label: "Email me" }}
+        hireHref="/ai-for-contractors#review"
+      />
       <main>
         <div className="wrap pv-body">
           <p className="kick">Privacy</p>
@@ -43,7 +43,7 @@ function PrivacyPage() {
             This site is run by Ryan Pon, in Edmonton, Alberta. Privacy questions go to{" "}
             <a href="mailto:hello@theryanpon.com">hello@theryanpon.com</a>. You can also use the short question form on the{" "}
             <a href="/ai-for-small-business#ask">small business page</a>, or the Company Review form on the{" "}
-            <a href="/ai-for-contractors#review">contractors page</a>. When you send either form, what you type is saved in a private Google Sheet and emailed to me, both in my Google Workspace account. I use them to reply to you. The short question asks for your name, your company, an email or phone number, an optional website, an optional phone number, the type of business, and what eats most of your time. The Company Review form asks for your name, company, website, email, phone, type of business, your trade if you are in construction, and a note.
+            <a href="/ai-for-contractors#review">contractors page</a>. When you send either form, what you type is saved in a private Google Sheet and emailed to me, both in my Google Workspace account. I use them to reply to you. The short question asks for your name, your company, an email, an optional website, an optional phone, the type of business, and what eats most of your time. The Company Review form asks for your name, company, website, email, phone, type of business, your trade if you are in construction, and a note.
           </p>
 
           <h2>What gets collected</h2>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GrowthRings } from "@/components/growth-rings";
+import { SiteNav } from "@/components/site-nav";
 import { ReviewForm } from "@/components/review-form";
 import { Section2 } from "@/components/section2/runway-stage";
 import { StartSmallStrip } from "@/components/start-small-strip";
@@ -247,36 +248,18 @@ export function FixPage() {
     <div className="fix home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
 
-      <header className={`top${scrolled ? " scrolled" : ""}`}>
-        <div className="wrap">
-          <a className="logo" href="#start">
-            ryan pon
-          </a>
-          <ul className="nav">
-            <li className="hide-m">
-              <a href="#work">Proof</a>
-            </li>
-            <li className="hide-m">
-              <a href="#story">Story</a>
-            </li>
-            <li className="hide-m">
-              <a href="#builds">Builds</a>
-            </li>
-            <li className="nav-about">
-              <a href="/about">About</a>
-            </li>
-          </ul>
-          <div className="top-actions">
-            <a className="top-trades" href="/ai-for-contractors">
-              <span className="hide-m">For contractors</span>
-              <span className="show-m">For trades</span>
-            </a>
-            <a className="pill" href="#contact">
-              Hire me
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteNav
+        scrolled={scrolled}
+        logoHref="#start"
+        links={[
+          { href: "#work", label: "Proof" },
+          { href: "#story", label: "Story" },
+          { href: "#builds", label: "Builds" },
+          { href: "/about", label: "About" },
+        ]}
+        cta={{ href: "#contact", label: "Hire me" }}
+        hireHref="#contact"
+      />
 
       <main id="start">
         <section className="hero-scroll" ref={heroRef} aria-label="Introduction">

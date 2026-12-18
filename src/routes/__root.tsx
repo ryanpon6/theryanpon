@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
+import { HashScroll } from "@/components/hash-scroll";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SENTRY_ENVIRONMENT_META, sentryEnvironment } from "@/lib/sentry-public.mjs";
 import appCss from "../styles.css?url";
@@ -85,6 +86,7 @@ export const Route = createRootRoute({
       </head>
       <body>
         <PreviewHostBridge />
+        <HashScroll />
         <AuthProvider>
           <Outlet />
         </AuthProvider>
