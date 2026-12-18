@@ -88,9 +88,6 @@ export function StartSmallStrip() {
               })}
             </ol>
           </div>
-          <a className="pill strip-go" href="/ai-for-contractors#ladder">
-            See the ladder <span aria-hidden="true">→</span>
-          </a>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { EDMONTON_ADDRESS, PERSON_JOB_TITLE, SAME_AS, SITE } from "@/data/seo";
 import "@/fix.css";
@@ -116,7 +117,6 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 }
 
 export function AboutPage() {
-  const year = new Date().getFullYear();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -282,27 +282,7 @@ export function AboutPage() {
         </section>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <span>© {year} Ryan Pon · Edmonton, Alberta</span>
-          <nav aria-label="Elsewhere">
-            <a href="/about" aria-current="page">
-              About Ryan
-            </a>
-            <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
-            <a href="https://landscapespecialists.ca/" target="_blank" rel="noreferrer">
-              Landscape Specialists
-            </a>
-            <a href="https://blabara.com/" target="_blank" rel="noreferrer">
-              Blabara
-            </a>
-            <a href="/privacy">Privacy</a>
-            <a href="https://www.linkedin.com/in/theryanpon" target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
