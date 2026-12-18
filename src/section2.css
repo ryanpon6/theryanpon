@@ -27,40 +27,26 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(48% 42% at 72% 38%, var(--glow, rgba(255, 132, 73, 0.16)), transparent 70%),
-    var(--field, #e7eef1);
+    radial-gradient(48% 42% at 72% 38%, var(--glow, #ffffff73), transparent 70%),
+    var(--field, #e4ecf1);
   transition: background 0.7s ease;
 }
 
 /* Mood lives on the pin. The section background stays cream until the bands
-   have opened, so the hero seam and any subpixel gap stay the page color. */
-.s2-runway[data-chapter="crews"] {
-  --field: #1c1814;
-  --glow: rgba(232, 148, 72, 0.45);
-}
-.s2-runway[data-chapter="payroll"] {
-  --field: #101820;
-  --glow: rgba(90, 130, 160, 0.35);
-}
-.s2-runway[data-chapter="clients"] {
-  --field: #d5e4dc;
-  --glow: rgba(255, 255, 255, 0.7);
-}
+   have opened, so the hero seam and any subpixel gap stay the page color.
+   Once open, every chapter is the same mist blue. */
+.s2-runway[data-chapter="crews"],
+.s2-runway[data-chapter="payroll"],
+.s2-runway[data-chapter="clients"],
 .s2-runway[data-chapter="scale"] {
-  --field: #f4e6d2;
-  --glow: rgba(255, 214, 160, 0.75);
+  --field: #e4ecf1;
+  --glow: #ffffff73;
 }
-.s2-runway.is-open[data-chapter="crews"] {
-  background: #1c1814;
-}
-.s2-runway.is-open[data-chapter="payroll"] {
-  background: #101820;
-}
-.s2-runway.is-open[data-chapter="clients"] {
-  background: #d5e4dc;
-}
+.s2-runway.is-open[data-chapter="crews"],
+.s2-runway.is-open[data-chapter="payroll"],
+.s2-runway.is-open[data-chapter="clients"],
 .s2-runway.is-open[data-chapter="scale"] {
-  background: #f4e6d2;
+  background: #e4ecf1;
 }
 
 .s2-reduced-title {
@@ -485,58 +471,82 @@
 
 @media (min-width: 900px) {
   .s2-stage {
+    max-width: 1320px;
+    margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.72fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    column-gap: 36px;
-    row-gap: 16px;
     align-items: stretch;
-    padding: 96px clamp(32px, 4vw, 56px) 28px clamp(32px, 4vw, 56px);
+    gap: 12px 18px;
+    padding: 84px clamp(24px, 4vw, 48px) 32px;
+    height: 100%;
+    box-sizing: border-box;
   }
   .s2-visual {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    grid-column: 1;
-    grid-row: 1;
+    grid-area: 1 / 1 / span 2;
+    align-self: stretch;
+    width: 100%;
     height: 100%;
     min-height: 0;
-    transform: none;
+    min-width: 0;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
   }
   .s2-story {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
+    grid-area: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
     margin-top: 0;
-    padding: 22px 22px 18px;
+    min-width: 0;
+    padding: 16px 16px 14px;
+    background: #f6f3efe6;
+    border: 1px solid #ffffffb3;
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px #fff,
+      0 16px 34px #0f445c1a;
+    opacity: var(--copy);
   }
   .s2-hours {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) auto;
-    grid-template-areas:
-      "read cta"
-      "say say";
-    align-items: center;
-    column-gap: 24px;
+    grid-area: 2 / 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
     margin-top: 0;
-    padding: 14px 18px;
+    min-width: 0;
+    padding: 14px 16px;
+    background: #fffcf8c7;
+    border: 1px solid #ffffffb8;
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px #fff,
+      0 14px 30px #0f445c14;
+    opacity: var(--copy);
   }
-  .s2-readout {
-    grid-area: read;
+  .s2-readout,
+  .s2-cta,
+  .s2-say {
+    width: 100%;
+    min-width: 0;
   }
   .s2-cta {
-    grid-area: cta;
-    justify-content: flex-end;
+    justify-content: flex-start;
     margin-top: 0;
   }
   .s2-say {
-    grid-area: say;
+    margin-top: 0;
+  }
+  .s2-readout-nums {
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
   .s2-article h3 {
-    font-size: clamp(34px, 3vw, 52px);
+    font-size: clamp(28px, 2.4vw, 40px);
   }
   .s2-article > p {
     font-size: 17px;

@@ -200,16 +200,14 @@ export function Section2() {
                 {year === 1 ? "hour" : "hours"} per year. Your estimate, over {weeks} work weeks.
               </p>
             </div>
-            {week > 0 ? (
-              <div className="s2-cta">
-                <a className="pill" href="/ai-for-contractors#review">
-                  Book a review
-                </a>
-                <a className="s2-cta-quiet" href="/ai-for-small-business">
-                  See what comes off your plate first
-                </a>
-              </div>
-            ) : null}
+            <div className="s2-cta">
+              <a className="pill" href="#contact">
+                Book a review
+              </a>
+              <a className="s2-cta-quiet" href="/ai-for-small-business">
+                AI for small business
+              </a>
+            </div>
             <p className="s2-say">{FINAL_SAY}</p>
           </div>
         </div>
