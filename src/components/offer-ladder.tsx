@@ -22,8 +22,8 @@ const STEPS = [
   {
     id: "04",
     title: "Add what you need",
-    body: "Payroll and timesheets (Alberta 8/44 overtime rule), website upkeep, local SEO, custom apps, and on-site support visits.",
-    chips: ["Payroll", "Upkeep", "Local SEO", "Custom apps", "On-site visits"],
+    body: "Payroll and timesheets (Alberta 8/44 overtime rule), website upkeep, local SEO, custom apps, and on-site support visits. Optional CRM add-on modules sit on top of the Custom CRM: invoice vs quote job cost tracking, and AI back office automation. Commercial work can add a bid and tender pipeline: tenders get watched, drawings and specs get reviewed, sub scope and bid packages get built, and bid follow-ups wait for your approval.",
+    chips: ["Payroll", "Upkeep", "Local SEO", "Custom apps", "On-site visits", "Invoice checks", "Back office", "Commercial bids"],
   },
 ] as const;
 

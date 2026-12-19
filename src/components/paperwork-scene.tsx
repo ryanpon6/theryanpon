@@ -849,6 +849,9 @@ function TradeCrm() {
         <p className="ct-lede">
           Not another one-size app. A CRM keeps each customer's details, quotes and notes together, so sales and the crew aren't working from two different stories. Leads, jobs, quotes and clients are set up the way your crew already works.
         </p>
+        <p className="ct-lede">
+          Invoice vs quote job cost tracking and AI back office automation are optional modules you can add on top of the Custom CRM. Incoming invoices get filed and checked against the quoted price and what is paid to date. You approve them monthly, and live job cost tracking keeps each budget current. AI back office automation can take work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks off the desk.
+        </p>
         <p className="lawn-jump">
           <a href="#lawn-crew-app">See the version I built for my own lawn crews ↓</a>
         </p>
