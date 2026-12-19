@@ -16,14 +16,14 @@ const STEPS = [
   {
     id: "03",
     title: "Your own system (Core)",
-    body: "A website that gets found on Google, plus your own CRM. Scheduling and Estimates & Invoicing are included automatically.",
+    body: "A website that gets found on Google, plus your own CRM. Scheduling and Estimates & Invoicing are included automatically, along with invoice checks against the quote and live job cost tracking, plus AI back office automation.",
     core: true,
   },
   {
     id: "04",
     title: "Add what you need",
-    body: "Payroll and timesheets (Alberta 8/44 overtime rule), website upkeep, local SEO, custom apps, and on-site support visits.",
-    chips: ["Payroll", "Upkeep", "Local SEO", "Custom apps", "On-site visits"],
+    body: "Payroll and timesheets (Alberta 8/44 overtime rule), website upkeep, local SEO, custom apps, and on-site support visits. Commercial work can add a bid and tender pipeline: tenders get watched, drawings and specs get reviewed, sub scope and bid packages get built, and bid follow-ups wait for your approval.",
+    chips: ["Payroll", "Upkeep", "Local SEO", "Custom apps", "On-site visits", "Commercial bids"],
   },
 ] as const;
 
