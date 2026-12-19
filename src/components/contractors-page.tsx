@@ -48,9 +48,9 @@ const TRADES = ["Landscaping", "Excavation", "Concrete", "Framing", "Roofing", "
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
   ["Can you build my website too?", "Yes. A website is part of Core: designed for your trade, written to explain your work, and set up to show on Google."],
-  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours. Incoming invoices can be filed and checked against the quoted price and what is paid to date. You approve them monthly, and live job cost tracking keeps each budget current. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks."],
+  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours. Invoice vs quote job cost tracking and AI back office automation are optional modules you can add on top of that CRM. Incoming invoices can be filed and checked against the quoted price and what is paid to date. You approve them monthly, and live job cost tracking keeps each budget current. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks."],
   ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
-  ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit. Website upkeep, local SEO, and a commercial bid and tender pipeline are optional add-ons if you want them. The pipeline watches tenders, reviews drawings and specs, builds sub scope and bid packages, and follows up on bids after you approve."],
+  ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit. Website upkeep, local SEO, invoice vs quote job cost tracking, AI back office automation, and a commercial bid and tender pipeline are optional add-ons if you want them. The CRM modules sit on top of the Custom CRM. The pipeline watches tenders, reviews drawings and specs, builds sub scope and bid packages, and follows up on bids after you approve."],
   ["What do I own?", "You own your website, your domain and your data. You can use your CRM for life: a lifetime licence, no monthly fee."],
   ["Who will I actually be working with?", "Me. No team, no sales staff, no hand-off. I take 100% ownership of everything I set up."],
   ["Will AI replace my office staff?", "No. It takes the repetitive work off their desk so they handle more jobs and better customer service."],
@@ -123,6 +123,8 @@ const LADDER_SERVICES = [
   "Timesheets, Alberta overtime and bookkeeper export",
   "Website Upkeep and SEO",
   "AI and automations",
+  "Invoice vs quote job cost tracking",
+  "AI back office automation",
   "Commercial bid and tender pipeline",
   "Care Plan renewal",
 ];
@@ -136,7 +138,7 @@ const SCHEMA = {
       name: "Contractor websites and custom CRM",
       serviceType: "Website building and custom CRM for trade, landscaping and service contractors",
       description:
-        "A website that gets found on Google and a custom CRM for leads, quotes, jobs, scheduling, invoicing, a crew app and a client portal. Incoming invoices can be filed and checked against the quoted price and paid to date, with monthly approval and a live job budget. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks. A commercial bid and tender pipeline is an optional add-on. Lifetime licence for the CRM, no monthly fee from Ryan. The client owns the website, domain and data. Ryan keeps the underlying code. Year-1 Care Plan is included with Core. Starts with a fixed-price Company Review; everything else is quoted after the review.",
+        "A website that gets found on Google and a custom CRM for leads, quotes, jobs, scheduling, invoicing, a crew app and a client portal. Invoice vs quote job cost tracking and AI back office automation are optional add-on modules on top of the Custom CRM. Incoming invoices can be filed and checked against the quoted price and paid to date, with monthly approval and a live job budget. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks. A commercial bid and tender pipeline is also an optional add-on. Lifetime licence for the CRM, no monthly fee from Ryan. The client owns the website, domain and data. Ryan keeps the underlying code. Year-1 Care Plan is included with Core. Starts with a fixed-price Company Review; everything else is quoted after the review.",
       url: URL,
       provider: { "@id": `${SITE}#ryan` },
       areaServed: AREA_SERVED,
