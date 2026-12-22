@@ -6,6 +6,10 @@
 // To add a post: add it to POSTS, add its body file, list it in src/content/blog/index.ts,
 // add the cover files, and add it to public/sitemap.xml. `npm run test:blog` checks all of it.
 
+export const BLOG_TITLE = "Blog: AI, CRMs and Lawn Care";
+export const BLOG_DESCRIPTION =
+  "Ryan Pon writes about AI, CRMs and websites for contractors, and lawn maintenance for Edmonton homeowners. Plain answers from someone who still runs a crew.";
+
 export type SectionKey = "contractors" | "homeowners";
 
 export type Section = {
@@ -24,7 +28,8 @@ export type Section = {
 
 export type Faq = { q: string; a: string };
 export type Source = { label: string; href?: string; checked?: string };
-export type Cover = { src: string; src800: string; alt: string; concept: boolean };
+/** `share` is the 1200x630 JPG shown when a post link is shared. */
+export type Cover = { src: string; src800: string; share: string; alt: string; concept: boolean };
 
 export type Post = {
   slug: string;
@@ -88,7 +93,8 @@ export const SECTIONS: readonly Section[] = [
 ];
 
 function cover(slug: string, alt: string, concept: boolean): Cover {
-  return { src: `/img/blog/${slug}.webp`, src800: `/img/blog/${slug}-800.webp`, alt, concept };
+  const base = `/img/blog/${slug}`;
+  return { src: `${base}.webp`, src800: `${base}-800.webp`, share: `${base}-share.jpg`, alt, concept };
 }
 
 const POST_LIST = [

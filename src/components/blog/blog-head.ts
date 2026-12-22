@@ -1,9 +1,5 @@
-import { sectionOf, type SectionKey } from "@/data/blog";
+import { BLOG_DESCRIPTION, BLOG_TITLE, sectionOf, type SectionKey } from "@/data/blog";
 import { absolute } from "@/components/blog/blog-schema";
-
-export const BLOG_TITLE = "Blog: AI, CRMs and Lawn Care";
-export const BLOG_DESCRIPTION =
-  "Ryan Pon writes about AI, CRMs and websites for contractors, and lawn maintenance for Edmonton homeowners. Plain answers from someone who still runs a crew.";
 
 function listHead(title: string, description: string, path: string) {
   return {

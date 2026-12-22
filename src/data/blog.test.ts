@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { shareSite } from "./blog-share.ts";
 import { POSTS, SECTIONS } from "./blog.ts";
 
 const root = new URL("../../", import.meta.url);
@@ -43,10 +44,10 @@ for (const post of POSTS) {
   });
 
   test(`${post.slug}: cover`, () => {
-    const { alt, src, src800 } = post.cover;
+    const { alt, src, src800, share } = post.cover;
     assert.ok(alt.length >= 80 && alt.length <= 150, `cover alt is ${alt.length} characters`);
     assert.doesNotMatch(alt, /^(image|photo)/i);
-    for (const file of [src, src800]) {
+    for (const file of [src, src800, share]) {
       assert.ok(existsSync(new URL(`public${file}`, root)), `public${file} is missing`);
     }
   });
@@ -86,5 +87,24 @@ test("every section and post is in the sitemap", () => {
   const paths = ["/blog", ...SECTIONS.map(({ path }) => path), ...slugs.map((slug) => `/blog/${slug}`)];
   for (const path of paths) {
     assert.ok(sitemap.includes(`<loc>https://theryanpon.com${path}</loc>`), `${path} is not in public/sitemap.xml`);
+  }
+});
+
+test("shared links: blog pages get their own card, everything else keeps the home page card", () => {
+  const home = { title: "Home", description: "Home page", url: "https://theryanpon.com/", card: "custom" };
+  for (const path of ["/", "/about", "/ai-for-contractors", "/blog/not-a-post", "/blogs"]) {
+    assert.equal(shareSite(path, home), home, `${path} should keep the home page card`);
+  }
+  for (const post of POSTS) {
+    const card = shareSite(`/blog/${post.slug}`, home);
+    assert.equal(card.title, post.title);
+    assert.equal(card.description, post.description);
+    assert.equal(card.url, `https://theryanpon.com/blog/${post.slug}`);
+    assert.equal(card.image, post.cover.share);
+  }
+  for (const path of ["/blog", ...SECTIONS.map((section) => section.path)]) {
+    const card = shareSite(path, home);
+    assert.equal(card.url, `https://theryanpon.com${path}`);
+    assert.notEqual(card.title, home.title);
   }
 });

@@ -1,5 +1,4 @@
-import { POSTS, SECTIONS, postsIn, sectionOf, type SectionKey } from "@/data/blog";
-import { BLOG_DESCRIPTION, BLOG_TITLE } from "@/components/blog/blog-head";
+import { BLOG_DESCRIPTION, BLOG_TITLE, POSTS, SECTIONS, postsIn, sectionOf, type SectionKey } from "@/data/blog";
 import { listSchema } from "@/components/blog/blog-schema";
 import { BlogShell, SectionCta } from "@/components/blog/blog-shell";
 import { PostCard, PostGrid } from "@/components/blog/post-card";
