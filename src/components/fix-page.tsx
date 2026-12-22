@@ -254,6 +254,7 @@ export function FixPage() {
         links={[
           { href: "#work", label: "Proof" },
           { href: "#story", label: "Story" },
+          { href: "/blog", label: "Blog" },
           { href: "#builds", label: "Builds" },
           { href: "/about", label: "About" },
         ]}
@@ -389,7 +390,8 @@ export function FixPage() {
               <p>
                 When the template site wasn't bringing work in, I built a better one. When my brother was stuck paying for a dictation app, I built{" "}
                 <a href="https://blabara.com/" target="_blank" rel="noreferrer">Blabara</a>. Now I do the same for other trades.{" "}
-                <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew.
+                <a href="/ai-for-contractors">AI for contractors and trades in Edmonton</a>, from someone who still runs a crew. I write about it on the{" "}
+                <a href="/blog">blog</a>.
               </p>
               <p className="last">I don't have all the answers. I just love learning, and I can't leave a problem alone.</p>
             </Reveal>

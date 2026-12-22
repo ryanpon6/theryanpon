@@ -1,0 +1,110 @@
+/* Blog: cards, list pages and the post template. Colours, type and radius come from fix.css. */
+
+/* pills */
+.sec-pill{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--ink);font-size:13px;font-weight:600;line-height:1.2;text-decoration:none}
+.sec-pill.navy{background:var(--ink);color:var(--cream)}
+.sec-pill.rust-outline{border-color:var(--rust-dk);color:var(--ink)}
+.sec-pill:hover{background:var(--rust);border-color:var(--rust);color:var(--ink)}
+
+/* cards */
+.post-grid{display:grid;gap:28px}
+@media (min-width:861px){.post-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.post-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.post-card img{width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;background:var(--bg2)}
+.post-card-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1;padding:20px 20px 22px}
+.post-card .post-card-copy h3{margin:0;font-size:17px;line-height:1.25;letter-spacing:-.03em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.post-card h3 a{text-decoration:none}
+/* the title link covers the card; the pill stays its own link on top */
+.post-card h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.post-card h3 a:focus-visible{outline:0}
+.post-card h3 a:focus-visible::after{outline:3px solid var(--rust);outline-offset:-3px}
+.post-card:hover h3 a{color:var(--rust-dk)}
+.post-card .sec-pill{position:relative;z-index:1}
+.post-card p{color:var(--ink2);font-size:16px;line-height:1.5}
+.post-card .post-card-meta{margin-top:auto;color:var(--ink2);font-size:14px}
+@media (min-width:861px){
+  .post-card.featured{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+  .post-card.featured img{height:100%}
+  .post-card.featured .post-card-copy{justify-content:center;padding:32px}
+  .post-card.featured .post-card-copy h3{font-size:clamp(24px,2.2vw,32px);line-height:1.15;-webkit-line-clamp:4}
+  .post-card.featured .post-card-meta{margin-top:0}
+}
+
+/* list pages */
+.bl .top .nav a[aria-current="page"]{color:var(--rust-dk)}
+.bl .mark{color:var(--rust)}
+.bl main{padding-bottom:0}
+.blog-list{padding-bottom:clamp(56px,8vw,96px)}
+.blog-list h1{max-width:14em;font-size:clamp(36px,5vw,64px);line-height:1.02}
+.blog-intro{max-width:36em;margin-top:18px;color:var(--ink2);font-size:clamp(17px,1.25vw,19px)}
+.blog-filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 32px}
+.blog-filters a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);font-size:15px;font-weight:600;text-decoration:none}
+.blog-filters a:hover{border-color:var(--ink);color:var(--ink)}
+.blog-filters a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.blog-list .featured{margin-bottom:28px}
+
+/* "From the blog" strip on /ai-for-contractors */
+.from-blog h2{margin-bottom:32px}
+
+/* post: hero and cover */
+.post-hero{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.post-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
+.post-hero h1{max-width:18em;font-size:clamp(32px,4.4vw,58px);line-height:1.06}
+.post-hero .mark{white-space:nowrap}
+.post-meta{color:var(--ink2);font-size:16px}
+.post-meta a{font-weight:600}
+.post-shot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.post-shot img{width:100%;height:auto}
+.post-cover{margin:32px 0 clamp(32px,4vw,56px)}
+.concept-tag{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:13px;font-weight:600}
+
+/* post: text column */
+.post-col{max-width:720px;margin:0 auto;padding-bottom:clamp(48px,6vw,80px)}
+.post-col p,.post-col li{color:var(--ink2);line-height:1.7}
+.post-col .post-quick,.post-working{padding:clamp(22px,3vw,32px);border-radius:var(--r);background:var(--bg2)}
+.post-body a,.post-sources a,.post-author-links a,.post-meta a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}
+.post-quick h2,.post-sources h2{font-size:18px;line-height:1.3;letter-spacing:-.02em;margin-bottom:10px}
+.post-quick p{color:var(--ink);font-size:1.06em}
+.post-body{margin-top:36px;font-size:1.06em;overflow-wrap:break-word}
+.post-body h2,.post-h2,.post-working h2{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
+.post-body h2{margin:48px 0 14px}
+.post-body p+p,.post-body ul,.post-body ol,.post-body ul+p,.post-body ol+p{margin-top:16px}
+.post-body ul,.post-body ol{padding-left:1.3em}
+.post-body ul{list-style:disc}
+.post-body ol{list-style:decimal}
+.post-body li+li{margin-top:10px}
+.post-body li::marker{color:var(--rust-dk);font-weight:600}
+.post-body strong{color:var(--ink);font-weight:600}
+.post-callout{margin:28px 0;padding:18px 22px;border-radius:var(--r);background:#fff;border:1.5px solid var(--rust)}
+.post-table{width:100%;margin:24px 0;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.5;text-align:left}
+.post-table th,.post-table td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2);overflow-wrap:break-word}
+.post-table thead th{border-bottom:2px solid var(--ink);color:var(--ink);font-weight:600}
+.post-table tbody th{color:var(--ink);font-weight:600}
+.post-figure{margin:32px 0}
+.post-figure figcaption{margin-top:10px;color:var(--ink2);font-size:14px}
+
+/* post: template boxes */
+.post-field{margin:48px 0;padding-top:24px;border-top:3px solid var(--rust)}
+.post-field .kick{color:var(--rust-dk);margin-bottom:12px}
+.post-field p:last-child{color:var(--ink);font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.55}
+.post-faq{margin:20px 0 48px;border-top:1px solid var(--line)}
+.post-faq details{border-bottom:1px solid var(--line)}
+.post-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-family:var(--head);font-weight:700;font-size:17px;line-height:1.35;letter-spacing:-.02em}
+.post-faq summary::-webkit-details-marker{display:none}
+.post-faq summary::after{content:"+";color:var(--rust-dk);font-size:1.3em;line-height:1}
+.post-faq details[open] summary::after{content:"\2212"}
+.post-faq details p{padding:0 0 20px}
+.post-working p{margin:12px 0 20px}
+.post-sources{margin:40px 0}
+.post-sources ul{list-style:none}
+.post-sources li{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.post-sources li+li{margin-top:6px}
+.post-author{display:flex;gap:20px;padding-top:32px;border-top:1px solid var(--line)}
+.post-author img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.post-author p{font-size:16px;line-height:1.6}
+.post-author .post-author-name{color:var(--ink);font-family:var(--head);font-weight:700;font-size:18px}
+.post-author-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+.post-author-links a{font-weight:600}
+@media (max-width:480px){.post-author{flex-direction:column}}
+.post-related{padding-bottom:clamp(56px,8vw,96px)}
+.post-related .post-h2{margin-bottom:24px}

@@ -14,6 +14,11 @@ This app is live on the custom domain theryanpon.com. The link preview must be
 the big image card: og:url https://theryanpon.com/, og:image and twitter:image
 https://theryanpon.com/og.jpg, and no x:game tags (they make X show a grey card).
 
+- Exception, blog pages only: `/blog`, its section pages and every post have their
+  own og:title, og:description and og:url, and posts use their own
+  `public/img/blog/<slug>-share.jpg` (1200x630). `src/data/blog-share.ts` picks the
+  card and `src/server.ts` passes it to the head injector. Do not remove either.
+  The dev server still shows the home page card; check the built site instead.
 - Keep src/lib/og/site.json "url": "https://theryanpon.com/" and "card": "custom".
   Never add "type": "x:game" or "banner", and don't add public/x-banner.jpg.
   The brand-asset / og pass must not rewrite these.

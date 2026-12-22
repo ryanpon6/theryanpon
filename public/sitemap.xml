@@ -44,4 +44,43 @@
     <loc>https://theryanpon.com/privacy</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
+  <url>
+    <loc>https://theryanpon.com/blog</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/blog/contractors</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/blog/homeowners</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/blog/why-im-building-my-own-crm</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://theryanpon.com/img/blog/why-im-building-my-own-crm.webp</image:loc>
+      <image:title>Why I Built My Own CRM Instead of Using an All-in-One</image:title>
+      <image:caption>Laptop with a blurred work dashboard on a home office desk at night, beside a stack of paper work orders and leather work gloves</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/blog/rent-vs-own-ai-tool-small-business</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://theryanpon.com/img/blog/rent-vs-own-ai-tool-small-business.webp</image:loc>
+      <image:title>Renting an AI Tool for $200 a Month vs Owning One</image:title>
+      <image:caption>Phone on a truck dashboard beside a paper crew schedule and a coffee cup, early morning</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/blog/lawn-maintenance-quote-what-to-check-edmonton</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://theryanpon.com/img/blog/lawn-maintenance-quote-what-to-check-edmonton.webp</image:loc>
+      <image:title>What a Lawn Maintenance Quote Should Spell Out Before You Sign</image:title>
+      <image:caption>Freshly mowed front lawn with diagonal stripes and a clean sidewalk edge, with a lawn crew member walking a mower to a trailer on an Edmonton street</image:caption>
+    </image:image>
+  </url>
 </urlset>

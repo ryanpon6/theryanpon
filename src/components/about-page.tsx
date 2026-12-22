@@ -135,6 +135,7 @@ export function AboutPage() {
           { href: "/ai-for-contractors#ladder", label: "How I help" },
           { href: "/ai-for-contractors#proof", label: "Proof" },
           { href: "/ai-for-contractors#faq", label: "FAQ" },
+          { href: "/blog", label: "Blog" },
           { href: "/about", label: "About", current: true },
         ]}
         cta={{ href: "/ai-for-contractors#review", label: "Book a company review", className: "book" }}

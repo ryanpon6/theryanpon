@@ -1,6 +1,7 @@
 import { wrapFetchWithSentry } from "@sentry/tanstackstart-react";
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 import type { ServerEntry } from "@tanstack/react-start/server-entry";
+import { shareSite } from "./data/blog-share.ts";
 import { redirectTarget } from "./lib/legacy-redirects.ts";
 import { createHeadInjector, renderWebManifest } from "../scripts/grok-pwa-shared.mjs";
 import { grokOgIdentity } from "virtual:grok-og-identity";
@@ -55,7 +56,8 @@ function injectDocumentHead(response: Response, request: Request): Response {
   }
   const injector = createHeadInjector({
     host: requestHost(request),
-    site: grokOgIdentity.site,
+    // Blog pages have their own link preview. Every other page keeps the home page card.
+    site: shareSite(new URL(request.url).pathname, grokOgIdentity.site),
   });
   const transformed = response.body.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({

@@ -12,3 +12,6 @@ artifacts
 .grok
 *.log
 .DS_Store
+
+# Full-size blog cover originals. Kept out of git so they never ship.
+public/img/blog/originals/

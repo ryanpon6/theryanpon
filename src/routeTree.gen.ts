@@ -14,6 +14,10 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiForContractorsRouteImport } from './routes/ai-for-contractors'
 import { Route as AiForSmallBusinessRouteImport } from './routes/ai-for-small-business'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as BlogContractorsRouteImport } from './routes/blog/contractors'
+import { Route as BlogHomeownersRouteImport } from './routes/blog/homeowners'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +44,26 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogContractorsRoute = BlogContractorsRouteImport.update({
+  id: '/blog/contractors',
+  path: '/blog/contractors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogHomeownersRoute = BlogHomeownersRouteImport.update({
+  id: '/blog/homeowners',
+  path: '/blog/homeowners',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +71,10 @@ export interface FileRoutesByFullPath {
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/contractors': typeof BlogContractorsRoute
+  '/blog/homeowners': typeof BlogHomeownersRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +82,10 @@ export interface FileRoutesByTo {
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/contractors': typeof BlogContractorsRoute
+  '/blog/homeowners': typeof BlogHomeownersRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,6 +94,10 @@ export interface FileRoutesById {
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
   '/privacy': typeof PrivacyRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/contractors': typeof BlogContractorsRoute
+  '/blog/homeowners': typeof BlogHomeownersRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -71,6 +107,10 @@ export interface FileRouteTypes {
     | '/ai-for-contractors'
     | '/ai-for-small-business'
     | '/privacy'
+    | '/blog/$slug'
+    | '/blog/contractors'
+    | '/blog/homeowners'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -78,6 +118,10 @@ export interface FileRouteTypes {
     | '/ai-for-contractors'
     | '/ai-for-small-business'
     | '/privacy'
+    | '/blog/$slug'
+    | '/blog/contractors'
+    | '/blog/homeowners'
+    | '/blog'
   id:
     | '__root__'
     | '/'
@@ -85,6 +129,10 @@ export interface FileRouteTypes {
     | '/ai-for-contractors'
     | '/ai-for-small-business'
     | '/privacy'
+    | '/blog/$slug'
+    | '/blog/contractors'
+    | '/blog/homeowners'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -93,6 +141,10 @@ export interface RootRouteChildren {
   AiForContractorsRoute: typeof AiForContractorsRoute
   AiForSmallBusinessRoute: typeof AiForSmallBusinessRoute
   PrivacyRoute: typeof PrivacyRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogContractorsRoute: typeof BlogContractorsRoute
+  BlogHomeownersRoute: typeof BlogHomeownersRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -132,6 +184,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/contractors': {
+      id: '/blog/contractors'
+      path: '/blog/contractors'
+      fullPath: '/blog/contractors'
+      preLoaderRoute: typeof BlogContractorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/homeowners': {
+      id: '/blog/homeowners'
+      path: '/blog/homeowners'
+      fullPath: '/blog/homeowners'
+      preLoaderRoute: typeof BlogHomeownersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -141,6 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   AiForContractorsRoute: AiForContractorsRoute,
   AiForSmallBusinessRoute: AiForSmallBusinessRoute,
   PrivacyRoute: PrivacyRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogContractorsRoute: BlogContractorsRoute,
+  BlogHomeownersRoute: BlogHomeownersRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

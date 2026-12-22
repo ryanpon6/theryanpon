@@ -27,6 +27,7 @@ function PrivacyPage() {
         scrolled
         links={[
           { href: "/about", label: "About" },
+          { href: "/blog", label: "Blog" },
           { href: "/privacy", label: "Privacy", current: true },
         ]}
         cta={{ href: "mailto:hello@theryanpon.com", label: "Email me" }}
