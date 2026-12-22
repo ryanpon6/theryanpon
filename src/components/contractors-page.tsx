@@ -4,6 +4,8 @@ import { OfferLadder } from "@/components/offer-ladder";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { ReviewForm } from "@/components/review-form";
+import { PostGrid } from "@/components/blog/post-card";
+import { postsIn } from "@/data/blog";
 import { AREA_SERVED, SITE } from "@/data/seo";
 import { PaperworkScenes } from "@/components/paperwork-scene";
 import { LiquidCheck, LiquidFx, type FxState } from "@/components/LiquidFx";
@@ -12,6 +14,7 @@ import "@/contractors.css";
 import "@/styles/liquid-glass.css";
 
 const URL = `${SITE}ai-for-contractors`;
+const LATEST_POSTS = postsIn("contractors").slice(0, 3);
 const MAIL_HREF = "mailto:hello@theryanpon.com?subject=Help%20for%20my%20trades%20business";
 
 
@@ -653,6 +656,7 @@ export function ContractorsPage() {
           { href: "#ladder", label: "How I help" },
           { href: "#proof", label: "Proof" },
           { href: "#faq", label: "FAQ" },
+          { href: "/blog", label: "Blog" },
           { href: "/about", label: "About" },
         ]}
         cta={{ href: "#review", label: "Book a company review", className: "book" }}
@@ -850,6 +854,15 @@ export function ContractorsPage() {
           </div>
           <BuilderPortal />
         </section>
+
+        {LATEST_POSTS.length > 0 ? (
+          <section className="from-blog">
+            <div className="wrap">
+              <h2>From the blog</h2>
+              <PostGrid posts={LATEST_POSTS} />
+            </div>
+          </section>
+        ) : null}
 
         <section id="faq">
           <div className="wrap">

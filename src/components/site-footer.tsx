@@ -47,6 +47,9 @@ export function SiteFooter() {
             <a href="/about" aria-current={current(pathname, "/about")}>
               About
             </a>
+            <a href="/blog" aria-current={current(pathname, "/blog")}>
+              Blog
+            </a>
             <a href="/ai-for-small-business" aria-current={current(pathname, "/ai-for-small-business")}>
               AI for small business
             </a>
