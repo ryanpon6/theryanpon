@@ -9,6 +9,7 @@ import {
   allBucketIds,
   cardPath,
   emptyJobs,
+  hasHoursToScore,
   hourBucket,
   parseBucketId,
   resultShare,
@@ -51,9 +52,27 @@ test("hours back is hours times the savings rate", () => {
   jobs.invoicing = { hours: 0, method: "hand" };
   const result = scoreAnswers({ trade: "landscaping", jobs, hourlyRate: 40 });
   assert.equal(result.hoursBack, 4 * 0.5 + 2 * 0.3 + 4 * 0.15 + 0 + 0);
-  assert.equal(result.score, 0 + 1 + 2 + 3 + 0);
-  assert.equal(result.title, "Spreadsheet Hero");
+  // Title score is the average of jobs with hours, times 5. Invoicing is 0 hours, so it is skipped.
+  // (0 + 1 + 2 + 3) / 4 * 5 = 7.5, which rounds to 8.
+  assert.equal(result.score, 8);
+  assert.equal(result.title, "Template Pro");
   assert.ok(result.monthly && result.monthly > 0);
+});
+
+test("only invoicing at 5 hours already automated is Fully Automated", () => {
+  const jobs = emptyJobs();
+  jobs.invoicing = { hours: 5, method: "automated" };
+  const result = scoreAnswers({ trade: "landscaping", jobs, hourlyRate: null });
+  assert.equal(result.score, 15);
+  assert.equal(result.title, "Fully Automated");
+  assert.notEqual(result.title, "Paper Pusher");
+});
+
+test("all 0 hours cannot be submitted", () => {
+  const jobs = emptyJobs();
+  assert.equal(hasHoursToScore(jobs), false);
+  jobs.invoicing = { hours: 5, method: "automated" };
+  assert.equal(hasHoursToScore(jobs), true);
 });
 
 test("hour buckets cover the card list", () => {
