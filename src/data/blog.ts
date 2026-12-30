@@ -99,6 +99,106 @@ function cover(slug: string, alt: string, concept: boolean): Cover {
 
 const POST_LIST = [
   {
+    slug: "what-is-a-crm-plain-english-guide",
+    section: "contractors",
+    title: "What is a CRM? A plain-English guide for contractors and small businesses",
+    accent: "CRM",
+    seoTitle: "What Is a CRM? A Plain-English Guide for Beginners",
+    description:
+      "Never heard of a CRM? Plain English for contractors and small shops: one app for customers, quotes, jobs and invoices, instead of texts and paper.",
+    excerpt:
+      "If every software page assumed you already knew what a CRM was, this is the plain version. One place for customers, quotes, jobs and invoices.",
+    datePublished: "2026-12-29T08:00:00-06:00",
+    dateModified: "2026-12-29T08:00:00-06:00",
+    cover: cover(
+      "what-is-a-crm-plain-english-guide",
+      "Leather work gloves on a stack of handwritten notes beside a yellow pad, a pen and a blank phone on a wooden desk at night",
+      true,
+    ),
+    related: [
+      "what-can-ai-do-small-business-edmonton",
+      "why-im-building-my-own-crm",
+      "rent-vs-own-ai-tool-small-business",
+    ],
+    quick:
+      "A CRM is one app that keeps your customers, quotes, jobs and invoices together, instead of texts, spreadsheets and paper. CRM stands for Customer Relationship Management. For a contractor or a small shop, that just means one card for each customer, with the price you gave them, the day you are going, and whether they paid.",
+    field:
+      "When I started looking at software, every page assumed I already knew what a CRM was. I had to Google it. For years our notes lived in texts, a spreadsheet and paper. That is normal. It is also how a quote or an unpaid bill goes missing. I wish someone had handed me this plain version first.",
+    faqs: [
+      {
+        q: "Do I need a CRM if I only have a few customers?",
+        a: "Not always. A notebook can still be enough when you are the only person who needs the notes. A CRM starts to help when customers come back, someone else needs the same list, or quotes and invoices are starting to slip.",
+      },
+      {
+        q: "Is a spreadsheet the same as a CRM?",
+        a: "No. A spreadsheet is a grid of rows and columns. It can hold a customer list. A CRM keeps the quote, the job, the invoice and the last conversation on that same customer, so two people are not working from two different copies.",
+      },
+      {
+        q: "Does a CRM use AI?",
+        a: "It can, and it does not have to. A CRM holds the facts. AI is software that can read and write. It writes the first draft of a quote, email or reminder. You check it and press send.",
+      },
+    ],
+    working:
+      "If you want this explained against your own week, tell me the one thing that eats the most time. I'll tell you honestly whether a CRM would help, or whether a notebook is still enough.",
+    sources: [
+      { label: "Ryan's own experience (in my experience)" },
+      {
+        label: "CRM definition used on this site: theryanpon.com, New to this?",
+        href: "https://theryanpon.com/#new-to-this",
+      },
+    ],
+  },
+  {
+    slug: "what-can-ai-do-small-business-edmonton",
+    section: "contractors",
+    title: "What can AI actually do for a small business in Edmonton?",
+    accent: "AI",
+    seoTitle: "What Can AI Do for a Small Business in Edmonton?",
+    description:
+      "What can AI actually do for a small business in Edmonton? Plain answers on quotes, emails, follow-ups and reminders, and what still needs you.",
+    excerpt:
+      "AI is not a robot that runs the shop. Here is what it can draft, what automation means, and what still needs you to check it and press send.",
+    datePublished: "2026-12-30T08:00:00-06:00",
+    dateModified: "2026-12-30T08:00:00-06:00",
+    cover: cover(
+      "what-can-ai-do-small-business-edmonton",
+      "Closed laptop, blank notepad, phone and paper coffee cup on a shop counter, with a snowy winter street outside the window",
+      true,
+    ),
+    related: [
+      "what-is-a-crm-plain-english-guide",
+      "rent-vs-own-ai-tool-small-business",
+      "why-im-building-my-own-crm",
+    ],
+    quick:
+      "AI is software that can read and write. It writes the first draft of a quote, email or reminder. You check it and press send. For a small business in Edmonton, that can help with repeat questions, follow-ups, timesheets and invoices. It will not run the company or replace your judgment.",
+    field:
+      "I still deal with quotes, schedules, follow-ups and invoices in my own company. The useful part of AI, for me, is a first draft on work I already do. I still read it. I still press send. If a page makes it sound like the office will run itself, I would not trust that page.",
+    faqs: [
+      {
+        q: "Will AI run my business for me?",
+        a: "No. It can start the writing on work that repeats. You still set the price, handle the hard calls, and press send. I do not guarantee a result.",
+      },
+      {
+        q: "What is the difference between AI and automation?",
+        a: "Automation is a job that runs on its own after you set the rule, like a reminder that goes out on Tuesday. AI is software that can read and write a first draft. Some automation uses AI. A simple reminder often does not need it.",
+      },
+      {
+        q: "Do I need to be good with computers?",
+        a: "No. If you can text, you can use this. Start with one task that looks almost the same every week, and keep it only if it gives time back.",
+      },
+    ],
+    working:
+      "If you want a straight answer on one repeating task, tell me what it is. I'll tell you honestly whether AI would help, or whether a simple rule is enough.",
+    sources: [
+      { label: "Ryan's own experience (in my experience)" },
+      {
+        label: "AI definition used on this site: theryanpon.com, New to this?",
+        href: "https://theryanpon.com/#new-to-this",
+      },
+    ],
+  },
+  {
     slug: "why-im-building-my-own-crm",
     section: "contractors",
     title: "Why I Built My Own CRM Instead of Using an All-in-One",
@@ -115,7 +215,11 @@ const POST_LIST = [
       "Laptop with a blurred work dashboard on a home office desk at night, beside a stack of paper work orders and leather work gloves",
       true,
     ),
-    related: ["rent-vs-own-ai-tool-small-business", "lawn-maintenance-quote-what-to-check-edmonton"],
+    related: [
+      "what-is-a-crm-plain-english-guide",
+      "rent-vs-own-ai-tool-small-business",
+      "what-can-ai-do-small-business-edmonton",
+    ],
     quick:
       "An all-in-one CRM is built to fit every industry, so most contractors pay for and click past features they never touch, then bend their process to fit the software. I used HighLevel for about two years and found most of it unnecessary. For my landscaping company I built a CRM around how we actually run: crews, visits, sub pay and homeowner notices, with nothing in it we don't use.",
     field:
@@ -164,7 +268,11 @@ const POST_LIST = [
       "Phone on a truck dashboard beside a paper crew schedule and a coffee cup, early morning",
       true,
     ),
-    related: ["why-im-building-my-own-crm", "lawn-maintenance-quote-what-to-check-edmonton"],
+    related: [
+      "what-can-ai-do-small-business-edmonton",
+      "why-im-building-my-own-crm",
+      "what-is-a-crm-plain-english-guide",
+    ],
     quick:
       "Renting an AI tool makes sense while you're still figuring out what you need. Once the job is clear and repeats every week, like a crew schedule, a tool built once around your rules can cost less over a few years. With a built tool, the data and the history are yours, and you can use it for life. Do the math on 3 years, not 1 month, before you decide.",
     field:
@@ -207,7 +315,11 @@ const POST_LIST = [
       "Freshly mowed front lawn with diagonal stripes and a clean sidewalk edge, with a lawn crew member walking a mower to a trailer on an Edmonton street",
       true,
     ),
-    related: ["why-im-building-my-own-crm", "rent-vs-own-ai-tool-small-business"],
+    related: [
+      "what-is-a-crm-plain-english-guide",
+      "why-im-building-my-own-crm",
+      "rent-vs-own-ai-tool-small-business",
+    ],
     quick:
       "A good lawn maintenance quote tells you exactly what happens on each visit, how often the crew comes, what costs extra, what notice either side has to give, and who is insured on your property. If two quotes don't answer those the same way, you're not comparing the same job. Get it in writing before the season starts.",
     field:
