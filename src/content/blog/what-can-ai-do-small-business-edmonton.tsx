@@ -17,7 +17,7 @@ export default function WhatCanAiDoBody() {
           ["Customer wants it done this week. Dog in the yard.", "I can come this week. Please keep the dog inside, and I'll call when I'm on the way."],
         ]}
       />
-      <p>The draft got the leak right, but it guessed "this week" and it left the day open. He put in the morning he actually had free, kept the note about the dog, and set the price himself. Then he sent it.</p>
+      <p>The draft got the leak right and took "this week" from his notes, but it left the day open. He put in the morning he actually had free, kept the note about the dog, and set the price himself. Then he sent it.</p>
       <h2>What it's good at</h2>
       <ul>
         <li><strong>Quotes from your notes.</strong> You talk through the job the way you already do, and a draft comes back for you to edit.</li>
