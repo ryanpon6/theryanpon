@@ -2,10 +2,30 @@ import { useEffect, useRef, useState } from "react";
 import "@/offer-ladder.css";
 
 const STEPS = [
-  { title: "Company Review", detail: "$795 + GST", price: true },
-  { title: "Website or CRM", detail: "Quoted after review", price: false },
-  { title: "Your own system (Core)", detail: "Quoted after review", price: false },
-  { title: "Add what you need", detail: "Quoted after review", price: false },
+  {
+    title: "Company Review",
+    detail: "$795 + GST",
+    body: "We walk through how your business runs today. You get a written plan of what to fix first.",
+    price: true,
+  },
+  {
+    title: "Start with one piece",
+    detail: "Quoted after review",
+    body: "Just a new website, or one simple tool for your biggest headache (like quotes, crew scheduling, or follow-ups).",
+    price: false,
+  },
+  {
+    title: "Website + one simple app",
+    detail: "Quoted after review",
+    body: "Both built together, around how you already work.",
+    price: false,
+  },
+  {
+    title: "Add more later",
+    detail: "Quoted after review",
+    body: "Payroll, website upkeep, or extra tools, only if you need them.",
+    price: false,
+  },
 ] as const;
 
 export function StartSmallStrip() {
@@ -82,6 +102,7 @@ export function StartSmallStrip() {
                     <span className="offer-t">
                       <b>{step.title}</b>
                       <small className={step.price ? "is-price" : undefined}>{step.detail}</small>
+                      <span className="offer-d">{step.body}</span>
                     </span>
                   </li>
                 );

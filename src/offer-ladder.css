@@ -45,21 +45,21 @@ section.strip-sec {
   position: absolute;
   left: 24px;
   right: 24px;
-  top: 50%;
+  top: 27px;
   height: 2px;
   background: var(--line);
-  transform: translateY(-50%);
+  transform: none;
   z-index: 0;
 }
 
 .offer-fill {
   position: absolute;
   left: 24px;
-  top: 50%;
+  top: 27px;
   height: 2px;
   width: calc((100% - 48px) * var(--sf, 0));
   background: linear-gradient(90deg, var(--rust), var(--rust-dk));
-  transform: translateY(-50%);
+  transform: none;
   transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   box-shadow: 0 0 12px var(--rust);
   z-index: 0;
@@ -79,10 +79,10 @@ section.strip-sec {
 
 .offer-steps li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   min-width: 0;
-  padding: 10px 12px;
+  padding: 12px 12px 14px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -134,6 +134,14 @@ section.strip-sec {
 .offer-t small.is-price {
   color: var(--rust-dk);
   font-weight: 700;
+}
+
+.offer-d {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink2);
 }
 
 @media (max-width: 1100px) {

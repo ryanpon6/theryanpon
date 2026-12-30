@@ -58,6 +58,7 @@ section.hero-scroll{--p:0;--w:0;position:relative;z-index:0;height:200vh;padding
 .rot-track span{display:block;height:1.05em;line-height:1.02em;white-space:nowrap}
 .rot-track span.tall{height:2.16em;line-height:1.02em}
 .hero-ryan{z-index:4;pointer-events:none;opacity:calc(1 - clamp(0,(var(--p) - .7) / .18,1));will-change:opacity}
+.hero-offer{position:absolute;z-index:7;left:clamp(20px,5vw,72px);top:auto;bottom:108px;transform:none;max-width:min(30em,44vw);margin:0;padding:14px 18px;border-radius:18px;background:rgba(246,243,239,.92);box-shadow:0 12px 32px rgba(15,68,92,.1);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.45vw,22px);font-weight:550;line-height:1.45;letter-spacing:-.015em;pointer-events:none;opacity:calc(1 - clamp(0,(var(--p) - .03) * 10,1));text-wrap:pretty}
 .hero-sign{position:absolute;z-index:6;left:18px;bottom:22px;width:132px;height:auto;pointer-events:none;filter:brightness(0) saturate() invert(15%) sepia(28%) saturate(1486%) hue-rotate(163deg) brightness(.92) contrast(1.05);opacity:calc(1 - clamp(0,(var(--p) - .7) / .18,1))}
 @media (max-width:760px){
   section.hero-scroll{height:180vh}
@@ -68,6 +69,7 @@ section.hero-scroll{--p:0;--w:0;position:relative;z-index:0;height:200vh;padding
 /* Thumb dock covers the bottom of the hero through 860px. Lift the signature
    into the open wall beside the crossed arms, clear of that dock. */
 @media (max-width:860px){
+  .hero-offer{top:auto;bottom:calc(clamp(214px, 34vh, 280px) + env(safe-area-inset-bottom, 0px));left:16px;right:16px;max-width:none;transform:none;font-size:16px;font-weight:550;line-height:1.4;padding:12px 14px;border-radius:16px;background:rgba(246,243,239,.92);box-shadow:0 10px 28px rgba(15,68,92,.12)}
   .hero-sign{width:118px;left:14px;bottom:calc(clamp(140px, 24vh, 204px) + env(safe-area-inset-bottom, 0px))}
 }
 @media (min-width:761px){
@@ -327,8 +329,17 @@ footer a:hover{color:var(--rust-dk)}
   section.hero-scroll{height:auto}
   .hero-stage{position:relative;height:100svh}
   .hero-bg,.hero-type,.hero-fix,.rot,.hero-ryan{transform:none!important;opacity:1!important}
+  .hero-offer{opacity:1!important}
   .rot-track{transition:none}
 }
+
+/* beginner Q&A */
+.new-to{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(48px,7vw,88px)}
+.new-to h2{margin-bottom:8px}
+.new-to-faq{margin-top:28px;border-top:1px solid var(--line);max-width:48em}
+.new-to-faq article{padding:22px 0;border-bottom:1px solid var(--line)}
+.new-to-faq h3{font-size:clamp(18px,1.5vw,22px);line-height:1.25}
+.new-to-faq p{margin-top:10px;color:var(--ink2);max-width:42em;line-height:1.65}
 
 /* seo: name in the H1, readable word list for search engines and screen readers */
 .h1-kick{display:block;font-family:var(--body);line-height:1.65}

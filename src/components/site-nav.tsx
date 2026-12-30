@@ -12,12 +12,12 @@ const SERVICES = [
   {
     href: "/ai-for-contractors",
     title: "For Contractors",
-    body: "Crews, quoting, job packs, and site ops.",
+    body: "Quotes, crew schedules, timesheets and invoices.",
   },
   {
     href: "/ai-for-small-business",
     title: "For Small Business",
-    body: "Admin, CRM, invoicing, and follow-ups.",
+    body: "Customer info, bookings, invoices and follow-ups.",
   },
 ] as const;
 

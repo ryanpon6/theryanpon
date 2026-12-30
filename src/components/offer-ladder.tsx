@@ -10,8 +10,8 @@ const STEPS = [
   },
   {
     id: "02",
-    title: "Try one piece",
-    body: "Just crew scheduling, or just estimates and invoices, set up around your company. Both are included automatically if you go with Core.",
+    title: "Start with one piece",
+    body: "Just a new website, or one simple tool for your biggest headache (like quotes, crew scheduling, or follow-ups).",
   },
   {
     id: "03",
