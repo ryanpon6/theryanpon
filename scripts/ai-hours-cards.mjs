@@ -21,7 +21,6 @@ const TITLES = [
   { slug: "spreadsheet-hero", title: "Spreadsheet Hero" },
   { slug: "template-pro", title: "Template Pro" },
   { slug: "systems-builder", title: "Systems Builder" },
-  { slug: "office-manager", title: "Office Manager" },
   { slug: "fully-automated", title: "Fully Automated" },
 ];
 

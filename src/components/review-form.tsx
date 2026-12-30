@@ -36,7 +36,7 @@ export function ReviewForm({
     setBusinessType("Trades & construction");
     if (picked) setTrade(picked.reviewTrade);
     const tradeBit = picked ? `My trade is ${picked.label}.` : "I run a trade company.";
-    const hoursBit = hours ? ` AI Hours Back estimated about ${hours} hours a week I could get back.` : "";
+    const hoursBit = hours ? ` AI Hours Back estimated about ${hours} ${hours === "1" ? "hour" : "hours"} a week I could get back.` : "";
     setLeak(`${tradeBit}${hoursBit}`.trim());
   }, []);
 

@@ -41,12 +41,11 @@ export type MethodId = (typeof METHODS)[number]["id"];
 
 /** Office titles, lowest to highest. Score is 0 to 15. */
 export const TITLES = [
-  { min: 0, max: 2, title: "Paper Pusher", slug: "paper-pusher" },
-  { min: 3, max: 5, title: "Spreadsheet Hero", slug: "spreadsheet-hero" },
-  { min: 6, max: 8, title: "Template Pro", slug: "template-pro" },
-  { min: 9, max: 11, title: "Systems Builder", slug: "systems-builder" },
-  { min: 12, max: 13, title: "Office Manager", slug: "office-manager" },
-  { min: 14, max: 15, title: "Fully Automated", slug: "fully-automated" },
+  { min: 0, max: 3, title: "Paper Pusher", slug: "paper-pusher" },
+  { min: 4, max: 6, title: "Spreadsheet Hero", slug: "spreadsheet-hero" },
+  { min: 7, max: 9, title: "Template Pro", slug: "template-pro" },
+  { min: 10, max: 12, title: "Systems Builder", slug: "systems-builder" },
+  { min: 13, max: 15, title: "Fully Automated", slug: "fully-automated" },
 ] as const;
 
 export type TitleSlug = (typeof TITLES)[number]["slug"];

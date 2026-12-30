@@ -61,7 +61,6 @@ const AI_HOURS_TITLES = [
   "spreadsheet-hero",
   "template-pro",
   "systems-builder",
-  "office-manager",
   "fully-automated",
 ];
 

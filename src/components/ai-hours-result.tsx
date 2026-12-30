@@ -87,7 +87,7 @@ export function AiHoursResult({ bucketId }: { bucketId: string }) {
             <p className="ah-honest">Based on Ryan's own business, not a survey.</p>
 
             <figure className="ah-card">
-              <img src={card} alt={`Share card: AI owes me ${parsed.bucket === 20 ? "20+" : bucketLabel(parsed.bucket)} hours a week. ${title}.`} width={1200} height={630} />
+              <img src={card} alt={`Share card: AI owes me ${parsed.bucket === 20 ? "20+" : bucketLabel(parsed.bucket)} ${parsed.bucket === 1 ? "hour" : "hours"} a week. ${title}.`} width={1200} height={630} />
             </figure>
 
             <div className="ah-share">

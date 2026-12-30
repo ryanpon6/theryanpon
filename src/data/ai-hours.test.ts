@@ -24,11 +24,14 @@ test("title ladder covers 0 to 15 with office titles", () => {
   assert.equal(TITLES[0].title, "Paper Pusher");
   assert.equal(TITLES[TITLES.length - 1].title, "Fully Automated");
   assert.equal(titleForScore(0).title, "Paper Pusher");
-  assert.equal(titleForScore(2).title, "Paper Pusher");
-  assert.equal(titleForScore(3).title, "Spreadsheet Hero");
-  assert.equal(titleForScore(8).title, "Template Pro");
-  assert.equal(titleForScore(11).title, "Systems Builder");
-  assert.equal(titleForScore(12).title, "Office Manager");
+  assert.equal(titleForScore(3).title, "Paper Pusher");
+  assert.equal(titleForScore(4).title, "Spreadsheet Hero");
+  assert.equal(titleForScore(6).title, "Spreadsheet Hero");
+  assert.equal(titleForScore(7).title, "Template Pro");
+  assert.equal(titleForScore(9).title, "Template Pro");
+  assert.equal(titleForScore(10).title, "Systems Builder");
+  assert.equal(titleForScore(12).title, "Systems Builder");
+  assert.equal(titleForScore(13).title, "Fully Automated");
   assert.equal(titleForScore(15).title, "Fully Automated");
 });
 
@@ -49,7 +52,7 @@ test("hours back is hours times the savings rate", () => {
   const result = scoreAnswers({ trade: "landscaping", jobs, hourlyRate: 40 });
   assert.equal(result.hoursBack, 4 * 0.5 + 2 * 0.3 + 4 * 0.15 + 0 + 0);
   assert.equal(result.score, 0 + 1 + 2 + 3 + 0);
-  assert.equal(result.title, "Template Pro");
+  assert.equal(result.title, "Spreadsheet Hero");
   assert.ok(result.monthly && result.monthly > 0);
 });
 
@@ -84,8 +87,8 @@ test("share text and X intent stay editable and never post for the user", () => 
   const text = shareText({ bucketLabel: "6", title: "Template Pro" });
   assert.equal(text, `AI owes me 6 hours a week. I'm a "Template Pro". How many does it owe you?`);
   assert.equal(
-    shareText({ bucketLabel: "12", title: "Office Manager" }),
-    `AI owes me 12 hours a week. I'm an "Office Manager". How many does it owe you?`,
+    shareText({ bucketLabel: "12", title: "Systems Builder" }),
+    `AI owes me 12 hours a week. I'm a "Systems Builder". How many does it owe you?`,
   );
   const href = tweetIntent(text, "https://theryanpon.com/ai-hours/r/6-template-pro");
   assert.match(href, /^https:\/\/x\.com\/intent\/post\?text=/);
