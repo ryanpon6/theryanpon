@@ -52,6 +52,8 @@ Squarespace 301s live in `public/_redirects` (57 rules) and in
 `src/lib/legacy-redirects.ts`. `www.theryanpon.com` 301s to
 `https://theryanpon.com` in the Worker, keeping the path and query.
 
+Before writing or editing any blog post, read `docs/blog-writing-guide.md` and follow it.
+
 ---
 
 ## Skills (in `.grok/skills/` — consult BEFORE building)

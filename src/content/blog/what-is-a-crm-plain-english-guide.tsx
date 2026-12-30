@@ -1,70 +1,61 @@
-import { Callout, PostTable } from "@/components/blog/blocks";
+import { Callout, Figure, PostTable } from "@/components/blog/blocks";
 
 export default function WhatIsACrmBody() {
   return (
     <>
-      <p>When I started looking at software for my company, every page assumed I already knew what a CRM was. I did not. I had to Google it, then Google half the words on the next page. If that has happened to you, this is the plain version I wish someone had handed me.</p>
-      <p>I have run Landscape Specialists Ltd. in Edmonton since 2009. For a long time our customer notes lived in texts, a spreadsheet, and paper. That is normal. It is also how a name, a quote, or an unpaid bill goes missing.</p>
-      <h2>What the letters mean</h2>
-      <p>CRM stands for Customer Relationship Management. That name sounds like a sales department in a tall building. For a contractor or a small shop, it is simpler than that.</p>
-      <p>A CRM is one app that keeps your customers, quotes, jobs and invoices together, instead of texts, spreadsheets and paper.</p>
-      <p>A quote is the price you offer before the work. A job is the work itself, once they say yes. An invoice is the bill you send after the work. A customer is anyone who has asked you for a price, booked you, or paid you. The CRM is the one place those four things sit together, under that person's name.</p>
-      <Callout title="The short version.">If you can find the person, the price you gave them, the day you are going, and whether they paid, in one place, you already understand a CRM.</Callout>
-      <h2>What it looks like without one</h2>
-      <p>Most small companies already keep this information. It is just scattered.</p>
-      <p>A customer texts you on Tuesday. You write the address on a scrap of paper. You price the job in your head, or in a spreadsheet. A spreadsheet is a grid of rows and columns on a computer, like Excel. You send the quote by email. The job happens. The invoice sits in a folder, or in a pile on the truck seat. Two weeks later they ask if you got the payment, and you are hunting through three places to answer.</p>
-      <p>None of that means you are bad at business. It means the notes live wherever they landed that day.</p>
-      <p>I used to write a quote on paper and leave it on the door. Then I kept a stack of copies and hoped someone would call.</p>
-      <h2>What goes on one customer card</h2>
-      <p>Think of one card for each customer. On that card you keep:</p>
+      <p>When I first got into this stuff, every website assumed I already knew what a CRM was. I didn't. I felt dumb and embarrassed, and I had to Google it before I could see why anyone would want one.</p>
+      <p>So here's the answer I was looking for, from one contractor to another.</p>
+      <h2>What a CRM is</h2>
+      <p>A CRM is one app that holds your customers, quotes, jobs and invoices. It takes over from the texts, the spreadsheet and the paper on your dash.</p>
+      <p>The letters stand for customer relationship management. You can forget that part. "A customer list that remembers everything" is closer.</p>
+      <Callout title="You already have one.">If you have repeat customers, you already run a CRM. It's just spread across your phone, your truck and your head.</Callout>
+      <h2>What one looks like</h2>
+      <p>This is a visit page from the app I built for my own lawn crews. The customer and the address are made up.</p>
+      <div style={{ maxWidth: 320 }}>
+        <Figure
+          src="/img/lawn-visit-before-after-photo-proof.webp"
+          alt="CRM visit page on a phone showing a customer's address, gate code, dog warning, before and after photos and a job checklist"
+          width={780}
+          height={1688}
+          caption="My own lawn CRM, with demo data."
+        />
+      </div>
+      <p>The address, the gate code, the dog, the photos and the list of what has to get done are all on one page. The crew doesn't need to phone the office for any of it.</p>
+      <h2>The same phone call, with and without one</h2>
+      <p>Say a customer from last spring calls and asks, "Same price as last time?"</p>
+      <p><strong>Without a CRM,</strong> you tell her you'll call back. Then you scroll through old texts, check the truck for the paper copy, and take your best guess.</p>
+      <p><strong>With a CRM,</strong> you type her name. Last year's price, the day you were there and whether she paid are all on the same page, so you can answer while she's still on the phone.</p>
+      <h2>Try it on paper tonight</h2>
+      <p>You don't have to buy anything to find out if you need one. Write down your last 10 customers. Beside each name, fill in these four things without calling anyone:</p>
+      <ol>
+        <li>What you quoted them.</li>
+        <li>The day you did the work, or the day you're going.</li>
+        <li>Whether they've paid.</li>
+        <li>The last thing you told them.</li>
+      </ol>
+      <p>If that was easy, keep your notebook. If you had to dig through three different places, that digging is the job a CRM takes off you.</p>
+      <h2>When a notebook is still fine</h2>
+      <p>If you're new, you work alone and you only have a handful of customers, a notebook or a spreadsheet will carry you. Learn how you like to work first.</p>
+      <p>It's time to look at a CRM when:</p>
       <ul>
-        <li><strong>Who they are.</strong> Name, phone, email, and the address of the job.</li>
-        <li><strong>What they asked for.</strong> The work, in the words they used.</li>
-        <li><strong>The quote.</strong> What you offered, and whether they said yes, no, or nothing yet.</li>
-        <li><strong>The job.</strong> When you are going, and any notes the crew needs.</li>
-        <li><strong>The invoice.</strong> What you billed, and whether it is paid.</li>
-        <li><strong>The last conversation.</strong> So the next person who talks to them is not starting from zero.</li>
+        <li>Someone besides you needs the same information.</li>
+        <li>You forgot to call somebody back about a quote.</li>
+        <li>You found an unpaid invoice by accident.</li>
+        <li>You're the only person who knows where everything is.</li>
       </ul>
-      <p>When they text again next spring, you open the card. You are not scrolling a year of messages to find the gate code.</p>
-      <h2>A week in a trade, a sales job, or a small shop</h2>
-      <p>Say you fit pipe, or you sell for a small company, or you own a shop in Edmonton.</p>
-      <p>Monday, someone asks for a price. You write the quote.</p>
-      <p>Wednesday, they have not answered. You meant to follow up. A follow-up is checking back with someone who asked for a price and then went quiet. The day got away.</p>
-      <p>Friday, a different customer asks when you can come. You check a paper calendar, a group text, and your memory.</p>
-      <p>Sunday night, you try to remember who still owes you, and whose timesheet is still sitting in a truck.</p>
-      <p>A CRM will not swing a wrench, close a sale, or run the till. It can show you the open quotes, the jobs on the calendar, and the invoices that are still unpaid, on one screen. That is the whole point.</p>
+      <h2>What to ask before you buy one</h2>
       <PostTable
-        head={["Without a CRM", "With a CRM"]}
+        head={["Ask this", "Here's why"]}
         rows={[
-          ["The quote is in a text thread.", "The quote sits on the customer card."],
-          ["The schedule is on paper or in someone's head.", "The job has a day, and the notes are with it."],
-          ["The invoice is in a folder or an email.", "The bill sits with the same customer."],
-          ["Only one person knows the story.", "Anyone you trust can open the same card."],
+          ["Is it monthly, per person, or one price?", "Paying per person adds up as your crew grows."],
+          ["Can my crew use it on a phone?", "If they won't open it, you'll be the one filling it in."],
+          ["Can I take my customer list with me?", "It's your list. You should be able to download it and leave."],
+          ["Who sets it up?", "An empty CRM helps nobody. Someone has to load your customers and prices."],
         ]}
       />
-      <h2>Notebook, spreadsheet, or CRM?</h2>
-      <p>A notebook works when you have a handful of customers and you are the only person who needs the notes.</p>
-      <p>A spreadsheet works for a while too. The trouble starts when two people need the same list, or when the quote is in one file, the schedule is in another, and the invoice is in a third. Someone updates one copy. Someone else is still looking at last week's copy.</p>
-      <p>You probably want a CRM when:</p>
-      <ul>
-        <li>Customers come back, or you hope they will.</li>
-        <li>Someone besides you needs to see the same notes.</li>
-        <li>Quotes, jobs, or invoices are starting to slip.</li>
-        <li>You are tired of being the only person who knows where everything is.</li>
-      </ul>
-      <p>If you are brand new, with a few jobs a month, a notebook can still be the right tool. Learn how you actually work first. The software should fit that.</p>
-      <h2>What a CRM is not</h2>
-      <p>It is not a robot that runs the company.</p>
-      <p>It is not a promise that every lead will buy. A lead is a person who asked about the work and has not hired you yet.</p>
-      <p>It is not a replacement for picking up the phone.</p>
-      <p>Software can hold the list. You still decide the price, the schedule, and what you say to the customer. I do not guarantee a result from any tool. A tidy list still needs a person who answers it.</p>
-      <p>Some CRMs are huge. They try to fit every industry, so you pay for screens you never open. I wrote about that in <a href="/blog/why-im-building-my-own-crm">Why I Built My Own CRM Instead of Using an All-in-One</a>.</p>
-      <h2>Where AI fits, in one sentence</h2>
-      <p>AI stands for artificial intelligence. AI is software that can read and write. It writes the first draft of a quote, email or reminder. You check it and press send.</p>
-      <p>A CRM holds the facts. AI can help draft the words. They are not the same thing. A CRM can work with no AI in it at all. I explain what AI can and cannot do in <a href="/blog/what-can-ai-do-small-business-edmonton">What can AI actually do for a small business in Edmonton?</a></p>
-      <h2>If you want a next step</h2>
-      <p>If you run a trade and you want this explained against your own week, start with <a href="/ai-for-contractors">AI for contractors</a>. If a Company Review is the right first look, that page has the details. The review is $795 + GST. I look at how the company runs and write down what to fix first. I will tell you if a notebook is still enough.</p>
-      <p>If you are newer to the AI side than the CRM side, read <a href="/blog/what-can-ai-do-small-business-edmonton">the plain-English AI post</a> next.</p>
+      <p>I used a big all-in-one CRM for about two years and never opened most of it. Here's <a href="/blog/why-im-building-my-own-crm">why I built my own instead</a>.</p>
+      <h2>Does it need AI?</h2>
+      <p>No. A CRM holds the facts. AI can use those facts to write a first draft, like a note to someone who hasn't answered your quote. You read it, fix it and send it. Here's <a href="/blog/what-can-ai-do-small-business-edmonton">what AI can and can't do for a small business</a>.</p>
     </>
   );
 }
