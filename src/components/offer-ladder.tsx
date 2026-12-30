@@ -5,7 +5,7 @@ const STEPS = [
   {
     id: "01",
     title: "Company Review",
-    body: "I look at how your office runs and hand you a list of what to fix first.",
+    body: "I spend about 2.5 hours at your business, then give you a written plan of what to fix first.",
     price: true,
   },
   {

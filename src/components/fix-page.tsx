@@ -402,7 +402,7 @@ export function FixPage() {
             </Reveal>
             <Reveal className="prose">
               <p className="lead">
-                A quote that takes three hours. A website that never brings in a call. A client phoning for an ETA. For seventeen years those were my problems, and nobody was coming to fix them.
+                A quote that takes three hours. A website that never brings in a call. A client phoning to ask when you'll show up. For seventeen years those were my problems, and nobody was coming to fix them.
               </p>
               <p>
                 So I learned how to fix them myself. Since 2009,{" "}
