@@ -18,7 +18,7 @@ export const CHAPTERS = [
     id: "crews",
     index: "01",
     short: "Crews",
-    kicker: "Crews & job packs",
+    kicker: "Everything the crew needs for the day",
     title: "Every crew leaves with the job.",
     body: "Site, material list, and the drawing go with each crew. The client gets a heads-up. You still look it over before it goes.",
     badge: "7:00 AM · Job site",

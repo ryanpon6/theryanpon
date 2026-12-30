@@ -23,7 +23,7 @@ const SKILLS = [
   "Marketing",
   "Sales",
   "Carpentry",
-  "CRM",
+  "Customer lists",
 ];
 
 const SITE = "https://theryanpon.com/";
@@ -308,6 +308,9 @@ export function FixPage() {
                 decoding="async"
               />
             </div>
+            <p className="hero-offer">
+              I build websites that get found on Google, and one simple app for your quotes, schedule, customers and invoices. Less paperwork at night.
+            </p>
             <img className="hero-sign" src="/img/ryan-pon-signature.webp" alt="" width={600} height={319} />
           </div>
         </section>
@@ -315,6 +318,27 @@ export function FixPage() {
         <Section2 />
 
         <StartSmallStrip />
+
+        <section className="new-to" id="new-to-this" aria-labelledby="new-to-heading">
+          <div className="wrap">
+            <p className="kick">Plain answers</p>
+            <h2 id="new-to-heading">New to this?</h2>
+            <div className="new-to-faq">
+              <article>
+                <h3>What is a CRM?</h3>
+                <p>One app for your customers, quotes, jobs and invoices, instead of texts, spreadsheets and paper. (Tech people call it a CRM.)</p>
+              </article>
+              <article>
+                <h3>What does AI do here?</h3>
+                <p>It writes the first draft of a quote, email or reminder. You check it and press send.</p>
+              </article>
+              <article>
+                <h3>Do I need to be good with computers?</h3>
+                <p>No. If you can text, you can use it.</p>
+              </article>
+            </div>
+          </div>
+        </section>
 
         <section id="work" style={{ paddingTop: 0 }}>
           <div className="wrap">
