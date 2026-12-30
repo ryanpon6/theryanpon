@@ -173,7 +173,7 @@ const POST_LIST = [
     quick:
       "AI is software that can read and write. It writes the first draft of a quote, email or reminder. You check it and press send. For a small business in Edmonton, that can help with quotes from your notes, replies to repeat questions, and follow-ups. It won't run the company or replace your judgment.",
     field:
-      "In my own company, timesheets used to sit in Excel spreadsheets. I moved them onto my own portal, so the hours land in one place as the work happens.",
+      "Follow-ups in my own company used to mean chasing messages by hand. Now they go out automatically. That's automation more than AI: I set the rule once, and it runs.",
     faqs: [
       {
         q: "Will AI run my business for me?",

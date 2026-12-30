@@ -1,6 +1,6 @@
 // AI Hours Back: scoring, buckets and share cards.
-// Savings rates are Ryan's numbers, not a survey. Title is based on how
-// automated the office already is, not on hours.
+// Savings rates are Ryan's numbers from his own business. The title uses
+// only jobs with more than 0 hours: average those title points, times 5, rounded.
 
 export const AI_HOURS_PATH = "/ai-hours";
 export const AI_HOURS_ORIGIN = "https://theryanpon.com";
@@ -174,6 +174,18 @@ export function emptyJobs(): Record<JobId, JobAnswer> {
   };
 }
 
+/** True when at least one job has hours, so a title can be scored. */
+export function hasHoursToScore(jobs: Record<JobId, JobAnswer>) {
+  return JOBS.some((job) => clampHours(jobs[job.id]?.hours ?? 0) > 0);
+}
+
+export function titleScoreFromJobs(jobs: Record<JobId, JobAnswer>) {
+  const scored = JOBS.filter((job) => clampHours(jobs[job.id]?.hours ?? 0) > 0);
+  if (scored.length === 0) return 0;
+  const points = scored.reduce((sum, job) => sum + (methodById(jobs[job.id].method)?.score ?? 0), 0);
+  return Math.round((points / scored.length) * 5);
+}
+
 export function scoreAnswers(answers: Answers): ScoreResult {
   const lines = JOBS.map((job) => {
     const answer = answers.jobs[job.id];
@@ -191,7 +203,7 @@ export function scoreAnswers(answers: Answers): ScoreResult {
     };
   });
   const hoursBack = lines.reduce((sum, line) => sum + line.hoursBack, 0);
-  const score = lines.reduce((sum, line) => sum + (methodById(line.method)?.score ?? 0), 0);
+  const score = titleScoreFromJobs(answers.jobs);
   const title = titleForScore(score);
   const bucket = hourBucket(hoursBack);
   const rate = answers.hourlyRate;
@@ -237,7 +249,7 @@ export function landingShare() {
   return {
     title: "AI Hours Back: how many office hours could you get back?",
     description:
-      "A free check for contractors. Pick your trade, tap how you do quotes, follow-ups, paperwork, scheduling and invoicing, and see the hours. Based on Ryan's own business, not a survey.",
+      "A free check for contractors. Pick your trade, tap how you do quotes, follow-ups, paperwork, scheduling and invoicing, and see the hours. Based on Ryan's own business.",
     url: `${AI_HOURS_ORIGIN}${AI_HOURS_PATH}`,
     image: AI_HOURS_LANDING_CARD,
   };
@@ -250,7 +262,7 @@ export function resultShare(id: string) {
   const unit = hours === "1" ? "hour" : "hours";
   return {
     title: `AI owes me ${hours} ${unit} a week. I'm ${titleArticle(parsed.title)} ${parsed.title}.`,
-    description: `AI Hours Back result: ${parsed.title}. Based on Ryan's own business, not a survey. Check your own hours at theryanpon.com/ai-hours.`,
+    description: `AI Hours Back result: ${parsed.title}. Based on Ryan's own business. Check your own hours at theryanpon.com/ai-hours.`,
     url: resultUrl(parsed.id),
     image: cardPath(parsed.id),
   };

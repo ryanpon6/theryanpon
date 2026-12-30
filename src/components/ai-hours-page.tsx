@@ -8,6 +8,7 @@ import {
   TITLES,
   TRADES,
   emptyJobs,
+  hasHoursToScore,
   resultPath,
   scoreAnswers,
   storeAnswers,
@@ -23,7 +24,8 @@ export function AiHoursPage() {
   const [jobs, setJobs] = useState(emptyJobs);
   const [rate, setRate] = useState("");
   const [started, setStarted] = useState(false);
-  const ready = Boolean(trade);
+  const hoursReady = hasHoursToScore(jobs);
+  const ready = Boolean(trade) && hoursReady;
 
   const preview = useMemo(() => {
     if (!trade) return null;
@@ -52,7 +54,7 @@ export function AiHoursPage() {
   }
 
   function onFinish() {
-    if (!trade || !preview) return;
+    if (!trade || !preview || !hasHoursToScore(jobs)) return;
     const hourlyRate = Number(rate);
     const answers = {
       trade,
@@ -90,7 +92,7 @@ export function AiHoursPage() {
             <p className="ah-lead">
               Pick your trade. Then tell me how long 5 office jobs take, and how you do them now. No sign-up. Nothing to download.
             </p>
-            <p className="ah-honest">Based on Ryan's own business, not a survey.</p>
+            <p className="ah-honest">Based on Ryan's own business.</p>
           </div>
         </section>
 
@@ -172,12 +174,13 @@ export function AiHoursPage() {
                   See my hours <span aria-hidden="true">→</span>
                 </button>
               </div>
-              {!ready ? <p className="ah-note">Pick a trade to see your hours.</p> : null}
+              {!trade ? <p className="ah-note">Pick a trade to see your hours.</p> : null}
+              {trade && !hoursReady ? <p className="ah-note">Add hours to at least one job.</p> : null}
 
               <details className="ah-score">
                 <summary>How we score this</summary>
                 <p className="ah-note">
-                  Hours back = each job's hours a week, times a savings percent for how you do it now. The title comes from how automated you already are, not from the hours.
+                  Hours back = each job's hours a week, times a savings percent for how you do it now. The title only uses jobs with more than 0 hours.
                 </p>
                 <table>
                   <thead>
@@ -198,14 +201,17 @@ export function AiHoursPage() {
                   </tbody>
                 </table>
                 <p className="ah-note">
-                  Add the 5 title points. That score, from 0 to 15, picks the office title:
+                  Take the average of those jobs' title points, times 5, and round. That score, from 0 to 15, picks the office title:
                   {" "}
                   {TITLES.map((title) => `${title.title} (${title.min} to ${title.max})`).join(", ")}.
                 </p>
                 <p className="ah-note">
+                  Jobs left at 0 hours do not count toward the title. If every job is at 0 hours, add hours to at least one job.
+                </p>
+                <p className="ah-note">
                   If you type your own hourly rate, dollars a month = hours back × that rate × 52 weeks ÷ 12. That is your number, not a made-up wage.
                 </p>
-                <p className="ah-note">Based on Ryan's own business, not a survey.</p>
+                <p className="ah-note">Based on Ryan's own business.</p>
               </details>
             </div>
           </div>

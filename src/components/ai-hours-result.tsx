@@ -84,7 +84,7 @@ export function AiHoursResult({ bucketId }: { bucketId: string }) {
             </h1>
             <p className="ah-title">{title}</p>
             {trade ? <p className="ah-trade">{trade.label}</p> : <p className="ah-trade">A shared result card. Your own numbers can be different.</p>}
-            <p className="ah-honest">Based on Ryan's own business, not a survey.</p>
+            <p className="ah-honest">Based on Ryan's own business.</p>
 
             <figure className="ah-card">
               <img src={card} alt={`Share card: AI owes me ${parsed.bucket === 20 ? "20+" : bucketLabel(parsed.bucket)} ${parsed.bucket === 1 ? "hour" : "hours"} a week. ${title}.`} width={1200} height={630} />
@@ -118,7 +118,7 @@ export function AiHoursResult({ bucketId }: { bucketId: string }) {
               <summary>How we score this</summary>
               {mine ? (
                 <>
-                  <p className="ah-note">Hours back = each job's hours a week, times the savings percent for how you do it now.</p>
+                  <p className="ah-note">Hours back = each job's hours a week, times the savings percent for how you do it now. The title only uses jobs with more than 0 hours: average those title points, times 5, and round.</p>
                   <ul className="ah-lines">
                     {mine.result.lines.map((line) => (
                       <li key={line.job}>
@@ -132,10 +132,10 @@ export function AiHoursResult({ bucketId }: { bucketId: string }) {
                 </>
               ) : (
                 <p className="ah-note">
-                  By hand counts 50% of the hours. Templates count 30%. Some software counts 15%. Already automated counts 0%. The title uses how automated the 5 jobs are, from Paper Pusher up to Fully Automated.
+                  By hand counts 50% of the hours. Templates count 30%. Some software counts 15%. Already automated counts 0%. The title only uses jobs with more than 0 hours: average those title points, times 5, and round. That score, from 0 to 15, runs from Paper Pusher up to Fully Automated. Jobs left at 0 hours do not count toward the title.
                 </p>
               )}
-              <p className="ah-note">Based on Ryan's own business, not a survey.</p>
+              <p className="ah-note">Based on Ryan's own business.</p>
             </details>
 
             <div className="ah-cta">
