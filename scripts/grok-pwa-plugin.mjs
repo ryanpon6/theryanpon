@@ -17,6 +17,7 @@ import {
   renderWebManifest,
   snapshotOgIdentity,
 } from "./grok-pwa-shared.mjs";
+import { shareSite } from "../src/data/blog-share.ts";
 
 export const GROK_OG_IDENTITY_ID = "virtual:grok-og-identity";
 
@@ -105,6 +106,7 @@ function wrapHtmlResponses(middlewares, cwd) {
     const injector = createHeadInjector({
       host,
       cwd,
+      site: shareSite(pathOnly, snapshotOgIdentity(cwd).site),
     });
     let mode = null; // null = undecided, "inject" | "passthrough"
 

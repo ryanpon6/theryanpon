@@ -309,6 +309,9 @@ function QuestionHero() {
         <p className="fp-alt">
           <a href="/ai-for-small-business">Not a trade? See AI for small business</a>
         </p>
+        <p className="fp-alt">
+          <a href="/ai-hours">See how many office hours AI could give back</a>
+        </p>
         <div className="qh-grid">
           {QUESTIONS.map((item, index) => (
             <button

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -298,6 +298,8 @@ function stageProject(sharedSource) {
   writeFileSync(join(dir, "scripts/check-share-card.mjs"), readFileSync(join(root, "scripts/check-share-card.mjs")));
   writeFileSync(join(dir, "src/lib/og/site.json"), readFileSync(join(root, "src/lib/og/site.json")));
   writeFileSync(join(dir, "public/og.jpg"), "x");
+  const cards = join(root, "public/img/ai-hours");
+  if (existsSync(cards)) cpSync(cards, join(dir, "public/img/ai-hours"), { recursive: true });
   return dir;
 }
 

@@ -92,9 +92,15 @@ test("every section and post is in the sitemap", () => {
 
 test("shared links: blog pages get their own card, everything else keeps the home page card", () => {
   const home = { title: "Home", description: "Home page", url: "https://theryanpon.com/", card: "custom" };
-  for (const path of ["/", "/about", "/ai-for-contractors", "/blog/not-a-post", "/blogs"]) {
+  for (const path of ["/", "/about", "/ai-for-contractors", "/blog/not-a-post", "/blogs", "/ai-hours/r/not-a-bucket"]) {
     assert.equal(shareSite(path, home), home, `${path} should keep the home page card`);
   }
+  const tool = shareSite("/ai-hours", home);
+  assert.equal(tool.url, "https://theryanpon.com/ai-hours");
+  assert.equal(tool.image, "/img/ai-hours/share.png");
+  const result = shareSite("/ai-hours/r/6-template-pro", home);
+  assert.equal(result.url, "https://theryanpon.com/ai-hours/r/6-template-pro");
+  assert.equal(result.image, "/img/ai-hours/6-template-pro.png");
   for (const post of POSTS) {
     const card = shareSite(`/blog/${post.slug}`, home);
     assert.equal(card.title, post.title);
