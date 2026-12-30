@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { LiquidCheck, LiquidFx, LiquidRing, type FxState } from "@/components/LiquidFx";
 import { ReviewThanks } from "@/components/review-thanks";
+import { tradeById } from "@/data/ai-hours";
 import { BUSINESS_TYPES, REVIEW_TRADES, sendReviewRequest } from "@/lib/review-mail";
 import "@/review-form.css";
 import "@/styles/liquid-glass.css";
@@ -23,6 +24,21 @@ export function ReviewForm({
   const [formError, setFormError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [businessType, setBusinessType] = useState("");
+  const [trade, setTrade] = useState("");
+  const [leak, setLeak] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tradeId = params.get("trade") ?? "";
+    const hours = params.get("hours") ?? "";
+    const picked = tradeById(tradeId);
+    if (!picked && !hours) return;
+    setBusinessType("Trades & construction");
+    if (picked) setTrade(picked.reviewTrade);
+    const tradeBit = picked ? `My trade is ${picked.label}.` : "I run a trade company.";
+    const hoursBit = hours ? ` AI Hours Back estimated about ${hours} ${hours === "1" ? "hour" : "hours"} a week I could get back.` : "";
+    setLeak(`${tradeBit}${hoursBit}`.trim());
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,7 +51,7 @@ export function ReviewForm({
     const email = String(data.get("email") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
     const businessTypeValue = String(data.get("businessType") ?? "").trim();
-    const trade = businessTypeValue === "Trades & construction" ? String(data.get("trade") ?? "").trim() : "";
+    const tradeValue = businessTypeValue === "Trades & construction" ? String(data.get("trade") ?? "").trim() : "";
     const leak = String(data.get("leak") ?? "").trim();
     const companyFax = String(data.get("companyFax") ?? "");
     const next: Record<string, string> = {};
@@ -43,7 +59,7 @@ export function ReviewForm({
     if (!company) next.company = "Add your company.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "That email doesn't look right.";
     if (!businessTypeValue) next.businessType = "Pick a type of business.";
-    if (businessTypeValue === "Trades & construction" && !trade) next.trade = "Pick a trade.";
+    if (businessTypeValue === "Trades & construction" && !tradeValue) next.trade = "Pick a trade.";
     setErrors(next);
     setFormError("");
     if (Object.keys(next).length) return;
@@ -52,7 +68,7 @@ export function ReviewForm({
     const t0 = performance.now();
     try {
       const result = await sendReviewRequest({
-        data: { name, company, website, email, phone, businessType: businessTypeValue, trade, leak, companyFax },
+        data: { name, company, website, email, phone, businessType: businessTypeValue, trade: tradeValue, leak, companyFax },
       });
       const left = 1200 - (performance.now() - t0);
       if (left > 0) await new Promise((r) => setTimeout(r, left));
@@ -141,11 +157,17 @@ export function ReviewForm({
           {businessType === "Trades & construction" ? (
             <label>
               Trade
-              <select name="trade" defaultValue="" required aria-invalid={errors.trade ? true : undefined}>
+              <select
+                name="trade"
+                value={trade}
+                required
+                aria-invalid={errors.trade ? true : undefined}
+                onChange={(event) => setTrade(event.target.value)}
+              >
                 <option value="">Choose a trade</option>
-                {REVIEW_TRADES.map((trade) => (
-                  <option key={trade} value={trade}>
-                    {trade}
+                {REVIEW_TRADES.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
                   </option>
                 ))}
               </select>
@@ -154,7 +176,13 @@ export function ReviewForm({
           ) : null}
           <label>
             What wastes the most time right now?
-            <textarea name="leak" rows={4} placeholder="Quotes take forever, leads go cold, crew hours are a mess..." />
+            <textarea
+              name="leak"
+              rows={4}
+              value={leak}
+              onChange={(event) => setLeak(event.target.value)}
+              placeholder="Quotes take forever, leads go cold, crew hours are a mess..."
+            />
           </label>
           <label className="review-hp" aria-hidden="true">
             Company fax

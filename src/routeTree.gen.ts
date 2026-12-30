@@ -13,11 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiForContractorsRouteImport } from './routes/ai-for-contractors'
 import { Route as AiForSmallBusinessRouteImport } from './routes/ai-for-small-business'
+import { Route as AiHoursRouteImport } from './routes/ai-hours'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as AiHoursIndexRouteImport } from './routes/ai-hours.index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as BlogContractorsRouteImport } from './routes/blog/contractors'
 import { Route as BlogHomeownersRouteImport } from './routes/blog/homeowners'
+import { Route as AiHoursRBucketRouteImport } from './routes/ai-hours.r.$bucket'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -39,10 +42,20 @@ const AiForSmallBusinessRoute = AiForSmallBusinessRouteImport.update({
   path: '/ai-for-small-business',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiHoursRoute = AiHoursRouteImport.update({
+  id: '/ai-hours',
+  path: '/ai-hours',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AiHoursIndexRoute = AiHoursIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AiHoursRoute,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
@@ -64,17 +77,25 @@ const BlogHomeownersRoute = BlogHomeownersRouteImport.update({
   path: '/blog/homeowners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiHoursRBucketRoute = AiHoursRBucketRouteImport.update({
+  id: '/r/$bucket',
+  path: '/r/$bucket',
+  getParentRoute: () => AiHoursRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
+  '/ai-hours': typeof AiHoursRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/contractors': typeof BlogContractorsRoute
   '/blog/homeowners': typeof BlogHomeownersRoute
+  '/ai-hours/': typeof AiHoursIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/ai-hours/r/$bucket': typeof AiHoursRBucketRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,7 +106,9 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/contractors': typeof BlogContractorsRoute
   '/blog/homeowners': typeof BlogHomeownersRoute
+  '/ai-hours': typeof AiHoursIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/ai-hours/r/$bucket': typeof AiHoursRBucketRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -93,11 +116,14 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/ai-for-contractors': typeof AiForContractorsRoute
   '/ai-for-small-business': typeof AiForSmallBusinessRoute
+  '/ai-hours': typeof AiHoursRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/contractors': typeof BlogContractorsRoute
   '/blog/homeowners': typeof BlogHomeownersRoute
+  '/ai-hours/': typeof AiHoursIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/ai-hours/r/$bucket': typeof AiHoursRBucketRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -106,11 +132,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai-for-contractors'
     | '/ai-for-small-business'
+    | '/ai-hours'
     | '/privacy'
     | '/blog/$slug'
     | '/blog/contractors'
     | '/blog/homeowners'
+    | '/ai-hours/'
     | '/blog/'
+    | '/ai-hours/r/$bucket'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -121,18 +150,23 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/blog/contractors'
     | '/blog/homeowners'
+    | '/ai-hours'
     | '/blog'
+    | '/ai-hours/r/$bucket'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/ai-for-contractors'
     | '/ai-for-small-business'
+    | '/ai-hours'
     | '/privacy'
     | '/blog/$slug'
     | '/blog/contractors'
     | '/blog/homeowners'
+    | '/ai-hours/'
     | '/blog/'
+    | '/ai-hours/r/$bucket'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -140,6 +174,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AiForContractorsRoute: typeof AiForContractorsRoute
   AiForSmallBusinessRoute: typeof AiForSmallBusinessRoute
+  AiHoursRoute: typeof AiHoursRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogContractorsRoute: typeof BlogContractorsRoute
@@ -177,12 +212,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AiForSmallBusinessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-hours': {
+      id: '/ai-hours'
+      path: '/ai-hours'
+      fullPath: '/ai-hours'
+      preLoaderRoute: typeof AiHoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/ai-hours/': {
+      id: '/ai-hours/'
+      path: '/'
+      fullPath: '/ai-hours/'
+      preLoaderRoute: typeof AiHoursIndexRouteImport
+      parentRoute: typeof AiHoursRoute
     }
     '/blog/': {
       id: '/blog/'
@@ -212,14 +261,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHomeownersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-hours/r/$bucket': {
+      id: '/ai-hours/r/$bucket'
+      path: '/r/$bucket'
+      fullPath: '/ai-hours/r/$bucket'
+      preLoaderRoute: typeof AiHoursRBucketRouteImport
+      parentRoute: typeof AiHoursRoute
+    }
   }
 }
+
+interface AiHoursRouteChildren {
+  AiHoursIndexRoute: typeof AiHoursIndexRoute
+  AiHoursRBucketRoute: typeof AiHoursRBucketRoute
+}
+
+const AiHoursRouteChildren: AiHoursRouteChildren = {
+  AiHoursIndexRoute: AiHoursIndexRoute,
+  AiHoursRBucketRoute: AiHoursRBucketRoute,
+}
+
+const AiHoursRouteWithChildren =
+  AiHoursRoute._addFileChildren(AiHoursRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AiForContractorsRoute: AiForContractorsRoute,
   AiForSmallBusinessRoute: AiForSmallBusinessRoute,
+  AiHoursRoute: AiHoursRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogContractorsRoute: BlogContractorsRoute,

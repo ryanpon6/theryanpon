@@ -17,7 +17,7 @@
  *   - If the heal message says grokOgHeadTags could not be patched, put
  *     siteCanonicalUrl, og:url, and twitter:image back in that function.
  */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { grokOgHeadTags, snapshotOgIdentity } from "./grok-pwa-shared.mjs";
@@ -51,7 +51,57 @@ export function checkShareCard(root, api = {}) {
   }
   if (tags.some((t) => /property="x:game/.test(t)))
     problems.push("x:game tags are emitted (remove \"banner\"/\"type\" from site.json; theryanpon.com is not a game)");
+  problems.push(...checkAiHoursCards(root, headTags, site));
   return { problems, tags };
+}
+
+const AI_HOURS_BUCKETS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20];
+const AI_HOURS_TITLES = [
+  "paper-pusher",
+  "spreadsheet-hero",
+  "template-pro",
+  "systems-builder",
+  "fully-automated",
+];
+
+function pngSize(file) {
+  const buf = readFileSync(file);
+  if (buf.length < 24 || buf.toString("ascii", 1, 4) !== "PNG") return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function checkAiHoursCards(root, headTags, homeSite) {
+  const problems = [];
+  const cards = ["share.png", ...AI_HOURS_BUCKETS.flatMap((bucket) => AI_HOURS_TITLES.map((title) => `${bucket}-${title}.png`))];
+  for (const name of cards) {
+    const file = join(root, "public/img/ai-hours", name);
+    if (!existsSync(file)) {
+      problems.push(`public/img/ai-hours/${name} is missing`);
+      continue;
+    }
+    const size = pngSize(file);
+    if (!size || size.width !== 1200 || size.height !== 630)
+      problems.push(`public/img/ai-hours/${name} must be a 1200x630 PNG`);
+  }
+  const sample = {
+    ...homeSite,
+    title: "AI Hours Back sample",
+    description: "Sample",
+    url: "https://theryanpon.com/ai-hours/r/6-template-pro",
+    image: "/img/ai-hours/6-template-pro.png",
+  };
+  const sampleTags = headTags({ host: "theryanpon.grok.me", site: sample, cwd: root });
+  const want = {
+    "og:url": "https://theryanpon.com/ai-hours/r/6-template-pro",
+    "og:image": "https://theryanpon.com/img/ai-hours/6-template-pro.png",
+    "twitter:image": "https://theryanpon.com/img/ai-hours/6-template-pro.png",
+    "twitter:card": "summary_large_image",
+  };
+  for (const [key, value] of Object.entries(want)) {
+    const got = metaContent(sampleTags, key);
+    if (got !== value) problems.push("AI Hours " + key + " is " + JSON.stringify(got) + ", expected " + JSON.stringify(value));
+  }
+  return problems;
 }
 
 async function main() {

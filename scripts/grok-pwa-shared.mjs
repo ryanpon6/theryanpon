@@ -265,6 +265,23 @@ export function ogCardPublicPath(cwd = process.cwd()) {
   return "";
 }
 
+/** True when `asset` is a file under public/. Page cards live here, beside og.jpg. */
+function publicAssetExists(cwd, asset) {
+  const rel = String(asset ?? "")
+    .trim()
+    .replace(/^\//, "");
+  if (!rel || rel.includes("..")) return false;
+  return existsSync(join(cwd, "public", rel));
+}
+
+function explicitPageCard(site = {}, cwd = process.cwd()) {
+  const image = String(site.image ?? "").trim();
+  if (!image) return "";
+  const path = image.startsWith("/") ? image : `/${image}`;
+  if (path === "/og.jpg" || path === "/og.png") return "";
+  return publicAssetExists(cwd, path) ? path : "";
+}
+
 function detectCustomOgCard(cwd = process.cwd(), site = {}) {
   if (ogCardPublicPath(cwd)) return true;
   // Vercel runtime has no public/: trust a bake that already saw the file.
@@ -329,11 +346,16 @@ export function siteHasCustomCard(site = {}) {
  * Otherwise empty — caller emits the og.grok.me placeholder.
  */
 export function resolveOgCardAsset(site = {}, cwd = process.cwd()) {
+  // A page card (blog cover, AI Hours Back bucket) wins over the home og.jpg.
+  const pageCard = explicitPageCard(site, cwd);
+  if (pageCard) return pageCard;
   return ogCardPublicPath(cwd) || (detectCustomOgCard(cwd, site) ? String(site.image ?? "").trim() || "/og.jpg" : "");
 }
 
 /** Stamp `card=custom` when public/og.jpg or public/og.png is on disk. */
 function applyCustomCardFromFs(site, cwd) {
+  const pageCard = explicitPageCard(site, cwd);
+  if (pageCard) return { ...site, card: "custom", image: pageCard };
   const disk = ogCardPublicPath(cwd);
   if (!disk) return site;
   return { ...site, card: "custom", image: disk };
