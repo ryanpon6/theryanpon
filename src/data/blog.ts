@@ -99,6 +99,66 @@ function cover(slug: string, alt: string, concept: boolean): Cover {
 
 const POST_LIST = [
   {
+    slug: "what-is-a-client-portal-contractors",
+    section: "contractors",
+    title: "What is a client portal? Explained for contractors",
+    accent: "client portal",
+    seoTitle: "What Is a Client Portal? Explained for Contractors",
+    description:
+      "What is a client portal? Customers open their own private website to check on their jobs. See what to share, and try the idea on paper tonight.",
+    excerpt:
+      "Builders can check their lots on the portal I use at my landscaping company. Here's how to tell if one would help your business.",
+    datePublished: "2026-12-30T08:00:00-06:00",
+    dateModified: "2026-12-30T08:00:00-06:00",
+    cover: cover(
+      "what-is-a-client-portal-contractors",
+      "Temporary placeholder cover for this unpublished draft, a plain dark field until a real job site photo is added",
+      false,
+    ),
+    related: [
+      "what-is-a-crm-plain-english-guide",
+      "why-im-building-my-own-crm",
+      "what-can-ai-do-small-business-edmonton",
+    ],
+    quick:
+      "A client portal is a private website where your customers can check on their own jobs. You choose what they see, like what's finished, what's holding things up and photos from the site. It's worth considering if you're answering the same question about job progress over and over.",
+    field:
+      "At Landscape Specialists, my company website pulls its season counts from the same system my crews use to track lots. When a crew marks a lot as rough graded, the public count changes on its own overnight, so I don't have to type those numbers in a second time.",
+    faqs: [
+      {
+        q: "How much does a client portal cost?",
+        a: "It depends on whether you use one that comes with software you already have or have one built for your company. Ask about setup, monthly charges, and what it costs to add another customer. If I build one for you, I'll quote it after a Company Review, which is $795 + GST.",
+      },
+      {
+        q: "Can a customer see other customers' jobs?",
+        a: "They shouldn't be able to. Each customer should only get access to their own work. Test that yourself before you share access, and turn it off for anyone who doesn't need it anymore.",
+      },
+      {
+        q: "Who keeps the portal up to date?",
+        a: "Give that job to the person who knows the work is done, usually someone on the crew or your site supervisor. If the office has to copy everything over from texts at night, the page will fall behind.",
+      },
+    ],
+    working:
+      "Tell me what your customers keep calling to ask. I'll tell you honestly whether a portal would help, or whether a regular text or email is enough.",
+    sources: [
+      {
+        label: "Landscape Specialists Ltd., live operations counts from the crew's job-tracking system",
+        href: "https://landscapespecialists.ca/",
+        checked: "Dec 30, 2026",
+      },
+      {
+        label: "Builder portal used by my landscaping company",
+        href: "https://theryanpon.com/ai-for-contractors#portal",
+        checked: "Dec 30, 2026",
+      },
+      {
+        label: "Office of the Privacy Commissioner of Canada, prevent a privacy breach at your business",
+        href: "https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/privacy-breaches-at-your-business/prevent_pb/",
+        checked: "Dec 30, 2026",
+      },
+    ],
+  },
+  {
     slug: "what-is-a-crm-plain-english-guide",
     section: "contractors",
     title: "What is a CRM? Explained for contractors and small businesses",
