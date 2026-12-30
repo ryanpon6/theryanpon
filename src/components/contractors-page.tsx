@@ -50,8 +50,8 @@ const TRADES = ["Landscaping", "Excavation", "Concrete", "Framing", "Roofing", "
 
 const FAQ = [
   ["Do I need to be good with computers?", "No. If you can text, you can use what I build. I train you and your office on it."],
-  ["Can you build my website too?", "Yes. A website is part of Core: designed for your trade, written to explain your work, and set up to show on Google."],
-  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of Core: one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours. Invoice vs quote job cost tracking and AI back office automation are optional modules you can add on top of that CRM. Incoming invoices can be filed and checked against the quoted price and what is paid to date. You approve them monthly, and live job cost tracking keeps each budget current. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks."],
+  ["Can you build my website too?", "Yes. A website is part of the full setup (step 3): designed for your trade, written to explain your work, and set up to show on Google."],
+  ["Can you build a CRM for my company?", "Yes. A custom CRM is part of the full setup (step 3): one place to track your leads, quotes, jobs, customers and follow-ups, set up around how your company already works, and branded as yours. Invoice vs quote job cost tracking and AI back office automation are optional modules you can add on top of that CRM. Incoming invoices can be filed and checked against the quoted price and what is paid to date. You approve them monthly, and live job cost tracking keeps each budget current. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks."],
   ["What does it cost?", "The Company Review is a fixed $795 + GST. After it, I quote the rest around what your company actually needs, so you see the full price before you commit to anything. Build with me within 30 days and half the review ($397.50 + GST) comes off."],
   ["Do I have to pay monthly?", "No. There's no monthly fee from me. You pay your hosting straight to the host. On-site support is booked per visit. Website upkeep, local SEO, invoice vs quote job cost tracking, AI back office automation, and a commercial bid and tender pipeline are optional add-ons if you want them. The CRM modules sit on top of the Custom CRM. The pipeline watches tenders, reviews drawings and specs, builds sub scope and bid packages, and follows up on bids after you approve."],
   ["What do I own?", "You own your website, your domain and your data. You can use your CRM for life: a lifetime licence, no monthly fee."],
@@ -121,15 +121,14 @@ const LAWN_SCREENS = [
 // Ladder rungs as named on the page. Only the Company Review carries a price, anywhere.
 const LADDER_SERVICES = [
   "Website Rebuild",
-  "Entry-Level CRM",
-  "Core: Website Rebuild + Full Custom CRM",
+  "One simple tool: quotes, crew scheduling or follow-ups",
+  "Website + one simple app (custom CRM)",
   "Timesheets, Alberta overtime and bookkeeper export",
   "Website Upkeep and SEO",
   "AI and automations",
   "Invoice vs quote job cost tracking",
   "AI back office automation",
   "Commercial bid and tender pipeline",
-  "Care Plan renewal",
 ];
 
 const SCHEMA = {
@@ -141,7 +140,7 @@ const SCHEMA = {
       name: "Contractor websites and custom CRM",
       serviceType: "Website building and custom CRM for trade, landscaping and service contractors",
       description:
-        "A website that gets found on Google and a custom CRM for leads, quotes, jobs, scheduling, invoicing, a crew app and a client portal. Invoice vs quote job cost tracking and AI back office automation are optional add-on modules on top of the Custom CRM. Incoming invoices can be filed and checked against the quoted price and paid to date, with monthly approval and a live job budget. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks. A commercial bid and tender pipeline is also an optional add-on. Lifetime licence for the CRM, no monthly fee from Ryan. The client owns the website, domain and data. Ryan keeps the underlying code. Year-1 Care Plan is included with Core. Starts with a fixed-price Company Review; everything else is quoted after the review.",
+        "A website that gets found on Google and a custom CRM for leads, quotes, jobs, scheduling, invoicing, a crew app and a client portal. Invoice vs quote job cost tracking and AI back office automation are optional add-on modules on top of the Custom CRM. Incoming invoices can be filed and checked against the quoted price and paid to date, with monthly approval and a live job budget. AI back office automation can cover work orders, material orders, homeowner scheduling reminders, warranty registrations, and estimate margin checks. A commercial bid and tender pipeline is also an optional add-on. Lifetime licence for the CRM, no monthly fee from Ryan. The client owns the website, domain and data. Ryan keeps the underlying code. Starts with a fixed-price Company Review; everything else is quoted after the review.",
       url: URL,
       provider: { "@id": `${SITE}#ryan` },
       areaServed: AREA_SERVED,
@@ -686,7 +685,7 @@ export function ContractorsPage() {
                 Lawn crews: the app I built <span className="mark">for my own.</span>
               </h2>
               <p className="ct-lede">
-                I stopped running landscape maintenance crews in Edmonton for 17 years. Scheduling was about ten times the work of landscape construction, and chasing invoices was too. I started maintenance again in 2026, once I could build a custom CRM around the problems I already knew. It's in testing with my own company, and I can set the same thing up for yours.
+                I went 17 years without running lawn maintenance crews in Edmonton. Scheduling them was about ten times the work of landscape construction, and so was chasing invoices. I started maintenance again in 2026, once I could build a custom CRM around the problems I already knew. It's in testing with my own company, and I can set the same thing up for yours.
               </p>
               <div className="lawn-strip">
                 {LAWN_SCREENS.map((screen) => (
@@ -903,7 +902,7 @@ export function ContractorsPage() {
           </div>
         </section>
 
-        <ReviewForm lead="I look at how your office runs and hand you a list of what to fix first. The review is a paid, fixed price: $795 + GST. Half ($397.50 + GST) is credited once if you build with me within 30 days." />
+        <ReviewForm lead="I spend about 2.5 hours at your business, then give you a written plan of what to fix first. The review is a paid, fixed price: $795 + GST. Half ($397.50 + GST) is credited once if you build with me within 30 days." />
       </main>
 
       <SiteFooter />
