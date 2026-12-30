@@ -153,7 +153,7 @@ export function ReviewForm({
             </label>
           ) : null}
           <label>
-            Biggest leak right now
+            What wastes the most time right now?
             <textarea name="leak" rows={4} placeholder="Quotes take forever, leads go cold, crew hours are a mess..." />
           </label>
           <label className="review-hp" aria-hidden="true">

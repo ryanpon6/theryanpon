@@ -415,6 +415,25 @@ section.strip-sec {
   flex: none;
 }
 
+.ladder-extras {
+  margin: 0;
+}
+
+.ladder-extras summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+  color: var(--rust-dk);
+}
+
+.ladder-extras summary::-webkit-details-marker {
+  display: none;
+}
+
+.ladder-extras p {
+  margin-top: 8px;
+}
+
 .ladder-chips {
   display: flex;
   flex-wrap: wrap;

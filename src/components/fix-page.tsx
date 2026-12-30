@@ -45,9 +45,9 @@ const SCHEMA = {
       "@type": "ProfilePage",
       "@id": `${SITE}#profile`,
       url: SITE,
-      name: "Ryan Pon | Edmonton Contractor & Business Systems Builder",
+      name: "Ryan Pon | Websites and Simple Business Apps, Edmonton",
       description:
-        "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
+        "I build websites that get found on Google and one simple app (a CRM) for quotes, schedules, customers and invoices. For Edmonton trades and small businesses.",
       isPartOf: { "@id": `${SITE}#website` },
       about: { "@id": `${SITE}#ryan` },
       mainEntity: { "@id": `${SITE}#ryan` },
@@ -326,11 +326,11 @@ export function FixPage() {
             <div className="new-to-faq">
               <article>
                 <h3>What is a CRM?</h3>
-                <p>One app for your customers, quotes, jobs and invoices, instead of texts, spreadsheets and paper. (Tech people call it a CRM.)</p>
+                <p>One app that keeps your customers, quotes, jobs and invoices together, instead of texts, spreadsheets and paper.</p>
               </article>
               <article>
                 <h3>What does AI do here?</h3>
-                <p>It writes the first draft of a quote, email or reminder. You check it and press send.</p>
+                <p>AI is software that can read and write. It writes the first draft of a quote, email or reminder. You check it and press send.</p>
               </article>
               <article>
                 <h3>Do I need to be good with computers?</h3>

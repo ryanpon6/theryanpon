@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FixPage } from "@/components/fix-page";
 
-const TITLE = "Ryan Pon | Edmonton Contractor & Business Systems Builder";
+const TITLE = "Ryan Pon | Websites and Simple Business Apps, Edmonton";
 const DESCRIPTION =
-  "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.";
+  "I build websites that get found on Google and one simple app (a CRM) for quotes, schedules, customers and invoices. For Edmonton trades and small businesses.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

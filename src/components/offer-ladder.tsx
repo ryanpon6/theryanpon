@@ -15,14 +15,15 @@ const STEPS = [
   },
   {
     id: "03",
-    title: "Your own system (Core)",
-    body: "A website that gets found on Google, plus your own CRM. Scheduling and Estimates & Invoicing are included automatically.",
+    title: "Website + one simple app (Core)",
+    body: "A website that gets found on Google, plus one app for your customers, quotes, jobs and invoices (a CRM). Crew scheduling, estimates and invoicing are included.",
     core: true,
   },
   {
     id: "04",
-    title: "Add what you need",
-    body: "Payroll and timesheets (Alberta 8/44 overtime rule), website upkeep, local SEO, custom apps, and on-site support visits. Optional CRM add-on modules sit on top of the Custom CRM: invoice vs quote job cost tracking, and AI back office automation. Commercial work can add a bid and tender pipeline: tenders get watched, drawings and specs get reviewed, sub scope and bid packages get built, and bid follow-ups wait for your approval. Bot Manager is for companies that want AI helpers run like a good crew. I set up a team of helpers for your office, marketing, content and research, give each one its job and a clear quality bar, check what they finished overnight, and bring you only what needs your OK. Nothing goes out without your approval. As the work grows, I add new helpers and handoffs and keep track of what is actually helping.",
+    title: "Add more later",
+    body: "Payroll and timesheets, website upkeep, help getting found on Google, or custom apps. Only if you need them.",
+    extras: "Payroll and timesheets (Alberta 8/44 overtime rule), website upkeep, local SEO, custom apps, and on-site support visits. Optional CRM add-on modules sit on top of the Custom CRM: invoice vs quote job cost tracking, and AI back office automation. Commercial work can add a bid and tender pipeline: tenders get watched, drawings and specs get reviewed, sub scope and bid packages get built, and bid follow-ups wait for your approval. Bot Manager is for companies that want AI helpers run like a good crew. I set up a team of helpers for your office, marketing, content and research, give each one its job and a clear quality bar, check what they finished overnight, and bring you only what needs your OK. Nothing goes out without your approval. As the work grows, I add new helpers and handoffs and keep track of what is actually helping.",
     chips: ["Payroll", "Upkeep", "Local SEO", "Custom apps", "On-site visits", "Invoice checks", "Back office", "Commercial bids", "Bot Manager"],
   },
 ] as const;
@@ -146,6 +147,12 @@ export function OfferLadder() {
                 <span className="ladder-num">{step.id}</span>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
+                {"extras" in step ? (
+                  <details className="ladder-extras">
+                    <summary>See all the extras</summary>
+                    <p>{step.extras}</p>
+                  </details>
+                ) : null}
                 {"core" in step && step.core ? (
                   <div className="ladder-own">
                     You own your website, your domain and your data. <b>Your CRM is yours for life: a lifetime licence, no monthly fee.</b>
