@@ -5,7 +5,7 @@ const STEPS = [
   {
     title: "Company Review",
     detail: "$795 + GST",
-    body: "We walk through how your business runs today. You get a written plan of what to fix first.",
+    body: "I spend about 2.5 hours at your business, then give you a written plan of what to fix first.",
     price: true,
   },
   {

@@ -12,12 +12,12 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: SENTRY_ENVIRONMENT_META, content: sentryEnvironment() },
       {
-        title: "Ryan Pon | Edmonton Contractor & Business Systems Builder",
+        title: "Ryan Pon | Websites and Simple Business Apps, Edmonton",
       },
       {
         name: "description",
         content:
-          "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
+          "I build websites that get found on Google and one simple app (a CRM) for quotes, schedules, customers and invoices. For Edmonton trades and small businesses.",
       },
       { name: "author", content: "Ryan Pon" },
       { name: "geo.region", content: "CA-AB" },
@@ -30,22 +30,22 @@ export const Route = createRootRoute({
       // Share card. Cloudflare Workers SSR emits these here. Vite dev still
       // rewrites them from scripts/grok-pwa-shared.mjs + src/lib/og/site.json.
       // Keep them identical to that file: custom domain, og.jpg, no x:game.
-      { property: "og:title", content: "Ryan Pon | Edmonton Contractor & Business Systems Builder" },
+      { property: "og:title", content: "Ryan Pon | Websites and Simple Business Apps, Edmonton" },
       {
         property: "og:description",
         content:
-          "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
+          "I build websites that get found on Google and one simple app (a CRM) for quotes, schedules, customers and invoices. For Edmonton trades and small businesses.",
       },
       { property: "og:url", content: "https://theryanpon.com/" },
       { property: "og:image", content: "https://theryanpon.com/og.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Ryan Pon | Edmonton Contractor & Business Systems Builder" },
+      { name: "twitter:title", content: "Ryan Pon | Websites and Simple Business Apps, Edmonton" },
       {
         name: "twitter:description",
         content:
-          "Edmonton contractor since 2009. I build trades a website that gets found on Google and their own custom CRM, with no monthly fee from me.",
+          "I build websites that get found on Google and one simple app (a CRM) for quotes, schedules, customers and invoices. For Edmonton trades and small businesses.",
       },
       { name: "twitter:image", content: "https://theryanpon.com/og.jpg" },
       { name: "twitter:site", content: "@ryanpon" },
