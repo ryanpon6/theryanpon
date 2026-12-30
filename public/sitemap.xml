@@ -46,15 +46,33 @@
   </url>
   <url>
     <loc>https://theryanpon.com/blog</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://theryanpon.com/blog/contractors</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://theryanpon.com/blog/homeowners</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/blog/what-can-ai-do-small-business-edmonton</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://theryanpon.com/img/blog/what-can-ai-do-small-business-edmonton.webp</image:loc>
+      <image:title>What can AI actually do for a small business in Edmonton?</image:title>
+      <image:caption>Closed laptop, blank notepad, phone and paper coffee cup on a shop counter, with a snowy winter street outside the window</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theryanpon.com/blog/what-is-a-crm-plain-english-guide</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://theryanpon.com/img/blog/what-is-a-crm-plain-english-guide.webp</image:loc>
+      <image:title>What is a CRM? A plain-English guide for contractors and small businesses</image:title>
+      <image:caption>Leather work gloves on a stack of handwritten notes beside a yellow pad, a pen and a blank phone on a wooden desk at night</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://theryanpon.com/blog/why-im-building-my-own-crm</loc>
